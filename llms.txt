@@ -9,7 +9,7 @@
 - [wavea](https://wavea.vercel.app): 波・ノイズ・繰り返しから、流れる模様の画像や動画をその場で作るアプリ。 (about: https://www.kinomeno.com/works/wavea/)
 - [エコノフリ / eco nofuri](https://econofuri.vercel.app): 書類の裏に「裏紙っぽい模様」を刷った表裏交互のPDFを作る、ちょっと自虐的な印刷アプリ。 (about: https://www.kinomeno.com/works/econofuri/)
 - [LIFE GRID](https://life-grid-omega.vercel.app): ルールだけが決まった世界で、生き物が自分たちで進化していく様子を眺める観察シミュレーション。 (about: https://www.kinomeno.com/works/lifegrid/)
-- [キノメノ科学館 / Kinomeno Science Museum](https://kinomeno-science-museum.vercel.app/): さわって体感する展示が並ぶ、ブラウザの中の子ども向け科学館。 (about: https://www.kinomeno.com/works/kagakukan/)
+- [キノメノ科学館 / Kinomeno Science Museum](https://kagakukan.kinomeno.com/): さわって体感する展示が並ぶ、ブラウザの中の子ども向け科学館。 (about: https://www.kinomeno.com/works/kagakukan/)
 - [ととのえ / Totonoe](https://kinomeno.github.io/note-image-generator/): 手持ちの画像を、note の見出し画像にちょうどよい大きさ（1920×1006）に整えるツール。 (about: https://www.kinomeno.com/works/totonoe/)
 
 ## ほりほり工場 / Dig Factory Tycoon

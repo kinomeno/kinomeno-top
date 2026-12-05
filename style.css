@@ -86,3 +86,53 @@ ol, ul { padding-left: 1.4em; }
   h1 { font-size: 24px; }
   .work { padding: 18px 16px 8px; }
 }
+
+/* ───── v0.06 画像まわり ───── */
+img { max-width: 100%; height: auto; display: block; }
+
+/* トップ：画像の帯 */
+.hero-strip { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 10px; margin: 22px 0 6px; height: 220px; }
+.hero-strip img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+@media (max-width: 560px) { .hero-strip { grid-template-columns: 1fr 1fr; height: 150px; } .hero-strip img:last-child { display: none; } }
+
+/* トップ：カード（サムネイル付き） */
+.card { overflow: hidden; transition: border-color .15s, transform .15s; }
+.card:hover { transform: translateY(-2px); }
+.card-link { padding: 0; }
+.thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--accent-soft); }
+.card-body { display: flex; flex-direction: column; flex: 1; padding: 14px 18px 16px; }
+.card-title { display: block; font-size: 18px; font-weight: 700; margin: 6px 0 4px; line-height: 1.5; }
+.card-text { display: block; font-size: 14px; color: var(--sub); flex: 1; margin-bottom: 10px; line-height: 1.75; }
+@media (min-width: 761px) {
+  .cards li:first-child { grid-column: span 2; }
+  .cards li:first-child .card-link { flex-direction: row; }
+  .cards li:first-child .thumb { width: 58%; aspect-ratio: auto; height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+  .cards li:first-child .card-title { font-size: 22px; }
+}
+
+/* 作品ページ：パソコン画面＋スマホ画面 */
+.showcase { position: relative; margin: 22px 0 40px; padding-right: 15%; }
+.pc-frame { margin: 0; background: #e9e8e4; border: 1px solid var(--line); border-radius: 10px; padding: 26px 8px 8px; position: relative; box-shadow: 0 8px 28px rgba(0,0,0,.08); }
+.pc-frame .dots, .pc-frame .dots::before, .pc-frame .dots::after { position: absolute; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: #c9c7c1; content: ""; }
+.pc-frame .dots { left: 12px; } .pc-frame .dots::before { left: 13px; top: 0; } .pc-frame .dots::after { left: 26px; top: 0; }
+.pc-frame img { border-radius: 4px; width: 100%; }
+.phone-frame { margin: 0; position: absolute; right: 0; bottom: -18px; width: 24%; background: #1d1d1f; border-radius: 22px; padding: 7px; box-shadow: 0 10px 30px rgba(0,0,0,.22); }
+.phone-frame img { border-radius: 16px; width: 100%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; }
+@media (prefers-color-scheme: dark) { .pc-frame { background: #2e2f33; } .pc-frame .dots, .pc-frame .dots::before, .pc-frame .dots::after { background: #55565b; } }
+@media (max-width: 560px) { .showcase { padding-right: 18%; } .phone-frame { width: 30%; border-radius: 14px; padding: 4px; bottom: -12px; } .phone-frame img { border-radius: 10px; } .pc-frame { padding-top: 20px; } .pc-frame .dots { top: 7px; } }
+
+/* 作品ページ：画面のようす */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 12px 0 8px; align-items: start; }
+.g-item { grid-column: span 2; }
+.g-item.g-tall { grid-column: span 1; }
+@media (max-width: 560px) { .gallery { grid-template-columns: 1fr 1fr; } }
+.g-item { margin: 0; min-width: 0; }
+.g-item a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.g-item img { width: 100%; }
+.g-item.g-tall img { aspect-ratio: 9 / 14; object-fit: cover; object-position: top; }
+.g-item figcaption { font-size: 13px; color: var(--sub); line-height: 1.6; margin-top: 6px; }
+
+/* 前後のページ送り */
+.pager a { display: flex; flex-direction: column; gap: 6px; width: 46%; max-width: 260px; text-decoration: none; }
+.pager a.next { text-align: right; align-items: flex-end; margin-left: auto; }
+.pager img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid var(--line); }

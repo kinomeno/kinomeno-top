@@ -11,15 +11,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kinomeno.com/">
 <meta property="og:site_name" content="Kinomeno.com">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.kinomeno.com/img/horihori/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="https://www.kinomeno.com/llms.txt" title="llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Kinomeno.com", "url": "https://www.kinomeno.com/", "inLanguage": ["ja", "en"]}, {"@type": "Person", "name": "キノメノ / Kinomeno", "url": "https://www.kinomeno.com/", "sameAs": ["https://note.com/kinomeno", "https://x.com/kinome_no", "https://ko-fi.com/kinomeno"]}, {"@type": "ItemList", "name": "キノメノの作品", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.kinomeno.com/works/horihori/", "name": "ほりほり工場"}, {"@type": "ListItem", "position": 2, "url": "https://www.kinomeno.com/works/song2game/", "name": "Song2Game"}, {"@type": "ListItem", "position": 3, "url": "https://www.kinomeno.com/works/wavea/", "name": "wavea"}, {"@type": "ListItem", "position": 4, "url": "https://www.kinomeno.com/works/econofuri/", "name": "エコノフリ"}, {"@type": "ListItem", "position": 5, "url": "https://www.kinomeno.com/works/lifegrid/", "name": "LIFE GRID"}, {"@type": "ListItem", "position": 6, "url": "https://www.kinomeno.com/works/kagakukan/", "name": "キノメノ科学館"}, {"@type": "ListItem", "position": 7, "url": "https://www.kinomeno.com/works/totonoe/", "name": "ととのえ"}]}]}</script>
 <meta name="google-adsense-account" content="ca-pub-8328461906614341">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=0.05">
+<link rel="stylesheet" href="/style.css?v=0.06">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8328461906614341" crossorigin="anonymous"></script>
 <script>/* アクセス計測 kn-track：本番ドメインの時だけ読み込む。ゴール＝作品の「開く」ボタンを押した */
-(function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.05'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
+(function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.06'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
 document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest && ev.target.closest('a.btn'); if (a && window.knTrack) window.knTrack('goal'); }); } catch (e) { } })();</script>
 </head>
 <body>
@@ -37,6 +38,11 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 <section class="hero">
   <h1>Kinomeno.com</h1>
   <p class="lead">キノメノが作ったブラウザゲームや、小さな道具を紹介しています。<br>どれもインストール不要・無料で、ブラウザを開けばすぐに遊べます。</p>
+  <div class="hero-strip" aria-hidden="true">
+    <img src="/img/horihori/hero.webp?v=0.06" alt="" width="1200" height="630" decoding="async">
+    <img src="/img/wavea/art-marble.webp?v=0.06" alt="" decoding="async">
+    <img src="/img/kagakukan/hero.webp?v=0.06" alt="" decoding="async">
+  </div>
 </section>
 
 <section id="works">
@@ -44,58 +50,65 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
   <ul class="cards">
   <li class="card">
     <a class="card-link" href="/works/horihori/">
-      <span class="kind">ゲーム</span>
-      <h3>ほりほり工場<span class="en"> Dig Factory Tycoon</span></h3>
-      <p>地面を縦に掘り進め、資源を運んで加工して売る、採掘経営ゲーム。</p>
-      <span class="more">くわしく見る →</span>
+      <img class="thumb" src="/img/horihori/card.webp?v=0.06" alt="ほりほり工場 の画面" width="640" height="400" loading="lazy" decoding="async">
+      <span class="card-body"><span class="kind">ゲーム</span>
+      <span class="card-title">ほりほり工場<span class="en"> Dig Factory Tycoon</span></span>
+      <span class="card-text">地面を縦に掘り進め、資源を運んで加工して売る、採掘経営ゲーム。</span>
+      <span class="more">くわしく見る →</span></span>
     </a>
   </li>
   <li class="card">
     <a class="card-link" href="/works/song2game/">
-      <span class="kind">ゲーム／ツール</span>
-      <h3>Song2Game<span class="en"> </span></h3>
-      <p>手持ちの音楽ファイルから、その場で音楽ゲーム（音ゲー）を作って遊べるアプリ。</p>
-      <span class="more">くわしく見る →</span>
+      <img class="thumb" src="/img/song2game/card.webp?v=0.06" alt="Song2Game の画面" width="640" height="400" loading="lazy" decoding="async">
+      <span class="card-body"><span class="kind">ゲーム／ツール</span>
+      <span class="card-title">Song2Game<span class="en"> </span></span>
+      <span class="card-text">手持ちの音楽ファイルから、その場で音楽ゲーム（音ゲー）を作って遊べるアプリ。</span>
+      <span class="more">くわしく見る →</span></span>
     </a>
   </li>
   <li class="card">
     <a class="card-link" href="/works/wavea/">
-      <span class="kind">ツール</span>
-      <h3>wavea<span class="en"> </span></h3>
-      <p>波・ノイズ・繰り返しから、流れる模様の画像や動画をその場で作るアプリ。</p>
-      <span class="more">くわしく見る →</span>
+      <img class="thumb" src="/img/wavea/card.webp?v=0.06" alt="wavea の画面" width="640" height="400" loading="lazy" decoding="async">
+      <span class="card-body"><span class="kind">ツール</span>
+      <span class="card-title">wavea<span class="en"> </span></span>
+      <span class="card-text">波・ノイズ・繰り返しから、流れる模様の画像や動画をその場で作るアプリ。</span>
+      <span class="more">くわしく見る →</span></span>
     </a>
   </li>
   <li class="card">
     <a class="card-link" href="/works/econofuri/">
-      <span class="kind">ツール</span>
-      <h3>エコノフリ<span class="en"> eco nofuri</span></h3>
-      <p>書類の裏に「裏紙っぽい模様」を刷った表裏交互のPDFを作る、ちょっと自虐的な印刷アプリ。</p>
-      <span class="more">くわしく見る →</span>
+      <img class="thumb" src="/img/econofuri/card.webp?v=0.06" alt="エコノフリ の画面" width="640" height="400" loading="lazy" decoding="async">
+      <span class="card-body"><span class="kind">ツール</span>
+      <span class="card-title">エコノフリ<span class="en"> eco nofuri</span></span>
+      <span class="card-text">書類の裏に「裏紙っぽい模様」を刷った表裏交互のPDFを作る、ちょっと自虐的な印刷アプリ。</span>
+      <span class="more">くわしく見る →</span></span>
     </a>
   </li>
   <li class="card">
     <a class="card-link" href="/works/lifegrid/">
-      <span class="kind">シミュレーション</span>
-      <h3>LIFE GRID<span class="en"> </span></h3>
-      <p>ルールだけが決まった世界で、生き物が自分たちで進化していく様子を眺める観察シミュレーション。</p>
-      <span class="more">くわしく見る →</span>
+      <img class="thumb" src="/img/lifegrid/card.webp?v=0.06" alt="LIFE GRID の画面" width="640" height="400" loading="lazy" decoding="async">
+      <span class="card-body"><span class="kind">シミュレーション</span>
+      <span class="card-title">LIFE GRID<span class="en"> </span></span>
+      <span class="card-text">ルールだけが決まった世界で、生き物が自分たちで進化していく様子を眺める観察シミュレーション。</span>
+      <span class="more">くわしく見る →</span></span>
     </a>
   </li>
   <li class="card">
     <a class="card-link" href="/works/kagakukan/">
-      <span class="kind">学び・体験</span>
-      <h3>キノメノ科学館<span class="en"> Kinomeno Science Museum</span></h3>
-      <p>さわって体感する展示が並ぶ、ブラウザの中の子ども向け科学館。</p>
-      <span class="more">くわしく見る →</span>
+      <img class="thumb" src="/img/kagakukan/card.webp?v=0.06" alt="キノメノ科学館 の画面" width="640" height="400" loading="lazy" decoding="async">
+      <span class="card-body"><span class="kind">学び・体験</span>
+      <span class="card-title">キノメノ科学館<span class="en"> Kinomeno Science Museum</span></span>
+      <span class="card-text">さわって体感する展示が並ぶ、ブラウザの中の子ども向け科学館。</span>
+      <span class="more">くわしく見る →</span></span>
     </a>
   </li>
   <li class="card">
     <a class="card-link" href="/works/totonoe/">
-      <span class="kind">ツール</span>
-      <h3>ととのえ<span class="en"> Totonoe</span></h3>
-      <p>手持ちの画像を、note の見出し画像にちょうどよい大きさ（1920×1006）に整えるツール。</p>
-      <span class="more">くわしく見る →</span>
+      <img class="thumb" src="/img/totonoe/card.webp?v=0.06" alt="ととのえ の画面" width="640" height="400" loading="lazy" decoding="async">
+      <span class="card-body"><span class="kind">ツール</span>
+      <span class="card-title">ととのえ<span class="en"> Totonoe</span></span>
+      <span class="card-text">手持ちの画像を、note の見出し画像にちょうどよい大きさ（1920×1006）に整えるツール。</span>
+      <span class="more">くわしく見る →</span></span>
     </a>
   </li>
   </ul>

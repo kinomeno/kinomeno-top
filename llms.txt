@@ -13,7 +13,7 @@
 - [ととのえ / Totonoe](https://kinomeno.github.io/note-image-generator/): 手持ちの画像を、note の見出し画像にちょうどよい大きさ（1920×1006）に整えるツール。 (about: https://www.kinomeno.com/works/totonoe/)
 
 ## Older works / むかしの作品（playable on this site）
-- [あかあお / Akaao (2006)](https://www.kinomeno.com/play/akaao/): マウスでキャラを走らせ、板をひっくり返して自分の色を増やす、30秒の陣取り対戦ゲーム。2006年のFlash作品を、いまのブラウザで遊べるように作り直しました。 (about: https://www.kinomeno.com/old/akaao/)
+- [あかあお / Akaao (2006)](https://www.kinomeno.com/old/akaao/): マウスでキャラを走らせ、板をひっくり返して自分の色を増やす、30秒の陣取り対戦ゲーム。2006年のFlash作品を、いまのブラウザで遊べるように作り直しました。 (playable on that page)
 
 ## ほりほり工場 / Dig Factory Tycoon
 - [遊び方ガイド](https://horihori.kinomeno.com/guide/)

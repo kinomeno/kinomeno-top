@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<link rel="canonical" href="https://www.kinomeno.com/play/akaao/">
-<meta name="google-adsense-account" content="ca-pub-8328461906614341">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.kinomeno.com/old/akaao/">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="description" content="2006年のFlashゲーム『赤青』をHTML5に移植。クリックで板をひっくり返して30秒対戦！">
 <meta name="theme-color" content="#fce6a3">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://www.kinomeno.com/img/og/akaao.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<title>あかあお（2006）を遊ぶ — Kinomeno.com</title>
+<title>あかあお（2006）— Kinomeno.com</title>
 <link rel="icon" type="image/gif" href="assets/akaao.gif">
 
 <style>
@@ -107,9 +107,20 @@
   footer a { color: #888; text-decoration: none; }
   footer a:hover { color: #ccc; text-decoration: underline; }
 </style>
+<style>/* はめ込み用：ゲーム画面とボタンだけ（単独で開いた時は is-solo で元の見た目に近づける） */
+  html, body { background: transparent; }
+  body { padding: 0; }
+  h1, .info, footer { display: none; }
+  #stage-outer { width: 100vw; border: 0; box-shadow: none; }
+  button#restart { margin-top: 8px; padding: 5px 14px; font-size: 12px; }
+  .solo { display: none; margin: 0 0 10px; font-size: 13px; } .solo a { color: #9ab; }
+  html.is-solo, html.is-solo body { background: #1a1a1a; } html.is-solo body { padding: 16px 12px; } html.is-solo .solo { display: block; }
+  html.is-solo #stage-outer { width: min(502px, calc(100vw - 24px)); }
+</style>
+<script>if (window.top === window.self) document.documentElement.className += ' is-solo';</script>
 </head>
 <body>
-<p style="margin:0 0 10px;font-size:13px"><a href="/old/akaao/" style="color:#9ab">← あかあお の説明</a>　<a href="/" style="color:#9ab">Kinomeno.com</a></p>
+<p class="solo"><a href="/old/akaao/">← あかあお の説明ページ</a></p>
 
 <h1>赤青</h1>
 

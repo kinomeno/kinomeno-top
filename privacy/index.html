@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var ua=navigator.userAgent||'';if(/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(ua))return;var s=localStorage.getItem('kn-lang');var n=((navigator.languages&&navigator.languages[0])||navigator.language||'ja').toLowerCase();var want=s||(n.indexOf('ja')===0?'ja':'en');if(want!=='ja')location.replace('/en/privacy/'+location.search+location.hash);}catch(e){}})();</script>
 <title>プライバシーポリシー — Kinomeno.com</title>
 <meta name="description" content="Kinomeno.com のプライバシーポリシーです。">
 <link rel="canonical" href="https://www.kinomeno.com/privacy/">
+<link rel="alternate" hreflang="ja" href="https://www.kinomeno.com/privacy/">
+<link rel="alternate" hreflang="en" href="https://www.kinomeno.com/en/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://www.kinomeno.com/privacy/">
 <meta property="og:title" content="プライバシーポリシー — Kinomeno.com">
 <meta property="og:description" content="Kinomeno.com のプライバシーポリシーです。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kinomeno.com/privacy/">
 <meta property="og:site_name" content="Kinomeno.com">
+<meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://www.kinomeno.com/img/og/site.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,10 +23,10 @@
 <link rel="alternate" type="text/plain" href="https://www.kinomeno.com/llms.txt" title="llms.txt">
 <meta name="google-adsense-account" content="ca-pub-8328461906614341">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=0.08">
+<link rel="stylesheet" href="/style.css?v=0.09">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8328461906614341" crossorigin="anonymous"></script>
 <script>/* アクセス計測 kn-track：本番ドメインの時だけ読み込む。ゴール＝作品の「開く」ボタンを押した */
-(function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.08'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
+(function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.09'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
 document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest && ev.target.closest('a.btn'); if (a && window.knTrack) window.knTrack('goal'); }); } catch (e) { } })();</script>
 </head>
 <body>
@@ -31,7 +36,9 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
     <nav class="nav">
       <a href="/#works">作品</a>
       <a href="/#old">むかしの作品</a>
+      <a href="/diary/">制作日誌</a>
       <a href="/about/">このサイトについて</a>
+      <a class="lang-switch" href="/en/privacy/" hreflang="en" lang="en" aria-label="English version" onclick="try{localStorage.setItem('kn-lang','en')}catch(e){}">English</a>
     </nav>
   </div>
 </header>
@@ -42,7 +49,7 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
   <p class="small">制定：2026年11月25日</p>
   <h2>1. 集める情報</h2>
   <p>このサイト（kinomeno.com とそのサブドメイン）は、名前・メールアドレスなどの個人情報を集めません。
-  作品の中の記録や設定は、お使いのブラウザの中（localStorage など）に保存され、ブラウザのデータを消すと消えます。</p>
+  作品の中の記録や設定、表示する言語の選択は、お使いのブラウザの中（localStorage など）に保存され、ブラウザのデータを消すと消えます。</p>
   <h2>2. 広告について</h2>
   <p>このサイトでは、第三者配信の広告サービス「Google AdSense」を利用しています。
   Google などの広告配信事業者は、利用者の興味に応じた広告を表示するために Cookie（クッキー）を使うことがあります。
@@ -60,14 +67,6 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
   <h2>6. お問い合わせ・変更</h2>
   <p>お問い合わせは <a href="https://x.com/kinome_no" target="_blank" rel="noopener">X（@kinome_no）</a> または <a href="https://note.com/kinomeno" target="_blank" rel="noopener">note</a> からお願いします。
   このポリシーは必要に応じて変更することがあり、変更した時はこのページでお知らせします。</p>
-  <section class="en-block" lang="en">
-    <h2>Privacy Policy (English summary)</h2>
-    <p>This site does not collect personal information such as names or email addresses. Settings and progress are stored only in your browser.
-    This site uses Google AdSense. Google and other ad vendors may use cookies to show ads based on your visits to this and other sites;
-    see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">how Google uses cookies</a> and
-    <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Ads Settings</a> to opt out of personalized ads.
-    Our host (Vercel) may keep access logs, and we may use analytics that do not identify you. Contact: @kinome_no on X or note.</p>
-  </section>
 </article>
 </main>
 <footer class="site-foot">

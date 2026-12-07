@@ -144,3 +144,26 @@ img.pixel { image-rendering: pixelated; }
 .game-box { position: relative; width: 100%; max-width: 720px; margin: 20px auto 6px; padding-bottom: calc(min(100%, 720px) * 352 / 502 + 44px); height: 0; }
 .game-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 6px; }
 .play-note { text-align: center; margin-bottom: 24px; }
+
+/* ───── v0.09 言語切り替え・制作日誌 ───── */
+.nav { align-items: center; flex-wrap: wrap; }
+.lang-switch { border: 1px solid var(--line); border-radius: 99px; padding: 0 10px; line-height: 1.9; }
+.diary h1 { font-size: 26px; margin-bottom: 18px; }
+.d-date { color: var(--sub); font-size: 13px; margin: 0; }
+.diary p { line-height: 2; }
+.diary blockquote { margin: 14px 0 18px; padding: 10px 16px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; }
+.diary blockquote p { margin: 0; font-weight: 700; }
+.diary hr { border: 0; border-top: 1px dashed var(--line); margin: 34px 0 6px; }
+.diary code { font-size: .9em; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+.d-fig { margin: 18px 0 24px; }
+.d-fig img { border: 1px solid var(--line); border-radius: 8px; margin: 0 auto; }
+.d-fig figcaption { font-size: 13px; color: var(--sub); text-align: center; margin-top: 6px; }
+.d-list { list-style: none; padding: 0; margin: 18px 0 8px; }
+.d-list li { border-top: 1px solid var(--line); }
+.d-list a { display: flex; flex-direction: column; padding: 14px 4px; text-decoration: none; color: inherit; }
+.d-list a:hover .d-title { color: var(--accent); }
+.d-title { font-weight: 700; font-size: 17px; line-height: 1.6; }
+.d-ex { font-size: 14px; color: var(--sub); line-height: 1.7; margin-top: 2px; }
+.d-list.compact a { flex-direction: row; gap: 14px; align-items: baseline; padding: 8px 2px; }
+.d-list.compact .d-title { font-size: 15px; }
+.diary-pager a { width: auto; max-width: none; }

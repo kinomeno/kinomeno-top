@@ -28,6 +28,10 @@ kagakukan/phone 560 1212
 kagakukan/map 1200 750
 kagakukan/room 1200 750
 kagakukan/room2-sp 560 1212
+akaao/hero 1004 704
+akaao/charselect 1004 704
+akaao/game 1004 704
+akaao/result 1004 704
 totonoe/hero 1200 750
 totonoe/phone 560 1212
 totonoe/top 1200 750

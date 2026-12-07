@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://www.kinomeno.com/play/akaao/">
+<meta name="google-adsense-account" content="ca-pub-8328461906614341">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="description" content="2006年のFlashゲーム『赤青』をHTML5に移植。クリックで板をひっくり返して30秒対戦！">
+<meta name="theme-color" content="#fce6a3">
+
+<!-- OGP -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="赤青 — HTML5 ポート">
+<meta property="og:description" content="2006年のFlashゲーム『赤青』をHTML5に移植。クリックで板をひっくり返して30秒対戦！">
+<meta property="og:image" content="https://www.kinomeno.com/img/og/akaao.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>あかあお（2006）を遊ぶ — Kinomeno.com</title>
+<link rel="icon" type="image/gif" href="assets/akaao.gif">
+
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #1a1a1a;
+    color: #ddd;
+    font-family: "メイリオ", "Meiryo", "ヒラギノ角ゴ Pro W3", sans-serif;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 12px 32px;
+    box-sizing: border-box;
+  }
+  h1 {
+    font-size: 18px;
+    margin: 0 0 12px;
+    color: #f0f0f0;
+    letter-spacing: 0.05em;
+  }
+  /* Outer fits the viewport responsively; inner is fixed at canvas-pixel
+     coordinates and uniformly scaled via CSS transform so the absolutely-
+     positioned animated sprites stay aligned with the canvas. */
+  #stage-outer {
+    position: relative;
+    box-sizing: border-box;
+    width: min(502px, calc(100vw - 24px));
+    aspect-ratio: 502 / 352;
+    border: 2px solid #444;
+    background: #fff;
+    overflow: hidden;
+    cursor: crosshair;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.5);
+  }
+  #stage-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 502px;
+    height: 352px;
+    transform-origin: top left;
+  }
+  #stage {
+    display: block;
+    image-rendering: pixelated;
+    width: 502px;
+    height: 352px;
+  }
+  .sprite {
+    position: absolute;
+    image-rendering: pixelated;
+    pointer-events: none;
+    transform-origin: center center;
+    will-change: transform;
+  }
+  .info {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #888;
+    max-width: 502px;
+    text-align: center;
+    line-height: 1.7;
+  }
+  button#restart {
+    margin-top: 14px;
+    padding: 8px 20px;
+    background: #c33;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  button#restart:hover { background: #e44; }
+  footer {
+    margin-top: 28px;
+    font-size: 11px;
+    color: #666;
+    max-width: 502px;
+    text-align: center;
+    line-height: 1.7;
+  }
+  footer a { color: #888; text-decoration: none; }
+  footer a:hover { color: #ccc; text-decoration: underline; }
+</style>
+</head>
+<body>
+<p style="margin:0 0 10px;font-size:13px"><a href="/old/akaao/" style="color:#9ab">← あかあお の説明</a>　<a href="/" style="color:#9ab">Kinomeno.com</a></p>
+
+<h1>赤青</h1>
+
+<div id="stage-outer">
+  <div id="stage-wrap">
+    <canvas id="stage" width="502" height="352"></canvas>
+  </div>
+</div>
+
+<div class="info">
+  クリック（マウスダウン）で「裏返し動作」 → リリースで近くの敵色板をひっくり返す。<br>
+  マウス追従で移動、おかしを拾うと元気回復。30秒で板を多く取った方の勝ち。
+</div>
+
+<button id="restart">タイトルに戻る</button>
+
+<footer>
+  &copy; 2006 / 2026 kinomeno &mdash; original Flash &amp; HTML5 port<br>
+  Made with Claude.<br>
+  <a href="https://note.com/kinomeno/n/n785ca4bc76e7" target="_blank" rel="noopener">
+    フィードバック・ご意見はこちら（note）
+  </a>
+</footer>
+
+<script>
+  // Responsive scale: keep stage-wrap at internal 502x352 so the absolutely
+  // positioned animated sprites stay aligned, but uniformly CSS-scale it to
+  // fit the outer container (which is responsive to the viewport).
+  (function fitStage() {
+    const outer = document.getElementById('stage-outer');
+    const wrap  = document.getElementById('stage-wrap');
+    function apply() {
+      const w = outer.clientWidth;
+      const s = w / 502;
+      wrap.style.transform = 'scale(' + s + ')';
+    }
+    new ResizeObserver(apply).observe(outer);
+    window.addEventListener('orientationchange', apply);
+    apply();
+  })();
+</script>
+<script src="js/game.js"></script>
+</body>
+</html>

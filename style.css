@@ -136,3 +136,7 @@ img { max-width: 100%; height: auto; display: block; }
 .pager a { display: flex; flex-direction: column; gap: 6px; width: 46%; max-width: 260px; text-decoration: none; }
 .pager a.next { text-align: right; align-items: flex-end; margin-left: auto; }
 .pager img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid var(--line); }
+
+/* ───── v0.08 むかしの作品 ───── */
+img.pixel { image-rendering: pixelated; }
+.old-shot { margin: 22px 0 28px; max-width: 640px; }

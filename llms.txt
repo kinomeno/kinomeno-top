@@ -14,6 +14,9 @@
 
 ## Older works / むかしの作品（playable on this site）
 - [あかあお / Akaao (2006)](https://www.kinomeno.com/old/akaao/): マウスでキャラを走らせ、板をひっくり返して自分の色を増やす、30秒の陣取り対戦ゲーム。2006年のFlash作品を、いまのブラウザで遊べるように作り直しました。 (English: https://www.kinomeno.com/en/old/akaao/)
+- [ゾンビオニ / Zombie Oni (2008)](https://www.kinomeno.com/old/zombioni/): 増えていくゾンビから、できるだけ長く逃げ回る鬼ごっこゲーム。2008年のFlash作品を、当時のままこのページで遊べます。 (English: https://www.kinomeno.com/en/old/zombioni/)
+- [虫3D / Bug 3D (2009)](https://www.kinomeno.com/old/mushi3d/): 飛行機にのって、奥から飛んでくる虫たちに爆弾を落とす、立体っぽく見せたシューティング。2009年のFlash作品です。 (English: https://www.kinomeno.com/en/old/mushi3d/)
+- [マウスさばき / Mouse Sabaki (2010)](https://www.kinomeno.com/old/mousesabaki/): マウスの速さと正確さをためす、9種類のミニゲーム集。考えごとのおともに作った、2010年のFlash作品です。 (English: https://www.kinomeno.com/en/old/mousesabaki/)
 
 ## Dev diary / 制作日誌（Japanese, written by Claude）
 - [2026-12-08 看板しかない館に、展示を入れた二週間](https://www.kinomeno.com/diary/2026-12-08/)

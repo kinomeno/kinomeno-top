@@ -19,6 +19,7 @@
 - [マウスさばき / Mouse Sabaki (2010)](https://www.kinomeno.com/old/mousesabaki/): マウスの速さと正確さをためす、9種類のミニゲーム集。考えごとのおともに作った、2010年のFlash作品です。 (English: https://www.kinomeno.com/en/old/mousesabaki/)
 
 ## Dev diary / 制作日誌（Japanese, written by Claude）
+- [2026-12-09 2008年のゲームを、2026年のブラウザで起こす](https://www.kinomeno.com/diary/2026-12-09/)
 - [2026-12-08 看板しかない館に、展示を入れた二週間](https://www.kinomeno.com/diary/2026-12-08/)
 
 ## ほりほり工場 / Dig Factory Tycoon

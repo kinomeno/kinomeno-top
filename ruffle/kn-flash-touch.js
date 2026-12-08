@@ -2,6 +2,7 @@
    - 指を置いてなぞると、なぞった向きの矢印キーを押したことになる（離すと離す）
    - その場で軽くたたくと、tap で決めたキー（虫3Dなら爆弾のスペース）を押したことになる
    - 指の操作はそのままゲームにも届くので、ボタンを押すなどのクリックもこれまでどおり使える
+   マウスで遊ぶ作品は { hover: true }：指が乗っている間は「マウスを乗せている」扱い（下の hoverMode）。
    設定は window.KN_TOUCH = { drag: true, tap: " " } で、このファイルより先に書く。 */
 (function () {
   var C = window.KN_TOUCH;
@@ -20,6 +21,60 @@
   function setHeld(want) {
     for (var k in held) if (!want[k]) { send("keyup", k); delete held[k]; }
     for (var k2 in want) if (!held[k2]) { send("keydown", k2); held[k2] = true; }
+  }
+
+  if (C.hover) {
+    hoverMode();
+    return;
+  }
+
+  /* hover: マウスで遊ぶ作品用。指が乗っている間は「マウスを乗せている」（押していない）ことにする
+     - 指を置いてすぐ動かす … ボタンを押さずにマウスを動かす（マウスオーバー）
+     - 軽くたたく … クリック
+     - 置いたまま少し止める（HOLD_MS） … そこでボタンを押す。そのまま動かせばドラッグ、離すとボタンを離す */
+  function hoverMode() {
+    var HOLD_MS = 350, MOVE = 10;
+    var t = null, timer = 0;
+    function canvas() {
+      var pl = stage.querySelector("ruffle-player");
+      return pl && pl.shadowRoot && pl.shadowRoot.querySelector("canvas");
+    }
+    function mouse(type, e, buttons) {
+      var c = canvas();
+      if (!c) return;
+      c.dispatchEvent(new PointerEvent(type, {
+        bubbles: true, cancelable: true, composed: true, pointerId: 1, pointerType: "mouse", isPrimary: true,
+        clientX: e.clientX, clientY: e.clientY, button: type === "pointermove" ? -1 : 0, buttons: buttons
+      }));
+    }
+    function own(e) {  // 指の信号はここで止めて、マウスの信号に置き換える
+      if (e.pointerType !== "touch") return false;
+      e.stopImmediatePropagation(); e.preventDefault();
+      return true;
+    }
+    stage.addEventListener("pointerdown", function (e) {
+      if (!own(e) || t) return;
+      t = { id: e.pointerId, x: e.clientX, y: e.clientY, at: Date.now(), moved: false, pressed: false, last: e };
+      mouse("pointermove", e, 0);
+      timer = setTimeout(function () {
+        if (t && !t.moved) { t.pressed = true; mouse("pointerdown", t.last, 1); }
+      }, HOLD_MS);
+    }, true);
+    stage.addEventListener("pointermove", function (e) {
+      if (!own(e) || !t || e.pointerId !== t.id) return;
+      t.last = e;
+      if (!t.moved && Math.abs(e.clientX - t.x) + Math.abs(e.clientY - t.y) > MOVE) t.moved = true;
+      mouse("pointermove", e, t.pressed ? 1 : 0);
+    }, true);
+    function end(e) {
+      if (!own(e) || !t || e.pointerId !== t.id) return;
+      clearTimeout(timer);
+      if (t.pressed) mouse("pointerup", e, 0);
+      else if (!t.moved && Date.now() - t.at < HOLD_MS) { mouse("pointerdown", e, 1); mouse("pointerup", e, 0); }
+      t = null;
+    }
+    stage.addEventListener("pointerup", end, true);
+    stage.addEventListener("pointercancel", end, true);
   }
 
   stage.addEventListener("pointerdown", function (e) {

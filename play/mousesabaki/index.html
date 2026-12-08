@@ -25,6 +25,8 @@
 <div id="stage"><button id="start" type="button" aria-label="マウスさばき を始める"><span>▶ クリックで始める</span></button></div>
 <script>window.KN_FLASH = {"key": "mousesabaki", "host": "kaiware.peko.tv", "files": {"sabaki/menu.dat": "/play/mousesabaki/menu.dat", "sabaki/credit.dat": "/play/mousesabaki/credit.dat"}, "boards": [{"match": "sabaki/hisc([1-9])\\.cgi", "add": "name", "fields": ["time", "name", "com", "date"], "out": ["time", "name", "com", "date"], "sort": "asc", "keep": 100, "prefix": "game={n}&", "empty": {"time": "999999"}}, {"match": "sabaki/hisc(10)\\.cgi", "add": "name", "fields": ["time", "name", "com", "date", "game1", "game2", "game3", "game4", "game5", "game6", "game7", "game8", "game9"], "out": ["time", "name", "com", "date", "game1", "game2", "game3", "game4", "game5", "game6", "game7", "game8", "game9"], "sort": "asc", "keep": 100, "prefix": "game={n}&", "empty": {"time": "999999", "game1": "999999", "game2": "999999", "game3": "999999", "game4": "999999", "game5": "999999", "game6": "999999", "game7": "999999", "game8": "999999", "game9": "999999"}}]};</script>
 <script src="/ruffle/kn-flash-shim.js?v=0.10"></script>
+<script>window.KN_TOUCH = {"hover": true};</script>
+<script src="/ruffle/kn-flash-touch.js?v=0.10"></script>
 <script>
   // 押すまで Ruffle（約15MB）を読み込まない。押した操作で音も鳴らせるようになる
   document.getElementById('start').addEventListener('click', function () {

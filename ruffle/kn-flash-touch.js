@@ -3,7 +3,7 @@
    - その場で軽くたたくと、tap で決めたキー（虫3Dなら爆弾のスペース）を押したことになる
    - 指の操作はそのままゲームにも届くので、ボタンを押すなどのクリックもこれまでどおり使える
    マウスで遊ぶ作品は { hover: true }：指が乗っている間は「マウスを乗せている」扱い（下の hoverMode）。
-   設定は window.KN_TOUCH = { drag: true, tap: " " } で、このファイルより先に書く。 */
+   設定は window.KN_TOUCH = { drag: true, tap: " ", flipY: true } で、このファイルより先に書く。 */
 (function () {
   var C = window.KN_TOUCH;
   if (!C) return;
@@ -90,7 +90,7 @@
     var want = {};
     // 斜めも出せるように、向きの成分が十分あれば両方押す
     if (Math.abs(dx) > dist * 0.38) want[dx < 0 ? "ArrowLeft" : "ArrowRight"] = true;
-    if (Math.abs(dy) > dist * 0.38) want[dy < 0 ? "ArrowUp" : "ArrowDown"] = true;
+    if (Math.abs(dy) > dist * 0.38) want[(dy < 0) !== !!C.flipY ? "ArrowUp" : "ArrowDown"] = true;  // flipY：上下を入れ替える（虫3Dは上キーで機体が奥＝画面の下へ動くため）
     setHeld(want);
   }, true);
 

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var ua=navigator.userAgent||'';if(/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(ua))return;var s=localStorage.getItem('kn-lang');var n=((navigator.languages&&navigator.languages[0])||navigator.language||'ja').toLowerCase();var want=s||(n.indexOf('ja')===0?'ja':'en');if(want!=='en')location.replace('/'+location.search+location.hash);}catch(e){}})();</script>
 <title>Kinomeno.com — small browser games and tools by Kinomeno</title>
-<meta name="description" content="Free browser games and small tools, older works and experimental drawings by Kinomeno, an independent creator in Japan. No installation: everything runs in your browser.">
+<meta name="description" content="Free browser games and small tools, past works and experimental drawings by Kinomeno, an independent creator in Japan. No installation: everything runs in your browser.">
 <link rel="canonical" href="https://www.kinomeno.com/en/">
 <link rel="alternate" hreflang="ja" href="https://www.kinomeno.com/">
 <link rel="alternate" hreflang="en" href="https://www.kinomeno.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://www.kinomeno.com/">
 <meta property="og:title" content="Kinomeno.com — small browser games and tools by Kinomeno">
-<meta property="og:description" content="Free browser games and small tools, older works and experimental drawings by Kinomeno, an independent creator in Japan. No installation: everything runs in your browser.">
+<meta property="og:description" content="Free browser games and small tools, past works and experimental drawings by Kinomeno, an independent creator in Japan. No installation: everything runs in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kinomeno.com/en/">
 <meta property="og:site_name" content="Kinomeno.com">
@@ -30,43 +30,35 @@
 (function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.11'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
 document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest && ev.target.closest('a.btn'); if (a && window.knTrack) window.knTrack('goal'); }); } catch (e) { } })();</script>
 </head>
-<body>
-<header class="site-head">
-  <div class="wrap head-row">
-    <a class="logo" href="/en/">Kinomeno.com</a>
-    <nav class="nav">
-      <a href="/en/works/">Works</a>
-      <a href="/en/old/">Older works</a>
-      <a href="/en/lab/">Lab</a>
-      <a href="/en/diary/">Dev diary</a>
-      <a href="/en/about/">About</a>
-      <a class="lang-switch" href="/" hreflang="ja" lang="ja" aria-label="日本語版" onclick="try{localStorage.setItem('kn-lang','ja')}catch(e){}">日本語</a>
-    </nav>
-  </div>
-</header>
+<body class="bare">
+
 <main class="wrap">
 
-<section class="hero">
-  <h1>Kinomeno.com</h1>
-  <p class="lead">A home for things made by Kinomeno, an independent creator in Japan.<br>The games and tools are free and run in your browser: no installation, just open and play.</p>
+<section class="top-hero">
+  <div class="top-row"><h1 class="logo big">Kinomeno<span>.com</span></h1><a class="lang-switch" href="/" hreflang="ja" lang="ja" aria-label="日本語版" onclick="try{localStorage.setItem('kn-lang','ja')}catch(e){}">日本語</a></div>
+  <p class="lead">A home for things made by Kinomeno, an independent creator in Japan. The games and tools are free and run right in your browser.</p>
 </section>
 
 <ul class="tiles">
   <li class="tile"><a href="/en/works/">
-    <img src="/img/horihori/card.webp?v=0.11" alt="" width="640" height="400" loading="eager" decoding="async">
-    <span class="tile-body"><span class="tile-title">Works</span><span class="tile-text">Browser games and small tools. What I am making now.</span><span class="tile-count">7 works →</span></span>
-  </a></li>
-  <li class="tile"><a href="/en/old/">
-    <img src="/img/zombioni/card.webp?v=0.11" alt="" width="640" height="400" loading="eager" decoding="async">
-    <span class="tile-body"><span class="tile-title">Older works</span><span class="tile-text">Games I made around 2006–2010, rebuilt so they play in today&#x27;s browsers.</span><span class="tile-count">4 works →</span></span>
+    <img src="/img/horihori/card.webp?v=0.11" alt="" width="640" height="400" decoding="async">
+    <span class="tile-body"><span class="tile-title">Works</span><span class="tile-text">Browser games and small tools.</span><span class="tile-count">7 works →</span></span>
   </a></li>
   <li class="tile"><a href="/en/lab/">
-    <img src="/img/lab/card.webp?v=0.11" alt="" width="640" height="400" loading="lazy" decoding="async">
-    <span class="tile-body"><span class="tile-title">Lab</span><span class="tile-text">Sketches and experiments that come before a finished work. Drawing Lab: drawings with short poems.</span><span class="tile-count">29 sets, 278 drawings →</span></span>
+    <img src="/img/lab/card.webp?v=0.11" alt="" width="640" height="400" decoding="async">
+    <span class="tile-body"><span class="tile-title">Lab</span><span class="tile-text">Drawing Lab: experimental drawings and poems.</span><span class="tile-count">29 sets, 278 drawings →</span></span>
+  </a></li>
+  <li class="tile"><a href="/en/old/">
+    <img src="/img/zombioni/card.webp?v=0.11" alt="" width="640" height="400" decoding="async">
+    <span class="tile-body"><span class="tile-title">Past works</span><span class="tile-text">Games from around 2006–2010, playable again.</span><span class="tile-count">4 works →</span></span>
+  </a></li>
+  <li class="tile"><a href="/en/about/">
+    <img src="/img/og/site.jpg?v=0.11" alt="" width="640" height="400" decoding="async">
+    <span class="tile-body"><span class="tile-title">About me &amp; this site</span><span class="tile-text">About Kinomeno and this site.</span><span class="tile-count">Read →</span></span>
   </a></li>
   <li class="tile"><a href="/en/diary/">
-    <img src="/img/diary/2026-12-09/three.webp?v=0.11" alt="" width="640" height="400" loading="lazy" decoding="async">
-    <span class="tile-body"><span class="tile-title">Dev diary</span><span class="tile-text">How this site is being built, written by Claude, the AI that helps build it (in Japanese).</span><span class="tile-count">2 entries →</span></span>
+    <img src="/img/diary/2026-12-09/three.webp?v=0.11" alt="" width="640" height="400" decoding="async">
+    <span class="tile-body"><span class="tile-title">Dev diary</span><span class="tile-text">Written by Claude, the AI helping build the site (Japanese).</span><span class="tile-count">2 entries →</span></span>
   </a></li>
 </ul>
 
@@ -74,7 +66,7 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
   <h2>About Kinomeno</h2>
   <p>Kinomeno is an independent creator in Japan who makes games and slightly unusual tools and publishes them on the web.
   The rule is "turn an idea into something you can touch, first", and with the help of AI, small works keep being added little by little.</p>
-  <p class="foot-links"><a href="/en/about/">About this site →</a><a href="https://note.com/kinomeno" target="_blank" rel="noopener">note</a><a href="https://x.com/kinome_no" target="_blank" rel="noopener">X (@kinome_no)</a><a href="https://ko-fi.com/kinomeno" target="_blank" rel="noopener">Ko-fi</a></p>
+  <p class="foot-links"><a href="/en/about/">About me &amp; this site →</a><a href="https://note.com/kinomeno" target="_blank" rel="noopener">note</a><a href="https://x.com/kinome_no" target="_blank" rel="noopener">X (@kinome_no)</a><a href="https://ko-fi.com/kinomeno" target="_blank" rel="noopener">Ko-fi</a></p>
 </section>
 </main>
 <footer class="site-foot">
@@ -87,7 +79,7 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
     </p>
     <p class="foot-links small">
       <a href="/en/">Home</a>
-      <a href="/en/about/">About</a>
+      <a href="/en/about/">About me & this site</a>
       <a href="/en/privacy/">Privacy policy</a>
     </p>
     <p class="small">© 2026 キノメノ / Kinomeno</p>

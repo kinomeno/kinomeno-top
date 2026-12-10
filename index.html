@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var ua=navigator.userAgent||'';if(/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(ua))return;var s=localStorage.getItem('kn-lang');var n=((navigator.languages&&navigator.languages[0])||navigator.language||'ja').toLowerCase();var want=s||(n.indexOf('ja')===0?'ja':'en');if(want!=='ja')location.replace('/en/'+location.search+location.hash);}catch(e){}})();</script>
 <title>Kinomeno.com — キノメノの制作物</title>
-<meta name="description" content="キノメノが作ったブラウザゲームや小さな道具、むかしの作品、実験的な絵などを置いているサイトです。どれもインストール不要・無料で、ブラウザだけで見たり遊んだりできます。">
+<meta name="description" content="キノメノが作ったブラウザゲームや小さな道具、過去の作品、実験的な絵などを置いているサイトです。どれもインストール不要・無料で、ブラウザだけで見たり遊んだりできます。">
 <link rel="canonical" href="https://www.kinomeno.com/">
 <link rel="alternate" hreflang="ja" href="https://www.kinomeno.com/">
 <link rel="alternate" hreflang="en" href="https://www.kinomeno.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://www.kinomeno.com/">
 <meta property="og:title" content="Kinomeno.com — キノメノの制作物">
-<meta property="og:description" content="キノメノが作ったブラウザゲームや小さな道具、むかしの作品、実験的な絵などを置いているサイトです。どれもインストール不要・無料で、ブラウザだけで見たり遊んだりできます。">
+<meta property="og:description" content="キノメノが作ったブラウザゲームや小さな道具、過去の作品、実験的な絵などを置いているサイトです。どれもインストール不要・無料で、ブラウザだけで見たり遊んだりできます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kinomeno.com/">
 <meta property="og:site_name" content="Kinomeno.com">
@@ -30,43 +30,35 @@
 (function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.11'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
 document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest && ev.target.closest('a.btn'); if (a && window.knTrack) window.knTrack('goal'); }); } catch (e) { } })();</script>
 </head>
-<body>
-<header class="site-head">
-  <div class="wrap head-row">
-    <a class="logo" href="/">Kinomeno.com</a>
-    <nav class="nav">
-      <a href="/works/">作品</a>
-      <a href="/old/">むかしの作品</a>
-      <a href="/lab/">実験室</a>
-      <a href="/diary/">制作日誌</a>
-      <a href="/about/">このサイトについて</a>
-      <a class="lang-switch" href="/en/" hreflang="en" lang="en" aria-label="English version" onclick="try{localStorage.setItem('kn-lang','en')}catch(e){}">English</a>
-    </nav>
-  </div>
-</header>
+<body class="bare">
+
 <main class="wrap">
 
-<section class="hero">
-  <h1>Kinomeno.com</h1>
-  <p class="lead">キノメノが作ったものを置いているサイトです。<br>ゲームや道具は、どれもインストール不要・無料で、ブラウザを開けばすぐに遊べます。</p>
+<section class="top-hero">
+  <div class="top-row"><h1 class="logo big">Kinomeno<span>.com</span></h1><a class="lang-switch" href="/en/" hreflang="en" lang="en" aria-label="English version" onclick="try{localStorage.setItem('kn-lang','en')}catch(e){}">English</a></div>
+  <p class="lead">キノメノが作ったものを置いているサイトです。ゲームや道具は、どれも無料でブラウザですぐに遊べます。</p>
 </section>
 
 <ul class="tiles">
   <li class="tile"><a href="/works/">
-    <img src="/img/horihori/card.webp?v=0.11" alt="" width="640" height="400" loading="eager" decoding="async">
-    <span class="tile-body"><span class="tile-title">作品</span><span class="tile-text">ブラウザで遊べるゲームと、小さな道具。いま作っているもの。</span><span class="tile-count">7 作品 →</span></span>
-  </a></li>
-  <li class="tile"><a href="/old/">
-    <img src="/img/zombioni/card.webp?v=0.11" alt="" width="640" height="400" loading="eager" decoding="async">
-    <span class="tile-body"><span class="tile-title">むかしの作品</span><span class="tile-text">2006〜2010年ごろに作ったゲームを、いまのブラウザで遊べるように直したもの。</span><span class="tile-count">4 作品 →</span></span>
+    <img src="/img/horihori/card.webp?v=0.11" alt="" width="640" height="400" decoding="async">
+    <span class="tile-body"><span class="tile-title">作品</span><span class="tile-text">ブラウザで遊べるゲームと、小さな道具。</span><span class="tile-count">7 作品 →</span></span>
   </a></li>
   <li class="tile"><a href="/lab/">
-    <img src="/img/lab/card.webp?v=0.11" alt="" width="640" height="400" loading="lazy" decoding="async">
-    <span class="tile-body"><span class="tile-title">実験室</span><span class="tile-text">作品になる前の試し描きや、実験的なもの。絵と詩のドローイング・ラボ。</span><span class="tile-count">29 篇・絵 278 枚 →</span></span>
+    <img src="/img/lab/card.webp?v=0.11" alt="" width="640" height="400" decoding="async">
+    <span class="tile-body"><span class="tile-title">実験室</span><span class="tile-text">実験的な絵と詩のドローイング・ラボ。</span><span class="tile-count">29 篇・絵 278 枚 →</span></span>
+  </a></li>
+  <li class="tile"><a href="/old/">
+    <img src="/img/zombioni/card.webp?v=0.11" alt="" width="640" height="400" decoding="async">
+    <span class="tile-body"><span class="tile-title">過去の作品</span><span class="tile-text">2006〜2010年ごろのゲームを、いまのブラウザで。</span><span class="tile-count">4 作品 →</span></span>
+  </a></li>
+  <li class="tile"><a href="/about/">
+    <img src="/img/og/site.jpg?v=0.11" alt="" width="640" height="400" decoding="async">
+    <span class="tile-body"><span class="tile-title">私とサイトについて</span><span class="tile-text">キノメノのことと、このサイトのこと。</span><span class="tile-count">読む →</span></span>
   </a></li>
   <li class="tile"><a href="/diary/">
-    <img src="/img/diary/2026-12-09/three.webp?v=0.11" alt="" width="640" height="400" loading="lazy" decoding="async">
-    <span class="tile-body"><span class="tile-title">制作日誌</span><span class="tile-text">このサイトをどう作っているかを、手伝っている AI（Claude）が書いている日誌。</span><span class="tile-count">2 本・最新「2008年のゲームを、2026年のブラウザで起こす」 →</span></span>
+    <img src="/img/diary/2026-12-09/three.webp?v=0.11" alt="" width="640" height="400" decoding="async">
+    <span class="tile-body"><span class="tile-title">制作日誌</span><span class="tile-text">サイトづくりを手伝う AI（Claude）の日誌。</span><span class="tile-count">2 本・最新 2026年12月9日 →</span></span>
   </a></li>
 </ul>
 
@@ -74,7 +66,7 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
   <h2>キノメノについて</h2>
   <p>キノメノは、ゲームやちょっと変わった道具をつくって、ブラウザで公開している個人の制作者です。
   「思いついたものを、まず触れる形にする」ことを大切に、AIの手も借りながら、小さな作品を少しずつ増やしています。</p>
-  <p class="foot-links"><a href="/about/">このサイトについて →</a><a href="https://note.com/kinomeno" target="_blank" rel="noopener">note</a><a href="https://x.com/kinome_no" target="_blank" rel="noopener">X（@kinome_no）</a><a href="https://ko-fi.com/kinomeno" target="_blank" rel="noopener">Ko-fi</a></p>
+  <p class="foot-links"><a href="/about/">私とサイトについて →</a><a href="https://note.com/kinomeno" target="_blank" rel="noopener">note</a><a href="https://x.com/kinome_no" target="_blank" rel="noopener">X（@kinome_no）</a><a href="https://ko-fi.com/kinomeno" target="_blank" rel="noopener">Ko-fi</a></p>
 </section>
 </main>
 <footer class="site-foot">
@@ -87,7 +79,7 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
     </p>
     <p class="foot-links small">
       <a href="/">トップ</a>
-      <a href="/about/">このサイトについて</a>
+      <a href="/about/">私とサイトについて</a>
       <a href="/privacy/">プライバシーポリシー</a>
     </p>
     <p class="small">© 2026 キノメノ / Kinomeno</p>

@@ -6,19 +6,24 @@
   var how = still ? "auto" : "smooth";
   var zoom = document.querySelector(".dl-zoom");
 
+  // 上に固定したヘッダーの高さ（枠はその下にそろえる）
+  function hh() {
+    var h = document.querySelector(".site-head");
+    return h ? h.getBoundingClientRect().height : 0;
+  }
   function go(el) {
     if (el) el.scrollIntoView({ behavior: how, block: "start" });
   }
   // いま画面に出ている枠：上の端が画面の真ん中より上にある、いちばん下の枠
   function current() {
     var mid = window.innerHeight / 2, cur = -1;
-    frames.forEach(function (f, i) { if (f.getBoundingClientRect().top <= mid) cur = i; });
+    frames.forEach(function (f, i) { if (f.getBoundingClientRect().top - hh() <= mid) cur = i; });
     return cur;
   }
   function next() {
     var i = current();
     // 今の枠の上の端がずれていたら、まずその枠にそろえる
-    if (i > 0 && frames[i].getBoundingClientRect().top > 8) return go(frames[i]);
+    if (i > 0 && frames[i].getBoundingClientRect().top - hh() > 8) return go(frames[i]);
     if (i + 1 < frames.length) go(frames[i + 1]);
     else go(document.querySelector(".dl-pager"));
   }
@@ -26,7 +31,7 @@
     var i = current();
     if (i < 0) return window.scrollTo({ top: 0, behavior: how });
     // 1枚目の枠は見出しといっしょなので、戻る時はページのいちばん上へ
-    if (i > 0 && frames[i].getBoundingClientRect().top < -8) return go(frames[i]);
+    if (i > 0 && frames[i].getBoundingClientRect().top - hh() < -8) return go(frames[i]);
     if (i > 1) go(frames[i - 1]);
     else window.scrollTo({ top: 0, behavior: how });
   }

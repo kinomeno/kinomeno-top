@@ -235,3 +235,65 @@ img.pixel { image-rendering: pixelated; }
 .dl-pager .dl-all { grid-area: all; justify-self: center; align-self: auto; border: 1px solid var(--line); background: var(--paper); border-radius: 99px; padding: 4px 22px; text-decoration: none; font-size: 14px; }
 .dl-pager .dl-all:hover { border-color: var(--accent); }
 .dl-pager a.dl-all { display: inline-block; width: auto; max-width: none; text-align: center; margin: 4px 0 8px; padding: 5px 26px; }
+
+/* ── v0.11：ヘッダーを上に固定して薄く、サイト名をモダンに ── */
+:root { --hh: 48px; }
+.site-head { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--paper) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); }
+.head-row { min-height: var(--hh); height: var(--hh); flex-wrap: nowrap; gap: 16px; }
+.logo { font-family: "Segoe UI Variable Display", "SF Pro Display", -apple-system, "Helvetica Neue", "Inter", "Roboto", Arial, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; flex: none; }
+.logo span { font-weight: 400; color: var(--accent); letter-spacing: -0.01em; }
+.head-row .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 16px; font-size: 13.5px; white-space: nowrap; align-items: center; min-width: 0; }
+.head-row .nav::-webkit-scrollbar { display: none; }
+.head-row .lang-switch { padding: 1px 10px; }
+main { padding-top: 14px; }
+.crumb { margin-top: 0; }
+@media (max-width: 600px) {
+  .head-row { gap: 12px; }
+  .logo { font-size: 17px; }
+  .head-row .nav { gap: 14px; font-size: 13px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 16px; }
+}
+
+/* 絵の送り：固定ヘッダーの下にそろえる */
+.dl-frame { min-height: calc(100vh - var(--hh)); min-height: calc(100svh - var(--hh)); scroll-margin-top: var(--hh); }
+.dl-pager { scroll-margin-top: var(--hh); }
+.dl-pic img { width: min(calc(var(--w) * var(--s) * 1px), calc((66svh - var(--hh) * .66) * var(--w) / var(--h))); }
+.dl-frame.dl-first { min-height: calc(100vh - var(--hh) - 70px); min-height: calc(100svh - var(--hh) - 70px); }
+
+/* コーナーの上：中の項目へ一望できるリンク */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 18px; }
+.jump a { display: inline-block; padding: 3px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.7; }
+.jump a:hover { border-color: var(--accent); color: var(--accent); }
+.jump-num { gap: 6px; }
+.jump-num a { min-width: 2.6em; text-align: center; padding: 2px 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* トップ：ヘッダーなし、開いてすぐ5つが一望できる */
+body.bare main { padding-top: 0; }
+body.bare .wrap { max-width: 1080px; }
+.top-hero { padding: 28px 0 6px; }
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.logo.big { font-size: 40px; margin: 0; color: var(--text); }
+.top-hero .lead { margin: 10px 0 0; font-size: 15px; color: var(--sub); }
+body.bare .tiles { grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 22px 0 8px; }
+body.bare .tile img { aspect-ratio: 16 / 10; }
+body.bare .tile-body { padding: 10px 14px 14px; }
+body.bare .tile-title { font-size: 17px; }
+body.bare .tile-text { font-size: 13px; line-height: 1.65; margin: 2px 0 8px; }
+body.bare .tile-count { font-size: 12.5px; }
+body.bare .box { margin-top: 32px; }
+@media (max-width: 960px) {
+  body.bare .tiles { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .top-hero { padding: 18px 0 2px; }
+  .logo.big { font-size: 30px; }
+  .top-hero .lead { font-size: 14px; line-height: 1.7; }
+  body.bare .tiles { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+  body.bare .tile a { flex-direction: row; align-items: stretch; }
+  body.bare .tile img { width: 104px; flex: none; aspect-ratio: auto; height: auto; min-height: 84px; border-bottom: 0; border-right: 1px solid var(--line); object-position: center; }
+  body.bare .tile-body { padding: 8px 14px; justify-content: center; }
+  body.bare .tile-title { font-size: 16px; }
+  body.bare .tile-text { margin: 0; flex: none; font-size: 12.5px; line-height: 1.55; }
+  body.bare .tile-count { margin-top: 2px; font-size: 12px; }
+}
+html { background: var(--paper); }
+.top-row .lang-switch { text-decoration: none; font-size: 13px; color: var(--sub); border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; background: var(--paper); line-height: 1.7; }

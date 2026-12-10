@@ -33,13 +33,13 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 <body>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="logo" href="/en/">Kinomeno.com</a>
+    <a class="logo" href="/en/">Kinomeno<span>.com</span></a>
     <nav class="nav">
       <a href="/en/works/">Works</a>
-      <a href="/en/old/">Older works</a>
       <a href="/en/lab/">Lab</a>
+      <a href="/en/old/">Past works</a>
+      <a href="/en/about/">About me & this site</a>
       <a href="/en/diary/">Dev diary</a>
-      <a href="/en/about/">About</a>
       <a class="lang-switch" href="/works/" hreflang="ja" lang="ja" aria-label="日本語版" onclick="try{localStorage.setItem('kn-lang','ja')}catch(e){}">日本語</a>
     </nav>
   </div>
@@ -49,6 +49,7 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 <p class="crumb"><a href="/en/">Home</a> ／ Works</p>
 <h1>Works</h1>
 <p class="lead">Browser games and small tools I am making now. Everything is free and runs in your browser: no installation, just open and play.</p>
+<nav class="jump"><a href="/en/works/horihori/">Dig Factory Tycoon</a><a href="/en/works/song2game/">Song2Game</a><a href="/en/works/wavea/">wavea</a><a href="/en/works/econofuri/">eco nofuri</a><a href="/en/works/lifegrid/">LIFE GRID</a><a href="/en/works/kagakukan/">Kinomeno Science Museum</a><a href="/en/works/totonoe/">Totonoe</a></nav>
 <ul class="cards">
   <li class="card">
     <a class="card-link" href="/en/works/horihori/">
@@ -125,7 +126,7 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
     </p>
     <p class="foot-links small">
       <a href="/en/">Home</a>
-      <a href="/en/about/">About</a>
+      <a href="/en/about/">About me & this site</a>
       <a href="/en/privacy/">Privacy policy</a>
     </p>
     <p class="small">© 2026 キノメノ / Kinomeno</p>

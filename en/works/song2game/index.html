@@ -21,13 +21,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="https://www.kinomeno.com/llms.txt" title="llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "VideoGame", "name": "Song2Game", "url": "https://song2game.kinomeno.com", "description": "Turn a song file you own into a rhythm game on the spot, and play it right away.", "inLanguage": "en", "applicationCategory": "Game", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "author": {"@type": "Person", "name": "キノメノ / Kinomeno", "url": "https://www.kinomeno.com/"}, "image": "https://www.kinomeno.com/img/song2game/og.jpg", "screenshot": ["https://www.kinomeno.com/img/song2game/hero.webp", "https://www.kinomeno.com/img/song2game/ready.webp", "https://www.kinomeno.com/img/song2game/top-sp.webp", "https://www.kinomeno.com/img/song2game/play-sp.webp"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kinomeno.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Song2Game", "item": "https://www.kinomeno.com/en/works/song2game/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "VideoGame", "name": "Song2Game", "url": "https://song2game.kinomeno.com", "description": "Turn a song file you own into a rhythm game on the spot, and play it right away.", "inLanguage": "en", "applicationCategory": "Game", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "author": {"@type": "Person", "name": "キノメノ / Kinomeno", "url": "https://www.kinomeno.com/"}, "image": "https://www.kinomeno.com/img/song2game/og.jpg", "screenshot": ["https://www.kinomeno.com/img/song2game/hero.webp", "https://www.kinomeno.com/img/song2game/ready.webp", "https://www.kinomeno.com/img/song2game/top-sp.webp", "https://www.kinomeno.com/img/song2game/play-sp.webp"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kinomeno.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Works", "item": "https://www.kinomeno.com/en/works/"}, {"@type": "ListItem", "position": 3, "name": "Song2Game", "item": "https://www.kinomeno.com/en/works/song2game/"}]}]}</script>
 <meta name="google-adsense-account" content="ca-pub-8328461906614341">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=0.10">
+<link rel="stylesheet" href="/style.css?v=0.11">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8328461906614341" crossorigin="anonymous"></script>
 <script>/* アクセス計測 kn-track：本番ドメインの時だけ読み込む。ゴール＝作品の「開く」ボタンを押した */
-(function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.10'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
+(function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.11'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
 document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest && ev.target.closest('a.btn'); if (a && window.knTrack) window.knTrack('goal'); }); } catch (e) { } })();</script>
 </head>
 <body>
@@ -35,8 +35,9 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
   <div class="wrap head-row">
     <a class="logo" href="/en/">Kinomeno.com</a>
     <nav class="nav">
-      <a href="/en/#works">Works</a>
-      <a href="/en/#old">Older works</a>
+      <a href="/en/works/">Works</a>
+      <a href="/en/old/">Older works</a>
+      <a href="/en/lab/">Lab</a>
       <a href="/en/diary/">Dev diary</a>
       <a href="/en/about/">About</a>
       <a class="lang-switch" href="/works/song2game/" hreflang="ja" lang="ja" aria-label="日本語版" onclick="try{localStorage.setItem('kn-lang','ja')}catch(e){}">日本語</a>
@@ -45,19 +46,19 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 </header>
 <main class="wrap">
 
-<p class="crumb"><a href="/en/">Home</a> ／ <a href="/en/#works">Works</a> ／ Song2Game</p>
+<p class="crumb"><a href="/en/">Home</a> ／ <a href="/en/works/">Works</a> ／ Song2Game</p>
 <article class="work">
   <span class="kind">Game / Tool</span>
   <h1>Song2Game<span class="en"></span></h1>
   <p class="lead">Turn a song file you own into a rhythm game on the spot, and play it right away.</p>
   <p class="cta"><a class="btn" href="https://song2game.kinomeno.com" target="_blank" rel="noopener">Open Song2Game ↗</a><br>
   <span class="small">https://song2game.kinomeno.com</span><br><span class="small">Most works can switch to English inside the app.</span></p>
-  <div class="showcase"><figure class="pc-frame"><span class="dots"></span><img src="/img/song2game/hero.webp?v=0.10" alt="Song2Game&#x27;s top screen with sample songs and a place to drop your own song" width="1200" height="750" decoding="async"></figure><figure class="phone-frame"><img src="/img/song2game/phone.webp?v=0.10" alt="Song2Game on a smartphone" width="560" height="1212" decoding="async"></figure></div>
+  <div class="showcase"><figure class="pc-frame"><span class="dots"></span><img src="/img/song2game/hero.webp?v=0.11" alt="Song2Game&#x27;s top screen with sample songs and a place to drop your own song" width="1200" height="750" decoding="async"></figure><figure class="phone-frame"><img src="/img/song2game/phone.webp?v=0.11" alt="Song2Game on a smartphone" width="560" height="1212" decoding="async"></figure></div>
 <h2>What is it?</h2>
 <p>Song2Game builds a rhythm game from any music file you own. It analyses the tempo and the sounds of the song inside your browser and places the notes (the timing marks you hit) automatically.</p>
 <p>Difficulty is chosen by the number of lanes. With one lane you can tap anywhere; with more lanes, low sounds go left and high sounds go right, so each instrument gets its own place to hit.</p>
 <h2>Screenshots</h2>
-<div class="gallery"><figure class="g-item"><a href="/img/song2game/ready.webp?v=0.10" target="_blank" rel="noopener"><img src="/img/song2game/ready.webp?v=0.10" alt="Pick a song and the game is ready in moments." width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Pick a song and the game is ready in moments.</figcaption></figure><figure class="g-item g-tall"><a href="/img/song2game/top-sp.webp?v=0.10" target="_blank" rel="noopener"><img src="/img/song2game/top-sp.webp?v=0.10" alt="On a phone too, start with a sample song or your own." width="560" height="1212" loading="lazy" decoding="async"></a><figcaption>On a phone too, start with a sample song or your own.</figcaption></figure><figure class="g-item g-tall"><a href="/img/song2game/play-sp.webp?v=0.10" target="_blank" rel="noopener"><img src="/img/song2game/play-sp.webp?v=0.10" alt="Tap in time with the notes flowing down." width="560" height="1212" loading="lazy" decoding="async"></a><figcaption>Tap in time with the notes flowing down.</figcaption></figure></div>
+<div class="gallery"><figure class="g-item"><a href="/img/song2game/ready.webp?v=0.11" target="_blank" rel="noopener"><img src="/img/song2game/ready.webp?v=0.11" alt="Pick a song and the game is ready in moments." width="1200" height="750" loading="lazy" decoding="async"></a><figcaption>Pick a song and the game is ready in moments.</figcaption></figure><figure class="g-item g-tall"><a href="/img/song2game/top-sp.webp?v=0.11" target="_blank" rel="noopener"><img src="/img/song2game/top-sp.webp?v=0.11" alt="On a phone too, start with a sample song or your own." width="560" height="1212" loading="lazy" decoding="async"></a><figcaption>On a phone too, start with a sample song or your own.</figcaption></figure><figure class="g-item g-tall"><a href="/img/song2game/play-sp.webp?v=0.11" target="_blank" rel="noopener"><img src="/img/song2game/play-sp.webp?v=0.11" alt="Tap in time with the notes flowing down." width="560" height="1212" loading="lazy" decoding="async"></a><figcaption>Tap in time with the notes flowing down.</figcaption></figure></div>
 <h2>How to use</h2>
 <ol><li>Choose a music file (or a sample song)</li><li>Choose the difficulty (number of lanes)</li><li>Play, then check your score on the result screen</li></ol>
 <h2>Who is it for?</h2>
@@ -67,8 +68,8 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 
 </article>
 <nav class="pager">
-  <a href="/en/works/horihori/"><img src="/img/horihori/card.webp?v=0.10" alt="" width="640" height="400" loading="lazy">← Dig Factory Tycoon</a>
-  <a class="next" href="/en/works/wavea/"><img src="/img/wavea/card.webp?v=0.10" alt="" width="640" height="400" loading="lazy">wavea →</a>
+  <a href="/en/works/horihori/"><img src="/img/horihori/card.webp?v=0.11" alt="" width="640" height="400" loading="lazy">← Dig Factory Tycoon</a>
+  <a class="next" href="/en/works/wavea/"><img src="/img/wavea/card.webp?v=0.11" alt="" width="640" height="400" loading="lazy">wavea →</a>
 </nav>
 </main>
 <footer class="site-foot">

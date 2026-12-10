@@ -168,3 +168,61 @@ img.pixel { image-rendering: pixelated; }
 .d-list.compact a { flex-direction: row; gap: 14px; align-items: baseline; padding: 8px 2px; }
 .d-list.compact .d-title { font-size: 15px; }
 .diary-pager a { width: auto; max-width: none; }
+
+/* ───── v0.11 トップのメニュー・実験室 ───── */
+/* トップ：各コーナーへの入り口 */
+.tiles { list-style: none; padding: 0; margin: 20px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.tile a { display: flex; flex-direction: column; height: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.tile a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tile img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: #fff; }
+.tile-body { display: flex; flex-direction: column; flex: 1; padding: 14px 20px 18px; }
+.tile-title { font-size: 22px; font-weight: 700; line-height: 1.5; }
+.tile-text { font-size: 14px; color: var(--sub); line-height: 1.75; flex: 1; margin: 4px 0 10px; }
+.tile-count { font-size: 13px; color: var(--accent); }
+
+/* 実験室：ドローイング・ラボの一覧 */
+.dl-quote { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 12px 18px 2px; margin: 18px 0 8px; }
+.dl-quote p { margin-bottom: 10px; }
+.dl-list { list-style: none; padding: 0; margin: 24px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.dl-list a { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.dl-list a:hover .dl-name { color: var(--accent); }
+.dl-thumb { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; overflow: hidden; }
+.dl-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.dl-list a:hover .dl-thumb { border-color: var(--accent); }
+.dl-no { font-size: 12px; color: var(--sub); margin-top: 6px; }
+.dl-name { font-weight: 700; font-size: 14px; line-height: 1.5; word-break: break-word; }
+.dl-meta { font-size: 12px; color: var(--sub); }
+
+/* 実験室：1篇のページ。絵1枚＝画面いっぱいの枠（次の絵は画面に入らない） */
+.dl-head { padding: 4px 0 8px; }
+.dl-head h1 { margin-top: 8px; word-break: break-word; }
+.dl-head .small { margin-bottom: 6px; }
+.dl-frame { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 0; }
+.dl-card { --s: 1.6; margin: 0; width: fit-content; max-width: 100%; display: grid; grid-template-columns: fit-content(64%) minmax(8em, 1fr); background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 0 0 8px var(--accent-soft), 0 14px 36px rgba(0, 0, 0, .08); }
+.dl-pic { display: flex; align-items: center; justify-content: center; background: #fff; border: 0; border-right: 1px solid var(--line); padding: 20px; cursor: zoom-in; }
+.dl-pic img { width: min(calc(var(--w) * var(--s) * 1px), calc(66svh * var(--w) / var(--h))); max-width: 100%; height: auto; }
+.dl-words { display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px 26px; font-size: 16px; line-height: 2.2; letter-spacing: .14em; min-width: 9em; }
+.dl-count { font-size: 12px; color: var(--sub); margin: 18px 0 0; letter-spacing: .1em; }
+@media (max-width: 600px) { .dl-card { --s: 1.1; grid-template-columns: fit-content(62%) minmax(6.5em, 1fr); } .dl-pic { padding: 12px; } .dl-words { padding: 14px 10px; font-size: 14px; letter-spacing: .08em; min-width: 6.5em; } }
+.dl-pager { align-items: flex-end; margin-top: 8px; }
+.dl-pager .dl-thumb { width: 100%; aspect-ratio: 16 / 10; }
+.dl-pager a.prev, .dl-pager a.next { width: 34%; }
+.dl-pager .dl-all { align-self: center; }
+/* 送りボタン（右下） */
+.dl-ctl { position: fixed; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 8px; z-index: 10; }
+.dl-ctl button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--accent); font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); }
+.dl-ctl button:hover { border-color: var(--accent); }
+.dl-ctl button[data-go="next"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+/* 大きく見る */
+.dl-zoom { border: 0; padding: 0; background: #fff; border-radius: 10px; max-width: 96vw; max-height: 96svh; overflow: auto; cursor: zoom-out; }
+.dl-zoom::backdrop { background: rgba(0, 0, 0, .72); }
+.dl-zoom img { width: min(calc(var(--w) * 3px), 92vw, calc(90svh * var(--w) / var(--h))); height: auto; max-width: none; padding: 16px; }
+.dl-zoom-close { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 26px; color: #666; cursor: pointer; }
+/* 1枚目の枠：上に見出し、残りの高さの真ん中に絵（開いた時に次の絵が見えない高さ） */
+.dl-frame.dl-first { min-height: calc(100vh - 110px); min-height: calc(100svh - 110px); justify-content: flex-start; padding-top: 0; }
+.dl-first .dl-head { align-self: stretch; }
+.dl-first .dl-card { margin: auto 0 0; }
+.dl-first .dl-count { margin-bottom: auto; }
+.dl-name { overflow-wrap: anywhere; }
+.dl-pager .dl-thumb img { border: 0; border-radius: 0; aspect-ratio: auto; object-fit: contain; height: 100%; }

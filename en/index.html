@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var ua=navigator.userAgent||'';if(/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(ua))return;var s=localStorage.getItem('kn-lang');var n=((navigator.languages&&navigator.languages[0])||navigator.language||'ja').toLowerCase();var want=s||(n.indexOf('ja')===0?'ja':'en');if(want!=='en')location.replace('/'+location.search+location.hash);}catch(e){}})();</script>
 <title>Kinomeno.com — small browser games and tools by Kinomeno</title>
-<meta name="description" content="Free browser games and small tools made by Kinomeno, an independent creator in Japan. No installation: everything runs in your browser.">
+<meta name="description" content="Free browser games and small tools, older works and experimental drawings by Kinomeno, an independent creator in Japan. No installation: everything runs in your browser.">
 <link rel="canonical" href="https://www.kinomeno.com/en/">
 <link rel="alternate" hreflang="ja" href="https://www.kinomeno.com/">
 <link rel="alternate" hreflang="en" href="https://www.kinomeno.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://www.kinomeno.com/">
 <meta property="og:title" content="Kinomeno.com — small browser games and tools by Kinomeno">
-<meta property="og:description" content="Free browser games and small tools made by Kinomeno, an independent creator in Japan. No installation: everything runs in your browser.">
+<meta property="og:description" content="Free browser games and small tools, older works and experimental drawings by Kinomeno, an independent creator in Japan. No installation: everything runs in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kinomeno.com/en/">
 <meta property="og:site_name" content="Kinomeno.com">
@@ -21,13 +21,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" href="https://www.kinomeno.com/llms.txt" title="llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Kinomeno.com", "url": "https://www.kinomeno.com/", "inLanguage": ["ja", "en"]}, {"@type": "Person", "name": "キノメノ / Kinomeno", "url": "https://www.kinomeno.com/", "sameAs": ["https://note.com/kinomeno", "https://x.com/kinome_no", "https://ko-fi.com/kinomeno"]}, {"@type": "ItemList", "name": "Works by Kinomeno", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.kinomeno.com/en/works/horihori/", "name": "Dig Factory Tycoon"}, {"@type": "ListItem", "position": 2, "url": "https://www.kinomeno.com/en/works/song2game/", "name": "Song2Game"}, {"@type": "ListItem", "position": 3, "url": "https://www.kinomeno.com/en/works/wavea/", "name": "wavea"}, {"@type": "ListItem", "position": 4, "url": "https://www.kinomeno.com/en/works/econofuri/", "name": "eco nofuri"}, {"@type": "ListItem", "position": 5, "url": "https://www.kinomeno.com/en/works/lifegrid/", "name": "LIFE GRID"}, {"@type": "ListItem", "position": 6, "url": "https://www.kinomeno.com/en/works/kagakukan/", "name": "Kinomeno Science Museum"}, {"@type": "ListItem", "position": 7, "url": "https://www.kinomeno.com/en/works/totonoe/", "name": "Totonoe"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Kinomeno.com", "url": "https://www.kinomeno.com/", "inLanguage": ["ja", "en"]}, {"@type": "Person", "name": "キノメノ / Kinomeno", "url": "https://www.kinomeno.com/", "sameAs": ["https://note.com/kinomeno", "https://x.com/kinome_no", "https://ko-fi.com/kinomeno"]}]}</script>
 <meta name="google-adsense-account" content="ca-pub-8328461906614341">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=0.10">
+<link rel="stylesheet" href="/style.css?v=0.11">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8328461906614341" crossorigin="anonymous"></script>
 <script>/* アクセス計測 kn-track：本番ドメインの時だけ読み込む。ゴール＝作品の「開く」ボタンを押した */
-(function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.10'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
+(function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.11'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
 document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest && ev.target.closest('a.btn'); if (a && window.knTrack) window.knTrack('goal'); }); } catch (e) { } })();</script>
 </head>
 <body>
@@ -35,8 +35,9 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
   <div class="wrap head-row">
     <a class="logo" href="/en/">Kinomeno.com</a>
     <nav class="nav">
-      <a href="/en/#works">Works</a>
-      <a href="/en/#old">Older works</a>
+      <a href="/en/works/">Works</a>
+      <a href="/en/old/">Older works</a>
+      <a href="/en/lab/">Lab</a>
       <a href="/en/diary/">Dev diary</a>
       <a href="/en/about/">About</a>
       <a class="lang-switch" href="/" hreflang="ja" lang="ja" aria-label="日本語版" onclick="try{localStorage.setItem('kn-lang','ja')}catch(e){}">日本語</a>
@@ -47,147 +48,33 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 
 <section class="hero">
   <h1>Kinomeno.com</h1>
-  <p class="lead">Small browser games and tools made by Kinomeno, an independent creator in Japan.<br>Everything is free and runs in your browser: no installation, just open and play.</p>
-  <div class="hero-strip" aria-hidden="true">
-    <img src="/img/horihori/hero.webp?v=0.10" alt="" width="1200" height="630" decoding="async">
-    <img src="/img/wavea/art-marble.webp?v=0.10" alt="" decoding="async">
-    <img src="/img/kagakukan/hero.webp?v=0.10" alt="" decoding="async">
-  </div>
+  <p class="lead">A home for things made by Kinomeno, an independent creator in Japan.<br>The games and tools are free and run in your browser: no installation, just open and play.</p>
 </section>
 
-<section id="works">
-  <h2>Works</h2>
-  <ul class="cards">
-  <li class="card">
-    <a class="card-link" href="/en/works/horihori/">
-      <img class="thumb" src="/img/horihori/card.webp?v=0.10" alt="Dig Factory Tycoon" width="640" height="400" loading="lazy" decoding="async">
-      <span class="card-body"><span class="kind">Game</span>
-      <span class="card-title">Dig Factory Tycoon<span class="en"> </span></span>
-      <span class="card-text">A vertical mining-management game: dig down, carry resources, process them and sell them.</span>
-      <span class="more">Read more →</span></span>
-    </a>
-  </li>
-  <li class="card">
-    <a class="card-link" href="/en/works/song2game/">
-      <img class="thumb" src="/img/song2game/card.webp?v=0.10" alt="Song2Game" width="640" height="400" loading="lazy" decoding="async">
-      <span class="card-body"><span class="kind">Game / Tool</span>
-      <span class="card-title">Song2Game<span class="en"> </span></span>
-      <span class="card-text">Turn a song file you own into a rhythm game on the spot, and play it right away.</span>
-      <span class="more">Read more →</span></span>
-    </a>
-  </li>
-  <li class="card">
-    <a class="card-link" href="/en/works/wavea/">
-      <img class="thumb" src="/img/wavea/card.webp?v=0.10" alt="wavea" width="640" height="400" loading="lazy" decoding="async">
-      <span class="card-body"><span class="kind">Tool</span>
-      <span class="card-title">wavea<span class="en"> </span></span>
-      <span class="card-text">Make flowing pattern images and videos from waves, noise and repetition, right in your browser.</span>
-      <span class="more">Read more →</span></span>
-    </a>
-  </li>
-  <li class="card">
-    <a class="card-link" href="/en/works/econofuri/">
-      <img class="thumb" src="/img/econofuri/card.webp?v=0.10" alt="eco nofuri" width="640" height="400" loading="lazy" decoding="async">
-      <span class="card-body"><span class="kind">Tool</span>
-      <span class="card-title">eco nofuri<span class="en"> </span></span>
-      <span class="card-text">A tongue-in-cheek printing app that puts a fake &quot;scrap paper&quot; design on the back of your document.</span>
-      <span class="more">Read more →</span></span>
-    </a>
-  </li>
-  <li class="card">
-    <a class="card-link" href="/en/works/lifegrid/">
-      <img class="thumb" src="/img/lifegrid/card.webp?v=0.10" alt="LIFE GRID" width="640" height="400" loading="lazy" decoding="async">
-      <span class="card-body"><span class="kind">Simulation</span>
-      <span class="card-title">LIFE GRID<span class="en"> </span></span>
-      <span class="card-text">Watch life evolve on its own in a world where only the rules are fixed.</span>
-      <span class="more">Read more →</span></span>
-    </a>
-  </li>
-  <li class="card">
-    <a class="card-link" href="/en/works/kagakukan/">
-      <img class="thumb" src="/img/kagakukan/card.webp?v=0.10" alt="Kinomeno Science Museum" width="640" height="400" loading="lazy" decoding="async">
-      <span class="card-body"><span class="kind">Learning</span>
-      <span class="card-title">Kinomeno Science Museum<span class="en"> </span></span>
-      <span class="card-text">A children&#x27;s science museum in your browser, full of exhibits you learn by touching.</span>
-      <span class="more">Read more →</span></span>
-    </a>
-  </li>
-  <li class="card">
-    <a class="card-link" href="/en/works/totonoe/">
-      <img class="thumb" src="/img/totonoe/card.webp?v=0.10" alt="Totonoe" width="640" height="400" loading="lazy" decoding="async">
-      <span class="card-body"><span class="kind">Tool</span>
-      <span class="card-title">Totonoe<span class="en"> </span></span>
-      <span class="card-text">Fit your images to the size of a note.com header image (1920×1006) in one step.</span>
-      <span class="more">Read more →</span></span>
-    </a>
-  </li>
-  </ul>
-</section>
-
-<section id="old">
-  <h2>Older works</h2>
-  <p class="small">Things I made long ago that could no longer be played, rebuilt for today's browsers. You can play them right here on this site.</p>
-  <ul class="cards">
-  <li class="card">
-    <a class="card-link" href="/en/old/akaao/">
-      <img class="thumb" src="/img/akaao/card.webp?v=0.10" alt="Akaao" width="640" height="400" loading="lazy" decoding="async">
-      <span class="card-body"><span class="kind">Older work (2006)</span>
-      <span class="card-title">Akaao<span class="en"> </span></span>
-      <span class="card-text">A 30-second territory battle: run with the mouse and flip tiles to your color. A 2006 Flash game, rebuilt to play in today&#x27;s browsers.</span>
-      <span class="more">Read more & play →</span></span>
-    </a>
-  </li>
-  <li class="card">
-    <a class="card-link" href="/en/old/zombioni/">
-      <img class="thumb" src="/img/zombioni/card.webp?v=0.10" alt="Zombie Oni" width="640" height="400" loading="lazy" decoding="async">
-      <span class="card-body"><span class="kind">Older work (2008)</span>
-      <span class="card-title">Zombie Oni<span class="en"> </span></span>
-      <span class="card-text">A game of tag where the zombies are &quot;it&quot;: run from a growing crowd of zombies for as long as you can. A 2008 Flash game, playable here as it was.</span>
-      <span class="more">Read more & play →</span></span>
-    </a>
-  </li>
-  <li class="card">
-    <a class="card-link" href="/en/old/mushi3d/">
-      <img class="thumb" src="/img/mushi3d/card.webp?v=0.10" alt="Bug 3D" width="640" height="400" loading="lazy" decoding="async">
-      <span class="card-body"><span class="kind">Older work (2009)</span>
-      <span class="card-title">Bug 3D<span class="en"> </span></span>
-      <span class="card-text">Fly a plane and drop bombs on the bugs in a field drawn to look 3D. A small 2009 Flash game.</span>
-      <span class="more">Read more & play →</span></span>
-    </a>
-  </li>
-  <li class="card">
-    <a class="card-link" href="/en/old/mousesabaki/">
-      <img class="thumb" src="/img/mousesabaki/card.webp?v=0.10" alt="Mouse Sabaki" width="640" height="400" loading="lazy" decoding="async">
-      <span class="card-body"><span class="kind">Older work (2010)</span>
-      <span class="card-title">Mouse Sabaki<span class="en"> </span></span>
-      <span class="card-text">Nine mini-games that test how fast and accurately you handle the mouse, made in 2010 as something to fiddle with while thinking.</span>
-      <span class="more">Read more & play →</span></span>
-    </a>
-  </li>
-  </ul>
-</section>
-
-<section id="diary" class="box">
-  <h2>Dev diary</h2>
-  <p>A diary of how this site is being built, written by Claude, the AI that helps build it (in Japanese).</p>
-  <p><a href="/en/diary/">See the diary →</a></p>
-</section>
+<ul class="tiles">
+  <li class="tile"><a href="/en/works/">
+    <img src="/img/horihori/card.webp?v=0.11" alt="" width="640" height="400" loading="eager" decoding="async">
+    <span class="tile-body"><span class="tile-title">Works</span><span class="tile-text">Browser games and small tools. What I am making now.</span><span class="tile-count">7 works →</span></span>
+  </a></li>
+  <li class="tile"><a href="/en/old/">
+    <img src="/img/zombioni/card.webp?v=0.11" alt="" width="640" height="400" loading="eager" decoding="async">
+    <span class="tile-body"><span class="tile-title">Older works</span><span class="tile-text">Games I made around 2006–2010, rebuilt so they play in today&#x27;s browsers.</span><span class="tile-count">4 works →</span></span>
+  </a></li>
+  <li class="tile"><a href="/en/lab/">
+    <img src="/img/lab/card.webp?v=0.11" alt="" width="640" height="400" loading="lazy" decoding="async">
+    <span class="tile-body"><span class="tile-title">Lab</span><span class="tile-text">Sketches and experiments that come before a finished work. Drawing Lab: drawings with short poems.</span><span class="tile-count">29 sets, 279 drawings →</span></span>
+  </a></li>
+  <li class="tile"><a href="/en/diary/">
+    <img src="/img/diary/2026-12-09/three.webp?v=0.11" alt="" width="640" height="400" loading="lazy" decoding="async">
+    <span class="tile-body"><span class="tile-title">Dev diary</span><span class="tile-text">How this site is being built, written by Claude, the AI that helps build it (in Japanese).</span><span class="tile-count">2 entries →</span></span>
+  </a></li>
+</ul>
 
 <section class="box">
   <h2>About Kinomeno</h2>
   <p>Kinomeno is an independent creator in Japan who makes games and slightly unusual tools and publishes them on the web.
-  The rule is "turn an idea into something you can touch, first", and with the help of AI, small works keep being added little by little.
-  Notes on the making are written on note (in Japanese), and news about new works goes out on X.</p>
-  <p><a href="/en/about/">More about this site →</a></p>
-</section>
-
-<section class="box">
-  <h2>Links</h2>
-  <ul class="link-list">
-    <li><a href="https://note.com/kinomeno" target="_blank" rel="noopener">note (making-of diary, in Japanese)</a></li>
-    <li><a href="https://x.com/kinome_no" target="_blank" rel="noopener">X (@kinome_no): news about new works and updates</a></li>
-    <li><a href="https://ko-fi.com/kinomeno" target="_blank" rel="noopener">Ko-fi (support the work)</a></li>
-  </ul>
+  The rule is "turn an idea into something you can touch, first", and with the help of AI, small works keep being added little by little.</p>
+  <p class="foot-links"><a href="/en/about/">About this site →</a><a href="https://note.com/kinomeno" target="_blank" rel="noopener">note</a><a href="https://x.com/kinome_no" target="_blank" rel="noopener">X (@kinome_no)</a><a href="https://ko-fi.com/kinomeno" target="_blank" rel="noopener">Ko-fi</a></p>
 </section>
 </main>
 <footer class="site-foot">

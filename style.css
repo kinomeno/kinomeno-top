@@ -297,3 +297,21 @@ body.bare .box { margin-top: 32px; }
 }
 html { background: var(--paper); }
 .top-row .lang-switch { text-decoration: none; font-size: 13px; color: var(--sub); border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; background: var(--paper); line-height: 1.7; }
+
+/* v0.11：トップの題を中央に、絵の↓ボタンは画面の下の中央に大きく、アプリのページの下にも「開く」 */
+.top-hero { position: relative; padding: 64px 0 10px; text-align: center; }
+.top-lang { position: absolute; top: 16px; right: 0; }
+.top-lang .lang-switch { text-decoration: none; font-size: 13px; color: var(--sub); border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; background: var(--paper); line-height: 1.7; }
+.logo.big { display: inline-block; font-size: 44px; }
+body.bare .tiles { margin-top: 30px; }
+@media (max-width: 640px) {
+  .top-hero { padding: 48px 0 4px; }
+  .top-lang { top: 10px; }
+  .logo.big { font-size: 34px; }
+  body.bare .tiles { margin-top: 20px; }
+}
+.dl-ctl button[data-go="next"] { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); width: 68px; height: 68px; font-size: 30px; box-shadow: 0 6px 20px rgba(0, 0, 0, .18); }
+.dl-ctl button[data-go="next"]:hover { transform: translateX(-50%) translateY(-1px); }
+.dl-frame { padding-bottom: 96px; }
+.dl-first .dl-count { margin-bottom: auto; }
+.cta-more { margin: 36px 0 8px; text-align: center; }

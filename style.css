@@ -226,3 +226,12 @@ img.pixel { image-rendering: pixelated; }
 .dl-first .dl-count { margin-bottom: auto; }
 .dl-name { overflow-wrap: anywhere; }
 .dl-pager .dl-thumb img { border: 0; border-radius: 0; aspect-ratio: auto; object-fit: contain; height: 100%; }
+/* ページ下の送り：前の篇｜次の篇 を左右に、その下の真ん中に「一覧へ」（画面の幅によらず並びがずれない） */
+.dl-pager { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "prev next" "all all"; gap: 12px 16px; align-items: start; }
+.dl-pager > :first-child { grid-area: prev; }
+.dl-pager > :last-child { grid-area: next; }
+.dl-pager a.prev, .dl-pager a.next { width: auto; max-width: 300px; margin: 0; font-size: 13px; line-height: 1.5; }
+.dl-pager a.next { justify-self: end; }
+.dl-pager .dl-all { grid-area: all; justify-self: center; align-self: auto; border: 1px solid var(--line); background: var(--paper); border-radius: 99px; padding: 4px 22px; text-decoration: none; font-size: 14px; }
+.dl-pager .dl-all:hover { border-color: var(--accent); }
+.dl-pager a.dl-all { display: inline-block; width: auto; max-width: none; text-align: center; margin: 4px 0 8px; padding: 5px 26px; }

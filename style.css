@@ -407,3 +407,9 @@ body.bare .tiles { margin-top: 30px; }
 /* 壁紙：見本を上に置き、壁紙の一覧はその下で枠の中だけ動く（見本が遠くならないように） */
 .sz-demo { padding: 22px 14px; margin-bottom: 10px; }
 .sz-tiles { max-height: 300px; overflow-y: auto; }
+/* 角を丸くする部品：4倍で、部品なしの四角と並べる */
+.wk-k4 { grid-column: 1 / -1; }
+.wk-pair { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; align-items: stretch; }
+.wk-plain { display: grid; place-items: center; color: #555; font-size: 13px; min-height: 120px; }
+.wk-k4 .wk-box { grid-template-columns: 40px 1fr 40px; grid-template-rows: 40px auto 40px; }
+.wk-k4 .wk-box > img { width: 40px; height: 40px; }

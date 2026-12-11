@@ -350,3 +350,16 @@ body.bare .tiles { margin-top: 30px; }
 /* 文章：note の見出し画像（白地の絵なのでダークモードでも枠で囲う） */
 .w-eye { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 640 / 335; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #fff; margin-bottom: 8px; }
 @media (prefers-color-scheme: dark) { .w-eye { filter: brightness(.92); } }
+/* v0.12 絵のページ：はじめは題と説明だけの画面 → ▽で1枚目へ。1枚＝1画面（次の絵が見切れない）。▽は最後の絵で消える（キノメノ指示） */
+.dl-intro { min-height: calc(100vh - var(--hh) - 60px); min-height: calc(100svh - var(--hh) - 60px); display: flex; flex-direction: column; justify-content: center; padding: 0 0 120px; }
+.dl-intro h1 { font-size: clamp(30px, 8vw, 48px); }
+.dl-guide { margin-top: 14px; }
+.dl-frame, .dl-frame.dl-first { min-height: calc(100vh - var(--hh)); min-height: calc(100lvh - var(--hh)); justify-content: center; padding: 40px 0 120px; }
+.dl-frame + .dl-frame { margin-top: 24px; }
+.dl-pic img { width: min(calc(var(--w) * var(--s) * 1px), calc((58svh - var(--hh) * .58) * var(--w) / var(--h))); }
+.dl-ctl button[data-go="next"] { width: 64px; height: 64px; padding: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--paper) 82%, transparent); color: var(--accent); border: 1px solid var(--line); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(0, 0, 0, .14); transition: opacity .25s, transform .15s; }
+.dl-ctl button[data-go="next"] svg { width: 34px; height: 34px; margin-top: 4px; }
+.dl-ctl button[data-go="next"]:hover { border-color: var(--accent); }
+.dl-ctl button.dl-hide { opacity: 0; pointer-events: none; }
+.dl-ctl button[data-go="prev"], .dl-ctl button[data-go="top"] { width: 40px; height: 40px; font-size: 17px; opacity: .85; }
+.dl-ctl button[data-go].dl-hide { opacity: 0; pointer-events: none; }

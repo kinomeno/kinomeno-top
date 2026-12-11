@@ -23,18 +23,29 @@
   function next() {
     var i = current();
     // 今の枠の上の端がずれていたら、まずその枠にそろえる
-    if (i > 0 && frames[i].getBoundingClientRect().top - hh() > 8) return go(frames[i]);
+    if (i >= 0 && frames[i].getBoundingClientRect().top - hh() > 8) return go(frames[i]);
     if (i + 1 < frames.length) go(frames[i + 1]);
     else go(document.querySelector(".dl-pager"));
   }
   function prev() {
     var i = current();
-    if (i < 0) return window.scrollTo({ top: 0, behavior: how });
-    // 1枚目の枠は見出しといっしょなので、戻る時はページのいちばん上へ
-    if (i > 0 && frames[i].getBoundingClientRect().top - hh() < -8) return go(frames[i]);
-    if (i > 1) go(frames[i - 1]);
+    if (i >= 0 && frames[i].getBoundingClientRect().top - hh() < -8) return go(frames[i]);
+    if (i >= 1) go(frames[i - 1]);
     else window.scrollTo({ top: 0, behavior: how });
   }
+  // ▽は最後の絵まで来たら消す。↑と⤒ははじめの画面では出さない
+  var bNext = document.querySelector('.dl-ctl [data-go="next"]');
+  var bBack = document.querySelectorAll('.dl-ctl [data-go="prev"], .dl-ctl [data-go="top"]');
+  function sync() {
+    var i = current();
+    var last = frames[frames.length - 1].getBoundingClientRect();
+    var atEnd = i === frames.length - 1 || last.bottom < window.innerHeight * 0.6;
+    if (bNext) bNext.classList.toggle("dl-hide", atEnd);
+    bBack.forEach(function (b) { b.classList.toggle("dl-hide", i < 0 && window.scrollY < 40); });
+  }
+  window.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync);
+  sync();
 
   document.querySelectorAll(".dl-ctl button").forEach(function (b) {
     b.addEventListener("click", function () {

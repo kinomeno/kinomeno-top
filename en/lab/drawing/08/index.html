@@ -50,12 +50,13 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 
 <p class="crumb"><a href="/en/">Home</a> ／ <a href="/en/lab/">Lab</a> ／ <a href="/en/lab/drawing/">Drawing Lab</a> ／ No.08</p>
 <div class="dl-frames">
-<section class="dl-frame dl-first" id="d1">
-  <header class="dl-head">
+<header class="dl-head dl-intro" id="d0">
     <span class="kind">Drawing Lab No.08 / 29</span>
     <h1>moyou_<wbr>no_<wbr>kaihatsujo</h1>
-    <p class="small">Drawn around Dec 2006 / 25 drawings / words in Japanese<br>Use the ↓ button (or the ↓ key) to go one drawing at a time. Tap a drawing to see it larger.</p>
+    <p class="small">Drawn around Dec 2006 / 25 drawings / words in Japanese</p>
+    <p class="small dl-guide">Use ▽ below (or the ↓ key) to go one drawing at a time. Tap a drawing to see it larger.</p>
   </header>
+<section class="dl-frame" id="d1">
   <figure class="dl-card">
     <button class="dl-pic" type="button" aria-label="View larger" style="--w:92;--h:80"><img src="/img/lab/drawing/08/01.gif" alt="ほのうのようにもえる" width="92" height="80" loading="eager" decoding="async"></button>
     <figcaption class="dl-words">ほのうの<br>ように<br>もえる</figcaption>
@@ -238,11 +239,11 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 </nav>
 <nav class="dl-ctl" aria-label="Drawing navigation">
   <button type="button" data-go="prev" aria-label="Previous drawing">↑</button>
-  <button type="button" data-go="next" aria-label="Next drawing">↓</button>
+  <button type="button" data-go="next" aria-label="Next drawing"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M8 13 L32 13 L20 31 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></button>
   <button type="button" data-go="top" aria-label="Back to top">⤒</button>
 </nav>
 <dialog class="dl-zoom"><form method="dialog"><button class="dl-zoom-close" aria-label="Close">×</button></form><img alt=""></dialog>
-<script src="/js/drawing.js?v=0.12" defer></script>
+<script src="/js/drawing.js?v=3795" defer></script>
 </main>
 <footer class="site-foot">
   <div class="wrap">

@@ -50,12 +50,13 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 
 <p class="crumb"><a href="/">トップ</a> ／ <a href="/lab/">実験室</a> ／ <a href="/lab/drawing/">ドローイング・ラボ</a> ／ No.11</p>
 <div class="dl-frames">
-<section class="dl-frame dl-first" id="d1">
-  <header class="dl-head">
+<header class="dl-head dl-intro" id="d0">
     <span class="kind">ドローイング・ラボ No.11 / 29</span>
     <h1>moyou_<wbr>wa_<wbr>garakuta_<wbr>umare</h1>
-    <p class="small">制作 2006年冬 ／ 素材 ミリペン、コピー用紙、色鉛筆 ／ 絵 7 枚<br>下の ↓ ボタン（またはキーボードの ↓）で1枚ずつ進みます。絵を押すと大きく見られます。</p>
+    <p class="small">制作 2006年冬 ／ 素材 ミリペン、コピー用紙、色鉛筆 ／ 絵 7 枚</p>
+    <p class="small dl-guide">下の ▽（またはキーボードの ↓）で1枚ずつ進みます。絵を押すと大きく見られます。</p>
   </header>
+<section class="dl-frame" id="d1">
   <figure class="dl-card">
     <button class="dl-pic" type="button" aria-label="大きく見る" style="--w:173;--h:127"><img src="/img/lab/drawing/11/01.gif" alt="線が広がって輪のように伝わる" width="173" height="127" loading="eager" decoding="async"></button>
     <figcaption class="dl-words">線が広がって<br>輪のように<br>伝わる</figcaption>
@@ -112,11 +113,11 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 </nav>
 <nav class="dl-ctl" aria-label="絵の送り">
   <button type="button" data-go="prev" aria-label="前の絵">↑</button>
-  <button type="button" data-go="next" aria-label="次の絵">↓</button>
+  <button type="button" data-go="next" aria-label="次の絵"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M8 13 L32 13 L20 31 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></button>
   <button type="button" data-go="top" aria-label="いちばん上へ">⤒</button>
 </nav>
 <dialog class="dl-zoom"><form method="dialog"><button class="dl-zoom-close" aria-label="閉じる">×</button></form><img alt=""></dialog>
-<script src="/js/drawing.js?v=0.12" defer></script>
+<script src="/js/drawing.js?v=3795" defer></script>
 </main>
 <footer class="site-foot">
   <div class="wrap">

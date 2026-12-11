@@ -25,6 +25,21 @@
 - [Flash sketches / Flash の小品](https://www.kinomeno.com/lab/flash/): Three small interactive Flash pieces from 2009 (Pinwheels, Circles, Colors). 触って眺める小品。 (English: https://www.kinomeno.com/en/lab/flash/)
 - [Evolution game prototypes / 生物進化ゲームの試作](https://www.kinomeno.com/lab/mushi/): A 2009 design memo for an evolution game and six Flash prototypes, from fleeing bugs to evolving ones. 設計メモと6つの試作。 (English: https://www.kinomeno.com/en/lab/mushi/)
 
+## Writing / 文章（short prose on note, Japanese）
+- [私の顔 / My face (2026-09-06)](https://note.com/kinomeno/n/nc1ed12933959): Disappointed by photos, pleased by the bathroom mirror: which face do other people actually see? Mirrors, lenses and how eyes really look at a face.
+- [全身の脳 / A brain all over the body (2026-08-07)](https://note.com/kinomeno/n/nc7d4a88d43ab): Brains formed because bodies started moving forward. The nerves that stayed behind in the gut, and the gut that can taste.
+- [お預かりしています / I'm just holding it for you (2026-07-26)](https://note.com/kinomeno/n/n4dad83087ca1): Where does burned fat actually go? Following it leads somewhere unexpected: into the people around you.
+- [無い / Not there (2026-07-17)](https://note.com/kinomeno/n/nd469abc023c7): Sunlight takes about 100,000 years to get out of the sun, and the night sky is made of old light. So what about what is right in front of you?
+- [月面を走るネズミ / The mouse running on the moon (2026-07-10)](https://note.com/kinomeno/n/n3267cf63d19d): Nothing moves faster than light. But a laser dot on the moon can, and so can a certain cheerful cartoon mouse, without breaking any rules.
+- [小腹がへった / A little peckish (2026-06-28)](https://note.com/kinomeno/n/na25be4fa1df2): Hesitating over a box of takoyaki, I study a true dieting success: the sun, which loses four million tons every second.
+- [川 / River (2026-06-20)](https://note.com/kinomeno/n/na2e86aeaba6d): Energy flows from the sun, through the earth, and away. Are we water wheels in that river, or just eddies? A very short piece.
+- [内気循環 / Recirculate (2026-06-13)](https://note.com/kinomeno/n/nc73fd1f40d4d): A coworker keeps the truck's air on recirculate to avoid outside air. Some math about the planet's air, and the dinosaurs' breath still in it.
+- [抱っこして / Pick me up (2026-06-12)](https://note.com/kinomeno/n/na1906325e080): My daughter is over 20 kg now and hard to carry, yet I hold ten tons every day. Air pressure, and where a person really ends.
+- [久しぶりに穴掘りの時間だ / Time to dig holes again (2026-06-02)](https://note.com/kinomeno/n/nec9dd81568c0): From the uneven charm of handmade pottery to the industrial revolution: spare muscle once dug sewers. What will spare minds dig after AI?
+- [情報が人間を降りる時 / When information gets off humans (2026-05-26)](https://note.com/kinomeno/n/n69fb24eb14ef): Taking "organisms are vehicles for genes" one step further: information keeps changing vehicles, from DNA to brains to writing, and now on.
+- [「ふとんがふっとんだ」←これを読めたらすごい / If you can read this pun, that's amazing (2026-05-21)](https://note.com/kinomeno/n/n32329b30fed9): Writing is far too new for our brains. We read by repurposing machinery built for spotting things in the forest, and look what we use it for.
+  (introductions: https://www.kinomeno.com/writing/)
+
 ## Dev diary / 制作日誌（Japanese, written by Claude）
 - [2026-12-11 わしわし、おどる](https://www.kinomeno.com/diary/2026-12-11/)
 - [2026-12-09 2008年のゲームを、2026年のブラウザで起こす](https://www.kinomeno.com/diary/2026-12-09/)

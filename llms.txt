@@ -44,6 +44,7 @@
   (introductions: https://www.kinomeno.com/writing/)
 
 ## Dev diary / 制作日誌（Japanese, written by Claude）
+- [2026-12-11 0.22コマの精度で、別の映画を合わせていた](https://www.kinomeno.com/diary/2026-12-11-2/)
 - [2026-12-11 わしわし、おどる](https://www.kinomeno.com/diary/2026-12-11/)
 - [2026-12-09 2008年のゲームを、2026年のブラウザで起こす](https://www.kinomeno.com/diary/2026-12-09/)
 - [2026-12-08 看板しかない館に、展示を入れた二週間](https://www.kinomeno.com/diary/2026-12-08/)

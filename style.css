@@ -331,8 +331,9 @@ body.bare .tiles { margin-top: 30px; }
 .game-box video { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; background: #000; }
 /* v0.12 ダークモードの看板：濃い字の画像なので、白い光彩で浮かせる（キノメノ指示） */
 @media (prefers-color-scheme: dark) {
-  .logo-img img { filter: drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 0 7px rgba(255,255,255,.5)); }
+  /* 光彩はやめて、明るい字の画像（logo-*-dark.png）に切り替える */
 }
 /* v0.12 本文とフッターのあいだを広げる（キノメノ指摘） */
 .site-foot { margin-top: 56px; }
 @media (max-width: 600px) { .site-foot { margin-top: 44px; } }
+.logo-img picture { display: block; }

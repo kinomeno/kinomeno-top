@@ -333,3 +333,6 @@ body.bare .tiles { margin-top: 30px; }
 @media (prefers-color-scheme: dark) {
   .logo-img img { filter: drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 0 7px rgba(255,255,255,.5)); }
 }
+/* v0.12 本文とフッターのあいだを広げる（キノメノ指摘） */
+.site-foot { margin-top: 56px; }
+@media (max-width: 600px) { .site-foot { margin-top: 44px; } }

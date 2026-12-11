@@ -53,6 +53,24 @@
   .tb-foot { margin-top: 14px; text-align: center; }
   .tb-foot button { font: inherit; font-size: 14px; padding: 5px 18px; border-radius: 99px; border: 1px solid #ccc; background: #fff; color: #555; cursor: pointer; }
   .tb-note { margin: 8px 0 0; font-size: 12px; color: #888; }
+  /* ダークモード：サイトの暗い色に合わせる（キノメノ指示） */
+  @media (prefers-color-scheme: dark) {
+    body { background: #18191b; color: #e8e6e1; }
+    .tb { background: #222326; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+    .tb-title img { filter: drop-shadow(0 0 1px rgba(255,255,255,.6)); }
+    .tb-bubble, .tb-tail { background: #2b2c30; border-color: #4a4a50; }
+    .tb-q { background: #262a3d; border-color: #6c78b8; } .tb-q .tb-lab { color: #a9b3ee; }
+    .tb-a { background: #35242c; border-color: #b8668c; } .tb-a .tb-lab { color: #f0a3c4; }
+    #kotae { background: #1c1d20; color: #e8e6e1; border-color: #5a3d4a; }
+    .tb-hp { color: #a3a1a6; } .tb-track { background: #3a3b40; }
+    .tb-time { background: #3b3720; color: #f0e7b0; }
+    .tb-modes { border-color: #444; } .tb-modes button { background: #2b2c30; color: #ccc; } .tb-modes button + button { border-color: #444; }
+    .tb-modes button small { color: #888; } .tb-modes button.on { background: #5a2c42; color: #ffd6e6; }
+    .tb-speed, .tb-fmt, .tb-note { color: #a3a1a6; }
+    .tb-result { border-color: #444; }
+    #kekka { background: #1c1d20; color: #e8e6e1; border-color: #444; }
+    .tb-foot button { background: #2b2c30; color: #ddd; border-color: #555; }
+  }
 </style>
 <script type="text/javascript">
 		<!--

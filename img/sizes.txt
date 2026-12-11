@@ -47,10 +47,11 @@ mousesabaki/hero 1200 800
 mousesabaki/menu 1200 800
 mousesabaki/game 1200 800
 mousesabaki/seiseki 1200 800
-typing/hero 530 875
-typing/title 530 875
-typing/game 530 875
-typing/result 560 820
+typing/hero 540 628
+typing/title 540 628
+typing/game 540 628
+typing/result 500 300
+typing/orig 560 949
 ichonmomi/hero 1200 900
 ichonmomi/a 1200 900
 ichonmomi/b 1200 900

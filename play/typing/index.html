@@ -7,16 +7,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>タイピングバトラー（2007）— Kinomeno.com</title>
 <style>
-  body { margin: 0; padding: 8px 0; background: #fff; font-family: "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; font-size: 13px; }
-  input.mondai { margin: 0; padding: 0; border: none; }
-  input { font-family: inherit; }
-  input[readonly] { outline: none; background: transparent; }
-  #teki { image-rendering: pixelated; }
-  a { color: #181372; }
-  textarea#kekka { font-size: 12px; line-height: 1.5; height: 240px; resize: vertical; }
-  .kn-again { text-align: center; margin: 10px 0 4px; }
-  .kn-again button { font: inherit; font-size: 14px; padding: 5px 18px; border-radius: 99px; border: 1px solid #6a3e48; background: #fff; color: #6a3e48; cursor: pointer; }
-  .kn-note { width: 510px; box-sizing: border-box; margin: 4px auto 0; padding: 6px 10px; border-radius: 6px; background: #fff; color: #666; font-size: 12px; text-align: center; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { padding: 10px; background: #f7f3ef; color: #333; font: 15px/1.6 "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; overflow-x: hidden; }
+  .tb { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); padding: 14px clamp(10px, 4vw, 20px) 18px; }
+  .tb-title { text-align: center; margin: 0 0 6px; }
+  .tb-title img { width: min(100%, 380px); height: auto; }
+  .tb-stage { display: flex; align-items: flex-end; gap: 6px; min-height: 104px; }
+  .tb-who { flex: none; width: clamp(68px, 18vw, 96px); }
+  .tb-who img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .tb-say { position: relative; flex: 1; min-width: 0; align-self: center; }
+  .tb-bubble { min-height: 3.4em; padding: 10px 14px; border: 2px solid #d9cfc6; border-radius: 14px; background: #fffdfb; display: flex; align-items: center; word-break: break-all; }
+  .tb-tail { position: absolute; left: -9px; bottom: 16px; width: 14px; height: 14px; background: #fffdfb; border-left: 2px solid #d9cfc6; border-bottom: 2px solid #d9cfc6; transform: rotate(45deg); }
+  .tb-lab { display: block; font-size: 11px; letter-spacing: .08em; margin-bottom: 2px; }
+  .tb-q { margin-top: 12px; padding: 8px 14px 10px; border-radius: 10px; background: #eef1fc; border: 2px solid #8c9be0; }
+  .tb-q .tb-lab { color: #5865b0; }
+  #mondai { min-height: 1.6em; font-size: 17px; word-break: break-all; }
+  .tb-status { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 12px 0; }
+  .tb-hp { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #777; }
+  .tb-track { flex: 1; height: 12px; border-radius: 99px; background: #eee; overflow: hidden; }
+  .tb-bar { display: block; height: 100%; width: 100%; border-radius: 99px; transition: width .15s; }
+  #tekihp { background: #8090ff; }
+  #playhp { background: #ff71c0; margin-left: auto; }
+  .tb-hp.me .tb-track { display: flex; justify-content: flex-end; }
+  .tb-time { font-variant-numeric: tabular-nums; font-size: 15px; padding: 2px 12px; border-radius: 99px; background: #fbf6d6; }
+  .tb-a { margin: 0; padding: 8px 14px 10px; border-radius: 10px; background: #fff4f8; border: 2px solid #e889b0; }
+  .tb-a .tb-lab { color: #b45582; }
+  #kotae { width: 100%; font: inherit; font-size: 18px; padding: 6px 8px; border: 1px solid #e8c6d6; border-radius: 6px; background: #fff; }
+  #kotae:focus { outline: 2px solid #e889b0; outline-offset: 1px; }
+  .tb-ctrl { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .tb-modes { display: flex; flex: 1 1 260px; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; }
+  .tb-modes button { flex: 1; font: inherit; font-size: 14px; padding: 7px 6px; border: 0; background: #fff; color: #555; cursor: pointer; line-height: 1.3; }
+  .tb-modes button + button { border-left: 1px solid #ddd; }
+  .tb-modes button small { display: block; font-size: 11px; color: #999; }
+  .tb-modes button.on { background: #ffe1ec; color: #8a2f5a; font-weight: bold; }
+  .tb-start { flex: 0 0 auto; font: inherit; font-size: 16px; font-weight: bold; padding: 8px 26px; border: 0; border-radius: 10px; background: #d9578f; color: #fff; cursor: pointer; }
+  .tb-start:hover { background: #c4487f; }
+  .tb-speed { margin: 12px 0 0; padding: 0; border: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; color: #666; }
+  .tb-speed legend { float: left; margin-right: 4px; padding: 0; }
+  .tb-speed label { display: inline-flex; align-items: center; gap: 2px; cursor: pointer; }
+  .tb-result { margin-top: 16px; padding-top: 12px; border-top: 1px dashed #ddd; }
+  .tb-result h2 { font-size: 15px; margin: 0 0 6px; }
+  #kekka { width: 100%; height: 18em; font: 12.5px/1.6 ui-monospace, "BIZ UDGothic", Consolas, monospace; padding: 8px; border: 1px solid #ddd; border-radius: 8px; resize: vertical; }
+  .tb-fmt { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: #666; margin-top: 4px; }
+  .tb-foot { margin-top: 14px; text-align: center; }
+  .tb-foot button { font: inherit; font-size: 14px; padding: 5px 18px; border-radius: 99px; border: 1px solid #ccc; background: #fff; color: #555; cursor: pointer; }
+  .tb-note { margin: 8px 0 0; font-size: 12px; color: #888; }
 </style>
 <script type="text/javascript">
 		<!--
@@ -28,7 +64,7 @@
 		}
 		
 		//敵グラフィック
-		gaz=new Array('img/shikai.gif','img/teki09.gif','img/teki05.gif','img/teki10.gif','img/teki07.gif','img/teki06.gif','img/teki04.gif','img/teki08.gif','img/teki03.gif','img/teki01.gif','img/teki02.gif','img/shikai02.gif','sozai/toumei.gif');
+		gaz=new Array('img/shikai.gif','img/teki09.gif','img/teki05.gif','img/teki10.gif','img/teki07.gif','img/teki06.gif','img/teki04.gif','img/teki08.gif','img/teki03.gif','img/teki01.gif','img/teki02.gif','img/shikai02.gif','img/toumei.gif');
 		//セリフデータ
 		serihu=new Array(
 		'ようこそ！',
@@ -344,11 +380,11 @@
 		
 		function bun(bunbun){
 			mon = getByID('mondai');
-			mon.value=bunbun;
+			if(mon)mon.textContent=bunbun;
 		}
 		function shikai(hatugen){
 			shika = getByID('shikai');
-			shika.value=hatugen;
+			if(shika)shika.textContent=hatugen;
 		}
 		//初期データ
 		ma=1;
@@ -496,7 +532,7 @@
 			if(mmm>=10){mmm=0;mm+=1;}
 			if(mm>=60){mm=0;m+=1;}
 			byo = getByID('tim');
-			byo.value=m+':'+mm+':'+mmm;
+			byo.textContent=m+':'+(mm<10?'0':'')+mm+'.'+mmm;
 			life(3);
 			
 
@@ -548,11 +584,9 @@
 			if(adame<10){pphp-=1;}else{pphp-=2.5;}
 			}
 			
-			hpteki.style.width=(Math.floor((tthp/ttthp)*35))+"px";
-			hpteki.style.height=(Math.floor((tthp/ttthp)*35))+"px";
+			hpteki.style.width=Math.max(0,(tthp/ttthp)*100)+"%";
 			if(tthp<0||tthp==0){hpteki.style.visibility='hidden';}
-			hpplay.style.width=(Math.floor((pphp/ppphp)*35))+"px";
-			hpplay.style.height=(Math.floor((pphp/ppphp)*35))+"px";
+			hpplay.style.width=Math.max(0,(pphp/ppphp)*100)+"%";
 			if(pphp<0||pphp==0){hpplay.style.visibility='hidden';gameover();}
 
 			clearTimeout(lifo);
@@ -1065,13 +1099,11 @@
 			if(q=='naga'){gamemode=1;}
 			
 			if(gamemode==1){
-			modnaga.style.background='#FFBDB8';
-			modote.style.background='#ffffff';
+			modnaga.classList.add('on');modote.classList.remove('on');
 			bun('「ながいめモード」が選ばれてるよ☆良ければスタート！');
 			}
 			if(gamemode==2){
-			modnaga.style.background='#ffffff';
-			modote.style.background='#FFBDB8';
+			modote.classList.add('on');modnaga.classList.remove('on');
 			bun('「おてがるモード」が選ばれてるよ☆良ければスタート！');
 			}
 			}
@@ -1117,369 +1149,49 @@ document.write('\<script language="JavaScript" src="mondai/mondai2'+'_'+ttt+'_'+
 </head>
 <body>
 <p class="solo"><a href="/old/typing/">← タイピングバトラー の説明ページ</a></p>
-<div align="center">
-			<table width="530" border="0" cellspacing="0" cellpadding="0" bgcolor="#6a3e48" background="sozai/icon/ba01.gif">
-					<tr height="10">
-						<td width="10" height="10"><img src="sozai/waku/kumo1/kumo01.gif" alt="" width="10" height="10" border="0"></td>
-						<td width="510" height="10"></td>
-						<td width="10" height="10"><img src="sozai/waku/kumo1/komo02.gif" alt="" width="10" height="10" border="0"></td>
-					</tr>
-					<tr height="90">
-						<td width="10" height="90"></td>
-						<td align="center" width="510" height="90"><img src="img/title.gif" alt="" height="80" width="455" border="0"><br>
-						<font color="white"><b></b></font></td>
-						<td width="10" height="90"></td>
-					</tr>
-					<tr height="10">
-						<td width="10" height="10">
-							<div align="center">
-								</div>
-						</td>
-						<td width="510" height="10">
-						<table width="510" border="0" cellspacing="0" cellpadding="0" height="10">
-							<tr height="10">
-								<td width="10" height="10"><img src="sozai/waku/kumo2/kumo01.gif" alt="" width="10" height="10" border="0"></td>
-								<td bgcolor="white" width="490" height="10" background="sozai/icon2020/ba03.gif"></td>
-								<td width="10" height="10"><img src="sozai/waku/kumo2/komo02.gif" alt="" width="10" height="10" border="0"></td>
-							</tr>
-						</table>
-					</td>
-						<td width="10" height="10"></td>
-					</tr>
-					<tr height="450">
-						<td width="10" height="450"><br>
-						</td>
-						<td align="center" valign="middle" bgcolor="white" width="510" height="450" background="sozai/icon2020/ba03.gif">
-							<div align="center">
-							<table width="482" border="0" cellspacing="0" cellpadding="0" height="70">
-								<tr height="10">
-									<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
-									<td height="10" background="sozai/waku/02hai/01.gif"></td>
-									<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
-								</tr>
-								<tr>
-									<td width="10" background="sozai/waku/02hai/08.gif"></td>
-									<td align="center" valign="middle" bgcolor="white">
-											<table width="459" border="0" cellspacing="0" cellpadding="0" background="sozai/icon/r04.gif" height="130">
-												<tr height="10">
-													<td bgcolor="white" width="10" height="10"></td>
-													<td bgcolor="white" width="439" height="10">
-														<table width="428" border="0" cellspacing="0" cellpadding="0">
-															<tr height="10">
-																<td rowspan="4" valign="bottom" width="62"><img src="img/shikai.gif" alt="" height="62" width="62" border="0" style="position:relative;top:10px;left:9px;" id="teki"></td>
-																<td width="20" height="10"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
-																<td height="10" background="sozai/waku/02hai/01.gif"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
-															</tr>
-															<tr>
-																<td align="right" valign="bottom" width="20"><span style="visibility:visivle;" id="huky"><img src="sozai/waku/03hai/04.gif" alt="" width="10" height="10" align="absbottom" border="0" style="position:relative;left:1px;"><br>
-																	<img src="sozai/waku/03hai/03.gif" alt="" width="10" height="10" align="texttop" border="0" style="position:relative;left:1px;"><br></span>
-																</td>
-																<td width="10" background="sozai/waku/02hai/08.gif"></td>
-																<td align="center" valign="middle" bgcolor="white"><input class="mondai" type="text" name="shikai" id="shikai" value="ようこそ！" size="47" border="0" style="border:none;width:100%;text-arign:center;font-size:14px;vertical-align:middle;"></td>
-																<td width="10" background="sozai/waku/02hai/05.gif"></td>
-															</tr>
-															<tr height="10">
-																<td width="20" height="10"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
-																<td height="10" background="sozai/waku/02hai/02.gif"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
-															</tr>
-															<tr height="10">
-																<td width="20" height="10"></td>
-																<td width="10" height="10"></td>
-																<td height="10"></td>
-																<td width="10" height="10"></td>
-															</tr>
-														</table>
-													</td>
-													<td bgcolor="white" width="10" height="10"></td>
-												</tr>
-												<tr height="10">
-													<td width="10" height="10"><img src="sozai/waku/kumo1/kumo01.gif" alt="" width="10" height="10" border="0"></td>
-													<td width="439" height="10"></td>
-													<td width="10" height="10"><img src="sozai/waku/kumo1/komo02.gif" alt="" width="10" height="10" border="0"></td>
-												</tr>
-												<tr>
-													<td width="10"></td>
-													<td align="center" valign="middle" width="439">
-														<table width="417" border="0" cellspacing="0" cellpadding="0" height="70">
-															<tr height="10">
-																<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
-																<td height="10" background="sozai/waku/02hai/01.gif"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
-															</tr>
-															<tr>
-																<td width="10" background="sozai/waku/02hai/08.gif"></td>
-																<td align="center" valign="middle" bgcolor="white"><input class="mondai" type="text" name="mondai" id="mondai" value="「おてがるモード」が選ばれています☆良ければスタート！" size="62" border="0" style="border:none;width:100%;text-arign:center;font-size:14px;vertical-align:middle;"></td>
-																<td width="10" background="sozai/waku/02hai/05.gif"></td>
-															</tr>
-															<tr height="10">
-																<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
-																<td height="10" background="sozai/waku/02hai/02.gif"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
-															</tr>
-														</table>
-													</td>
-													<td width="10"></td>
-												</tr>
-												<tr height="10">
-													<td width="10" height="10"><img src="sozai/waku/kumo1/kumo03.gif" alt="" width="10" height="10" border="0"></td>
-													<td width="439" height="10"></td>
-													<td width="10" height="10"><img src="sozai/waku/kumo1/komo04.gif" alt="" width="10" height="10" border="0"></td>
-												</tr>
-											</table>
-											<table width="439" border="0" cellspacing="0" cellpadding="0" background="sozai/icon/r01.gif" height="22">
-												<tr height="10">
-													<td width="10" height="10"><img src="sozai/waku/kumo2/komo02.gif" alt="" width="10" height="10" border="0"></td>
-													<td height="10"><img src="sozai/waku/01hai/mu.gif" alt="" width="10" height="10" border="0"></td>
-													<td width="10" height="10"><img src="sozai/waku/kumo2/kumo01.gif" alt="" width="10" height="10" border="0"></td>
-												</tr>
-												<tr height="10">
-													<td bgcolor="white" width="10" height="10"></td>
-													<td align="center" height="10">
-														<table width="100%" border="0" cellspacing="0" cellpadding="0">
-															<tr height="10">
-															<td rowspan="3" align="center" valign="middle" width="55"><div id="tekihp" style="visibility:visible;border:1px #660099 dashed;background:#8090FF;width:35px;height:35px;"></div>
-															</td>
-															<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
-																<td height="10" background="sozai/waku/02hai/01.gif"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
-																<td width="10" height="10"></td>
-																<td width="60" height="10"></td>
-																<td width="10" height="10"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
-																<td height="10" background="sozai/waku/02hai/01.gif"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
-															<td rowspan="3" align="center" valign="middle" width="55"><div id="playhp" style="visibility:visible;border:#660099 1px dashed;background:#FF71C0;width:35px;height:35px;"></div>
-															</td>
-														</tr>
-															<tr>
-															<td width="10" background="sozai/waku/02hai/08.gif"></td>
-															<td align="center" valign="middle" bgcolor="white"><div style="background:#FFBDB8;" id="otemode"><a href="JavaScript:modekae('ote')"><font size="1">おてがるモード<br>
-																		
-															(３面)
-																	</font></a></div></td>
-																<td width="10" background="sozai/waku/02hai/05.gif"></td>
-																<td width="10"></td>
-																<td align="center" valign="middle" width="60"><input type="text" name="mondai" id="tim" value="00:00:00" size="8" border="0" style="border:none;height:20px;width:112px;text-align:center;font-size:14px;background:#FAFFA2;"></td>
-																<td width="10"></td>
-																<td width="10" background="sozai/waku/02hai/08.gif"></td>
-																<td align="center" valign="middle" bgcolor="white"><div style="background:#ffffff;" id="nagamode"><a href="JavaScript:modekae('naga')"><font size="1">ながいめモード<br>
-																		
-															(10面)</font></a></div></td>
-															<td width="10" background="sozai/waku/02hai/05.gif"></td>
-														</tr>
-															<tr height="10">
-															<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
-															<td height="10" background="sozai/waku/02hai/02.gif"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
-																<td width="10" height="10"></td>
-																<td width="60" height="10"></td>
-																<td width="10" height="10"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
-																<td height="10" background="sozai/waku/02hai/02.gif"></td>
-															<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
-														</tr>
-														</table>
-													</td>
-													<td bgcolor="white" width="10" height="10"></td>
-												</tr>
-												<tr height="10">
-													<td width="10" height="10"><img src="sozai/waku/kumo2/komo04.gif" alt="" width="10" height="10" border="0"></td>
-													<td height="10"></td>
-													<td width="10" height="10"><img src="sozai/waku/kumo2/kumo03.gif" alt="" width="10" height="10" border="0"></td>
-												</tr>
-											</table>
-											<table width="459" border="0" cellspacing="0" cellpadding="0" background="sozai/icon/r02.gif" height="120">
-												<tr height="10">
-													<td width="10" height="10"><img src="sozai/waku/kumo1/kumo01.gif" alt="" width="10" height="10" border="0"></td>
-													<td width="439" height="10"></td>
-													<td width="10" height="10"><img src="sozai/waku/kumo1/komo02.gif" alt="" width="10" height="10" border="0"></td>
-												</tr>
-												<tr>
-													<td width="10"></td>
-													<td align="center" valign="middle" width="439">
-														<table width="417" border="0" cellspacing="0" cellpadding="0" height="70">
-															<tr height="10">
-																<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
-																<td height="10" background="sozai/waku/02hai/01.gif"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
-															</tr>
-															<tr>
-																<td width="10" background="sozai/waku/02hai/08.gif"></td>
-																<td align="center" valign="middle" bgcolor="white">
-																	<form onsubmit="knEnter(); return false;" style="width:100%;text-arign:center;font-size:18px;vertical-align:middle;">
-																		<input type="text" autocomplete="off" id="kotae" name="kotae" value="" size="63" border="0" style="border:none;width:100%;text-arign:center;font-size:18px;vertical-align:middle;">
-																	</form>
-																</td>
-																<td width="10" background="sozai/waku/02hai/05.gif"></td>
-															</tr>
-															<tr height="10">
-																<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
-																<td height="10" background="sozai/waku/02hai/02.gif"></td>
-																<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
-															</tr>
-														</table>
-													</td>
-													<td width="10"></td>
-												</tr>
-												<tr height="10">
-													<td width="10" height="10"><img src="sozai/waku/kumo1/kumo03.gif" alt="" width="10" height="10" border="0"></td>
-													<td width="439" height="10"></td>
-													<td width="10" height="10"></td>
-												</tr>
-											</table>
-											<table width="459" border="0" cellspacing="0" cellpadding="0" background="sozai/icon/r02.gif">
-												<tr height="10">
-												<td nowrap bgcolor="white" width="10"></td>
-												<td rowspan="5" nowrap bgcolor="white"><font size="2"><img src="sozai/icon/me02.gif" alt="" width="10" height="10" border="0">「おてがるモード」は１０×三面の３０問。<br>
-														<img src="sozai/icon/me02.gif" alt="" width="10" height="10" border="0">「ながいめモード」は１０×十面の１００問。</font><br>
-												</td>
-													<td nowrap width="10" height="10"><img src="sozai/waku/kumo2/komo02.gif" alt="" width="10" height="10" border="0"></td>
-													<td nowrap width="10" height="10"></td>
-													<td nowrap width="10" height="10"></td>
-													<td nowrap width="77" height="10"></td>
-													<td nowrap width="10" height="10"></td>
-													<td nowrap width="10" height="10"></td>
-												</tr>
-												<tr height="10">
-												<td nowrap bgcolor="white" width="10"></td>
-												<td nowrap bgcolor="white" width="10" height="10"></td>
-													<td nowrap width="10" height="10"></td>
-													<td nowrap width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
-													<td nowrap width="77" height="10" background="sozai/waku/02hai/01.gif"></td>
-													<td nowrap width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
-													<td nowrap width="10" height="10"></td>
-												</tr>
-												<tr>
-												<td nowrap bgcolor="white" width="10"></td>
-												<td nowrap bgcolor="white" width="10"></td>
-													<td nowrap width="10"></td>
-													<td nowrap width="10" background="sozai/waku/02hai/08.gif"></td>
-													<td align="center" valign="middle" nowrap bgcolor="white" width="77"><a href="JavaScript:game('hajime')">スタート</a><br>
-													</td>
-													<td nowrap width="10" background="sozai/waku/02hai/05.gif"></td>
-													<td nowrap width="10"></td>
-												</tr>
-												<tr height="10">
-												<td nowrap bgcolor="white" width="10"></td>
-												<td nowrap bgcolor="white" width="10" height="10"></td>
-													<td nowrap width="10" height="10"></td>
-													<td nowrap width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
-													<td nowrap width="77" height="10" background="sozai/waku/02hai/02.gif"></td>
-													<td nowrap width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
-													<td nowrap width="10" height="10"></td>
-												</tr>
-												<tr height="10">
-												<td nowrap bgcolor="white" width="10"></td>
-												<td nowrap bgcolor="white" width="10" height="10"></td>
-													<td nowrap width="10" height="10"><img src="sozai/waku/kumo1/kumo03.gif" alt="" width="10" height="10" border="0"></td>
-													<td nowrap width="10" height="10"></td>
-													<td nowrap width="77" height="10"></td>
-													<td nowrap width="10" height="10"></td>
-													<td nowrap width="10" height="10"><img src="sozai/waku/kumo1/komo04.gif" alt="" width="10" height="10" border="0"></td>
-												</tr>
-											</table>
-										</td>
-									<td width="10" background="sozai/waku/02hai/05.gif"></td>
-								</tr>
-									<tr height="10">
-									<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
-									<td height="10" background="sozai/waku/02hai/02.gif"></td>
-									<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
-								</tr>
-								</table>
-							<form action="(EmptyReference!)" method="get" name="serihusp">
-							<font color="#0c3c7d">
-							セリフスピード：マッハ←
-<input type="radio" name="sp" value="0.1" border="0" onchange="spup(0.1)" id="sp1">
-<input type="radio" name="sp" value="1.1" border="0" onchange="spup(1.1)" id="sp2">
-<input type="radio" name="sp" value="2" border="0" onchange="spup(2.0)" id="sp3">
-<input type="radio" name="sp" value="2.6"  checked border="0" onchange="spup(2.6)" id="sp4">
-<input type="radio" name="sp" value="3.3" border="0" onchange="spup(3.3)" id="sp5">
-<input type="radio" name="sp" value="4" border="0" onchange="spup(4.0)" id="sp6">→ゆっくり<br>
-							</font>
-							</form>
-							</div>
-						</td>
-						<td width="10" height="450"><br>
-						</td>
-					</tr>
-					<tr height="10">
-						<td width="10" height="10"></td>
-						<td width="510" height="10">
-						<table width="510" border="0" cellspacing="0" cellpadding="0" height="10">
-							<tr height="10">
-								<td width="10" height="10"><img src="sozai/waku/kumo2/kumo03.gif" alt="" width="10" height="10" border="0"></td>
-								<td bgcolor="white" width="490" height="10" background="sozai/icon2020/ba03.gif"></td>
-								<td width="10" height="10"><img src="sozai/waku/kumo2/komo04.gif" alt="" width="10" height="10" border="0"></td>
-							</tr>
-						</table>
-					</td>
-						<td width="10" height="10"></td>
-					</tr>
-					<tr height="10">
-						<td width="10" height="10"></td>
-						<td align="center" width="510" height="10"><br>
-						<div style="visibility:hidden;display:none;" id="youshi">
-							<table width="510" border="0" cellspacing="0" cellpadding="0" height="120">
-								<tr height="10">
-									<td width="10" height="10"><img src="sozai/waku/kumo2/kumo01.gif" alt="" width="10" height="10" border="0"></td>
-									<td bgcolor="white" width="490" height="10" background="sozai/icon2020/ba03.gif"></td>
-									<td width="10" height="10"><img src="sozai/waku/kumo2/komo02.gif" alt="" width="10" height="10" border="0"></td>
-								</tr>
-								<tr>
-									<td align="center" valign="middle" bgcolor="white" width="10" background="sozai/icon2020/ba03.gif"></td>
-									<td align="center" valign="middle" bgcolor="white" width="490" background="sozai/icon2020/ba03.gif">
-										<table width="482" border="0" cellspacing="0" cellpadding="0" height="70">
-											<tr height="10">
-												<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
-												<td width="462" height="10" background="sozai/waku/02hai/01.gif"></td>
-												<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
-											</tr>
-											<tr>
-												<td width="10" background="sozai/waku/02hai/08.gif"></td>
-												<td align="center" valign="top" bgcolor="white" width="462"><textarea name="kekka" rows="0" cols="40" id="kekka" style="width:100%;border:0;"></textarea><br>
-													<form action="(EmptyReference!)" method="get" name="FormName">
-														<hr noshade size="1">
-														<font color="#0b6363">
-														
-													プレーンテキスト<input type="radio" name="default" value="radioValue" checked border="0" id="textver" onchange="textchange('text')">HTMLテキスト<input type="radio" name="default" value="radioValue" border="0" id="htmlver" onchange="textchange('html')"><br>
-														</font><font color="#c66363"><b>
-														
-													成績をブログやホームページに張り付けられます☆
-</b></font>
-													</form>
-												</td>
-												<td width="10" background="sozai/waku/02hai/05.gif"></td>
-											</tr>
-											<tr height="10">
-												<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
-												<td width="462" height="10" background="sozai/waku/02hai/02.gif"></td>
-												<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
-											</tr>
-										</table>
-									</td>
-									<td align="center" valign="middle" bgcolor="white" width="10" background="sozai/icon2020/ba03.gif"></td>
-								</tr>
-								<tr height="10">
-									<td width="10" height="10"><img src="sozai/waku/kumo2/kumo03.gif" alt="" width="10" height="10" border="0"></td>
-									<td bgcolor="white" width="490" height="10" background="sozai/icon2020/ba03.gif"></td>
-									<td width="10" height="10"><img src="sozai/waku/kumo2/komo04.gif" alt="" width="10" height="10" border="0"></td>
-								</tr>
-							</table>
-						</div>
-						
-<p class="kn-again"><button type="button" onclick="location.reload()">もう一度</button></p>
-<p class="kn-note">キーボードで遊ぶゲームです（パソコン向け）。日本語入力をオンにして、変換して打ち込みます。</p>
+<div class="tb">
+  <div class="tb-title"><img src="img/title.gif" alt="タイピングバトラー" width="455" height="80"></div>
+  <div class="tb-stage">
+    <div class="tb-who"><img id="teki" src="img/shikai.gif" alt="" width="62" height="62"></div>
+    <div class="tb-say"><span id="huky" class="tb-tail"></span><div id="shikai" class="tb-bubble" aria-live="polite">ようこそ！</div></div>
+  </div>
+  <div class="tb-q"><span class="tb-lab">問題</span><div id="mondai" aria-live="polite">「おてがるモード」が選ばれています☆良ければスタート！</div></div>
+  <div class="tb-status">
+    <div class="tb-hp"><span>敵</span><span class="tb-track"><span id="tekihp" class="tb-bar"></span></span></div>
+    <div id="tim" class="tb-time">0:00.0</div>
+    <div class="tb-hp me"><span class="tb-track"><span id="playhp" class="tb-bar"></span></span><span>自分</span></div>
+  </div>
+  <form class="tb-a" onsubmit="knEnter(); return false;"><label class="tb-lab" for="kotae">答え（『』の中をそのまま）</label><input type="text" id="kotae" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+  <div class="tb-ctrl">
+    <div class="tb-modes" role="group" aria-label="モード">
+      <button type="button" id="otemode" class="on" onclick="modekae('ote')">おてがるモード<small>3面・30問</small></button>
+      <button type="button" id="nagamode" onclick="modekae('naga')">ながいめモード<small>10面・100問</small></button>
+    </div>
+    <button type="button" class="tb-start" onclick="game('hajime')">スタート</button>
+  </div>
+  <fieldset class="tb-speed"><legend>セリフの速さ</legend>
+    <label><input type="radio" name="sp" id="sp1" onchange="spup(0.1)">マッハ</label>
+    <label><input type="radio" name="sp" id="sp2" onchange="spup(1.1)">はやい</label>
+    <label><input type="radio" name="sp" id="sp3" onchange="spup(2.0)">少しはやい</label>
+    <label><input type="radio" name="sp" id="sp4" onchange="spup(2.6)" checked>ふつう</label>
+    <label><input type="radio" name="sp" id="sp5" onchange="spup(3.3)">少しゆっくり</label>
+    <label><input type="radio" name="sp" id="sp6" onchange="spup(4.0)">ゆっくり</label>
+  </fieldset>
+  <div id="youshi" class="tb-result" style="visibility:hidden;display:none">
+    <h2>あなたのがんばり</h2>
+    <textarea id="kekka" readonly></textarea>
+    <div class="tb-fmt"><label><input type="radio" name="fmt" id="textver" checked onchange="textchange('text')">プレーンテキスト</label><label><input type="radio" name="fmt" id="htmlver" onchange="textchange('html')">HTMLテキスト</label><span>ブログなどに貼り付けられます</span></div>
+  </div>
+  <div class="tb-foot">
+    <button type="button" onclick="location.reload()">もう一度</button>
+    <p class="tb-note">キーボードで遊ぶゲームです（パソコン向け）。日本語入力をオンにして、変換して打ち込みます。</p>
+  </div>
+</div>
 <script>
   // 2026直し：前回選んだセリフの速さに合わせて、ラジオボタンの印も付ける（元は保存した速さと印がずれていた）
   ['0.1','1.1','2','2.6','3.3','4'].forEach(function (v, i) { if (parseFloat(v) == parseFloat(speed)) document.getElementById('sp' + (i + 1)).checked = true; });
   // はめ込み先に、いまの高さを知らせる（成績の欄が出ると高くなる）
   (function () { var last = 0; setInterval(function () { var h = document.documentElement.scrollHeight; if (h !== last && window.parent !== window) { last = h; window.parent.postMessage({knH: h}, location.origin); } }, 500); })();
-  document.querySelectorAll('#shikai, #mondai, #tim').forEach(function (e) { e.readOnly = true; e.tabIndex = -1; });
 </script>
 </body>
 </html>

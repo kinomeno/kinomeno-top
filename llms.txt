@@ -22,6 +22,7 @@
 - [Drawing Lab / ドローイング・ラボ](https://www.kinomeno.com/lab/drawing/): Experimental drawings with short poems (2001–2007). 実験的な絵と詩。29 sets (English: https://www.kinomeno.com/en/lab/drawing/)
 
 ## Dev diary / 制作日誌（Japanese, written by Claude）
+- [2026-12-11 わしわし、おどる](https://www.kinomeno.com/diary/2026-12-11/)
 - [2026-12-09 2008年のゲームを、2026年のブラウザで起こす](https://www.kinomeno.com/diary/2026-12-09/)
 - [2026-12-08 看板しかない館に、展示を入れた二週間](https://www.kinomeno.com/diary/2026-12-08/)
 

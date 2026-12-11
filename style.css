@@ -329,3 +329,7 @@ body.bare .tiles { margin-top: 30px; }
 .site-head .logo-img img { height: 25px; }
 @media (max-width: 600px) { .site-head .logo-img img { height: 22px; } }
 .game-box video { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; background: #000; }
+/* v0.12 ダークモードの看板：濃い字の画像なので、白い光彩で浮かせる（キノメノ指示） */
+@media (prefers-color-scheme: dark) {
+  .logo-img img { filter: drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 0 7px rgba(255,255,255,.5)); }
+}

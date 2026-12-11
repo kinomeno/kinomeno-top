@@ -47,10 +47,10 @@ mousesabaki/hero 1200 800
 mousesabaki/menu 1200 800
 mousesabaki/game 1200 800
 mousesabaki/seiseki 1200 800
-closemyeyes/hero 960 720
-closemyeyes/title 960 720
-closemyeyes/girl 960 720
-closemyeyes/girl2 960 720
+ichonmomi/hero 1200 900
+ichonmomi/a 1200 900
+ichonmomi/b 1200 900
+ichonmomi/c 1200 900
 lab-kazaguruma/hero 1000 1000
 lab-maru/hero 1000 1000
 lab-iro/hero 500 500

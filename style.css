@@ -326,3 +326,5 @@ body.bare .tiles { margin-top: 30px; }
 .logo.big.logo-img { display: inline-block; margin: 0; }
 .logo.big.logo-img img { height: 70px; margin: 0 auto; }
 @media (max-width: 600px) { .logo-img img { height: 28px; } .logo.big.logo-img img { height: 56px; } }
+.site-head .logo-img img { height: 25px; }
+@media (max-width: 600px) { .site-head .logo-img img { height: 22px; } }

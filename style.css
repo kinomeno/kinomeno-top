@@ -404,3 +404,6 @@ body.bare .tiles { margin-top: 30px; }
 .sz-zoom[hidden] { display: none; }
 .sz-zoom img { background: #fff; padding: 10px; border-radius: 8px; image-rendering: pixelated; image-rendering: crisp-edges; max-width: none; }
 .sz-zoom button { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #333; font-size: 22px; cursor: pointer; }
+/* 壁紙：見本を上に置き、壁紙の一覧はその下で枠の中だけ動く（見本が遠くならないように） */
+.sz-demo { padding: 22px 14px; margin-bottom: 10px; }
+.sz-tiles { max-height: 300px; overflow-y: auto; }

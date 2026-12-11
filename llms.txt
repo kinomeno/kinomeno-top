@@ -24,6 +24,7 @@
 - [Drawing Lab / ドローイング・ラボ](https://www.kinomeno.com/lab/drawing/): Experimental drawings with short poems (2001–2007). 実験的な絵と詩。29 sets (English: https://www.kinomeno.com/en/lab/drawing/)
 - [Flash sketches / Flash の小品](https://www.kinomeno.com/lab/flash/): Three small interactive Flash pieces from 2009 (Pinwheels, Circles, Colors). 触って眺める小品。 (English: https://www.kinomeno.com/en/lab/flash/)
 - [Evolution game prototypes / 生物進化ゲームの試作](https://www.kinomeno.com/lab/mushi/): A 2009 design memo for an evolution game and six Flash prototypes, from fleeing bugs to evolving ones. 設計メモと6つの試作。 (English: https://www.kinomeno.com/en/lab/mushi/)
+- [Pixel parts drawer / 素材の引き出し](https://www.kinomeno.com/lab/sozai/): Pixel art parts (animated characters, face icons, tiling wallpapers, frames, counter digits) Kinomeno made and gave away for personal websites around 2001–2007. 当時配っていたドット絵素材。 (English: https://www.kinomeno.com/en/lab/sozai/)
 
 ## Writing / 文章（short prose on note, Japanese）
 - [私の顔 / My face (2026-09-06)](https://note.com/kinomeno/n/nc1ed12933959): Disappointed by photos, pleased by the bathroom mirror: which face do other people actually see? Mirrors, lenses and how eyes really look at a face.

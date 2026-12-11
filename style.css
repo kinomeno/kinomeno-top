@@ -372,3 +372,31 @@ body.bare .tiles { margin-top: 30px; }
 .yt-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .yt-play span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(20, 20, 22, .78); color: #fff; font-size: 15px; font-weight: 700; padding: 10px 20px; border-radius: 99px; white-space: nowrap; }
 .yt-play:hover span { background: rgba(20, 20, 22, .92); }
+/* 素材の引き出し（/lab/sozai/）：素材は白い紙（当時のページ）の上に置く。点のまま拡大 */
+.sozai img.px, .sozai .wk img, .sz-tile, .sz-demo, .sz-line, .wk-box span { image-rendering: pixelated; image-rendering: crisp-edges; }
+.sz-paper { background: #fff; color: #333; border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 10px 0 22px; }
+.sz-row, .sz-paper .sz-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: flex-end; }
+.sz-paper .sz-row + .sz-row { margin-top: 14px; }
+.sz-big { width: 73px; height: 73px; }
+.sz-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.sz-tile { height: 52px; border: 1px solid rgba(0, 0, 0, .15); border-radius: 6px; cursor: pointer; padding: 0; }
+.sz-tile:hover, .sz-tile.on { outline: 3px solid var(--accent); outline-offset: 1px; }
+.sz-demo { border-radius: 10px; padding: 34px 18px; margin: 0 0 22px; border: 1px solid var(--line); }
+.sz-demo-in { background: #fff; color: #333; max-width: 420px; margin: 0 auto; padding: 16px 18px; border-radius: 4px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.sz-demo-in p { flex-basis: 100%; margin: 4px 0; font-size: 15px; }
+.sz-lines { display: grid; gap: 16px; }
+.sz-line { background-repeat: repeat-x; }
+.sz-waku { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 10px 0 22px; }
+.wk { border-radius: 10px; padding: 18px; border: 1px solid var(--line); }
+.wk-box { display: grid; grid-template-columns: 20px 1fr 20px; grid-template-rows: 20px auto 20px; color: #333; }
+.wk-box > img { display: block; }
+.wk-t, .wk-b { background-repeat: repeat-x; background-size: 20px 20px; }
+.wk-l, .wk-r { background-repeat: repeat-y; background-size: 20px 20px; }
+.wk-c { padding: 4px 2px; font-size: 14px; line-height: 1.7; }
+.sz-counts { display: grid; gap: 12px; }
+.sz-count { display: flex; flex-wrap: wrap; gap: 0; }
+.sz-hits { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+.sz-hits img:first-child { margin-right: 8px; }
+.sz-hits img:last-child { margin-left: 8px; }
+.sz-note { margin-top: 26px; }
+.sz-counts { background: #8a8f99; }

@@ -10,7 +10,7 @@
   html, body { margin: 0; height: 100%; background: #111; }
   #stage { position: relative; width: 100%; height: 100%; overflow: hidden; }
   #stage ruffle-player { width: 100%; height: 100%; display: block; touch-action: none; }
-  #start { position: absolute; inset: 0; border: 0; padding: 0; cursor: pointer; background: #111 center / contain no-repeat url("/img/zombioni/hero.webp?v=0.11"); }
+  #start { position: absolute; inset: 0; border: 0; padding: 0; cursor: pointer; background: #111 center / contain no-repeat url("/img/zombioni/hero.webp?v=0.12"); }
   #start span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(20, 20, 20, .82); color: #fff;
     font: 600 17px/1 system-ui, sans-serif; padding: 15px 26px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, .85); white-space: nowrap; }
   #start:hover span, #start:focus-visible span { background: #c4484e; }
@@ -24,9 +24,9 @@
 <p class="solo"><a href="/old/zombioni/">← ゾンビオニ の説明ページ</a></p>
 <div id="stage"><button id="start" type="button" aria-label="ゾンビオニ を始める"><span>▶ クリックで始める</span></button></div>
 <script>window.KN_FLASH = {"key": "zombioni", "host": "kaiware.peko.tv", "files": {}, "boards": [{"match": "zonbi/rankie\\.cgi", "add": "kaiwareten", "fields": ["kaiwareten", "onamae", "kaiwaretime", "kaiwarekyara"], "out": ["kaiwareten", "name", "time", "kyara"], "sort": "desc", "keep": 10, "empty": {"kaiwareten": "0", "time": "0"}}]};</script>
-<script src="/ruffle/kn-flash-shim.js?v=0.11"></script>
+<script src="/ruffle/kn-flash-shim.js?v=0.12"></script>
 <script>window.KN_TOUCH = {"drag": true};</script>
-<script src="/ruffle/kn-flash-touch.js?v=0.11"></script>
+<script src="/ruffle/kn-flash-touch.js?v=0.12"></script>
 <script>
   // 押すまで Ruffle（約15MB）を読み込まない。押した操作で音も鳴らせるようになる
   document.getElementById('start').addEventListener('click', function () {

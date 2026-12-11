@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var ua=navigator.userAgent||'';if(/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(ua))return;var s=localStorage.getItem('kn-lang');var n=((navigator.languages&&navigator.languages[0])||navigator.language||'ja').toLowerCase();var want=s||(n.indexOf('ja')===0?'ja':'en');if(want!=='ja')location.replace('/en/lab/mushi/'+location.search+location.hash);}catch(e){}})();</script>
+<title>生物進化ゲームの試作「虫たち」（2009年）— Kinomeno.com</title>
+<meta name="description" content="2009年、「生物進化ゲーム」の設計メモから3週間で作った4つの Flash の試作。逃げる虫、エサを食べる虫、世代を重ねる虫、進化する「虫たち」。当時の設計メモも載せています。">
+<link rel="canonical" href="https://www.kinomeno.com/lab/mushi/">
+<link rel="alternate" hreflang="ja" href="https://www.kinomeno.com/lab/mushi/">
+<link rel="alternate" hreflang="en" href="https://www.kinomeno.com/en/lab/mushi/">
+<link rel="alternate" hreflang="x-default" href="https://www.kinomeno.com/lab/mushi/">
+<meta property="og:title" content="生物進化ゲームの試作「虫たち」（2009年）— Kinomeno.com">
+<meta property="og:description" content="2009年、「生物進化ゲーム」の設計メモから3週間で作った4つの Flash の試作。逃げる虫、エサを食べる虫、世代を重ねる虫、進化する「虫たち」。当時の設計メモも載せています。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.kinomeno.com/lab/mushi/">
+<meta property="og:site_name" content="Kinomeno.com">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://www.kinomeno.com/img/og/site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="https://www.kinomeno.com/llms.txt" title="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "生物進化ゲームの試作", "url": "https://www.kinomeno.com/lab/mushi/", "inLanguage": "ja", "description": "2009年、「生物進化ゲーム」の設計メモから3週間で作った4つの Flash の試作。逃げる虫、エサを食べる虫、世代を重ねる虫、進化する「虫たち」。当時の設計メモも載せています。", "author": {"@type": "Person", "name": "キノメノ / Kinomeno", "url": "https://www.kinomeno.com/"}, "dateCreated": "2009", "hasPart": [{"@type": "CreativeWork", "name": "虫", "alternateName": "Bugs", "dateCreated": "2009-05", "url": "https://www.kinomeno.com/lab/mushi/#mushi1"}, {"@type": "CreativeWork", "name": "虫２", "alternateName": "Bugs 2", "dateCreated": "2009-05", "url": "https://www.kinomeno.com/lab/mushi/#mushi2"}, {"@type": "CreativeWork", "name": "虫３", "alternateName": "Bugs 3", "dateCreated": "2009-05", "url": "https://www.kinomeno.com/lab/mushi/#mushi3"}, {"@type": "CreativeWork", "name": "虫たち", "alternateName": "The Bugs", "dateCreated": "2009-05", "url": "https://www.kinomeno.com/lab/mushi/#mushitachi"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://www.kinomeno.com/"}, {"@type": "ListItem", "position": 2, "name": "実験室", "item": "https://www.kinomeno.com/lab/"}, {"@type": "ListItem", "position": 3, "name": "生物進化ゲームの試作", "item": "https://www.kinomeno.com/lab/mushi/"}]}]}</script>
+<meta name="google-adsense-account" content="ca-pub-8328461906614341">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=0.12">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8328461906614341" crossorigin="anonymous"></script>
+<script>/* アクセス計測 kn-track：本番ドメインの時だけ読み込む。ゴール＝作品の「開く」ボタンを押した */
+(function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.12'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
+document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest && ev.target.closest('a.btn'); if (a && window.knTrack) window.knTrack('goal'); }); } catch (e) { } })();</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="/">Kinomeno<span>.com</span></a>
+    <nav class="nav">
+      <a href="/works/">作品</a>
+      <a href="/lab/">実験室</a>
+      <a href="/old/">過去の作品</a>
+      <a href="/about/">私とサイトについて</a>
+      <a href="/diary/">制作日誌</a>
+      <a class="lang-switch" href="/en/lab/mushi/" hreflang="en" lang="en" aria-label="English version" onclick="try{localStorage.setItem('kn-lang','en')}catch(e){}">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<p class="crumb"><a href="/">トップ</a> ／ <a href="/lab/">実験室</a> ／ 生物進化ゲームの試作</p>
+<article class="work lab-fl">
+  <span class="kind">Flash（2009年）</span>
+  <h1>生物進化ゲームの試作</h1>
+  <p class="lead">2009年の5月、「生物進化ゲーム」を作ろうと設計メモを書き、それから3週間ほどで4つの試作を作りました。逃げるだけの虫から、エサを食べる虫、世代を重ねる虫、そして進化する「虫たち」へ。順番に、いまのブラウザでそのまま動きます。</p>
+  <p class="small">どれも、押すと始まります（はじめは読み込みに少し時間がかかります）。マウスで触る作品です。スマホでは、指をのせて動かす＝マウスを動かす、軽くたたく＝クリックです（最低限の対応なので、パソコンのほうが触りやすいです）。</p>
+<nav class="jump"><a href="#mushi1">虫</a><a href="#mushi2">虫２</a><a href="#mushi3">虫３</a><a href="#mushitachi">虫たち</a><a href="#memo">設計メモ</a><a href="#fix">直したところ</a></nav>
+<h2 id="mushi1">虫<span class="en">（Bugs）</span></h2>
+<p class="small">2009年5月・制作1日</p>
+<div class="game-box" style="--ar:1.0000;--mw:560px;--extra:0px"><iframe src="/play/lab-mushi1/" title="虫" allow="autoplay" loading="lazy"></iframe></div>
+<p class="small play-note">↑ 押すと始まります。虫は少しずつ増えます。近づくと逃げます。押す（たたく）と、つぶせます。
+  <a href="/play/lab-mushi1/" target="_blank" rel="noopener">別のタブで開く ↗</a></p>
+<div class="dl-quote"><p class="small">当時の説明より</p>
+<p>虫たちは生き残ります。あなたの手を逃れて。</p>
+<p>★虫たちの数はだんだんと増えていきます。</p>
+<p>★虫たちはあなたが近付くと逃げていきます。</p>
+<p>★そんな虫たちを気に入らないなら、つぶしてしまうこともできます。</p>
+<p>『風車』でマウスからの距離が測れるようになり、『丸』で単純にすることに目覚め、近付くと逃げる虫たちを作ってみました。</p></div>
+<h2 id="mushi2">虫２<span class="en">（Bugs 2）</span></h2>
+<p class="small">2009年5月・制作1日</p>
+<div class="game-box" style="--ar:1.0000;--mw:560px;--extra:0px"><iframe src="/play/lab-mushi2/" title="虫２" allow="autoplay" loading="lazy"></iframe></div>
+<p class="small play-note">↑ 押すと始まります。画面を押す（たたく）と、その場所にエサが置かれます。虫たちはエサに寄ってきます。
+  <a href="/play/lab-mushi2/" target="_blank" rel="noopener">別のタブで開く ↗</a></p>
+<div class="dl-quote"><p class="small">当時の説明より</p>
+<p>虫たちは生かされます。あなたのエサによって。</p>
+<p>★『虫』では虫たちを潰すしかできなかったあなたも、虫たちにエサをあげることを覚えました。</p>
+<p>★画面をクリックするとその場所にエサを与えることができます。</p>
+<p>★虫たちはエサによってきます。</p>
+<p>★虫たちを見守ってあげてください。</p>
+<p>『虫』の続きです。今度はオブジェクト同士の位置を確認して、そこまで移動、接触判定のあと、エサの量を減らす、というプログラムです。ちなみに、エサを食べようと食べなかろうと、ずっと虫たちは死にません。でも潰すと死にます。</p></div>
+<h2 id="mushi3">虫３<span class="en">（Bugs 3）</span></h2>
+<p class="small">2009年5月・制作1日</p>
+<div class="game-box" style="--ar:1.0000;--mw:560px;--extra:0px"><iframe src="/play/lab-mushi3/" title="虫３" allow="autoplay" loading="lazy"></iframe></div>
+<p class="small play-note">↑ 押すと始まります。虫たちは一定の時間がたつと死に、ある確率で子どもを産みます。子どもには親の色が少し受けつがれます。マウス（指）で触れると死にます。画面の右下あたりを触ると、全体の色の平均のグラフが出ます。
+  <a href="/play/lab-mushi3/" target="_blank" rel="noopener">別のタブで開く ↗</a></p>
+<div class="dl-quote"><p class="small">当時の説明より</p>
+<p>虫たちは世代を重ねます。</p>
+<p>★虫たちに色が付きました。</p>
+<p>★虫たちは一定時間経つと死にます。</p>
+<p>★虫たちはある確率で子どもを産みます。</p>
+<p>★子どもには親の色がある程度遺伝します。</p>
+<p>★虫たちはあなたが触れると死にます。</p>
+<p>★画面右下の辺りをまさぐると、全体のRGBの平均のグラフが出てきます。</p>
+<p>『虫２』の続きです。だんだん単純じゃ無くなってきました。最終的にはわりとカラフルになりま…なるはずです。ほんとは確かめてない。</p></div>
+<h2 id="mushitachi">虫たち<span class="en">（The Bugs）</span></h2>
+<p class="small">2009年5月・制作3日</p>
+<div class="game-box" style="--ar:1.0000;--mw:560px;--extra:0px"><iframe src="/play/lab-mushitachi/" title="虫たち" allow="autoplay" loading="lazy"></iframe></div>
+<p class="small play-note">↑ 押すと始まります。表紙のまん中の小さな虫を押すと始まります。あとは眺めるだけで、虫たちが生まれ、食べ、子を産み、少しずつ姿を変えていきます。画面の右下あたりを触ってから押すと、いろいろな数字とグラフが出ます。「底」（恵みの最低ライン）と「数」（虫の数の上限）は変えられます。
+  <a href="/play/lab-mushitachi/" target="_blank" rel="noopener">別のタブで開く ↗</a></p>
+<div class="dl-quote"><p class="small">当時の説明より</p>
+<p>虫たちは進化します。</p>
+<p>★ついに虫たちは進化を始めます。</p>
+<p>★虫たちにはそれぞれ個性があります。</p>
+<p>★虫たちはある確率で子どもを産みます。</p>
+<p>★子どもには親の個性がある程度遺伝します。</p>
+<p>★虫たちはあなたが触れても死にません。あなたが近付いても逃げません。</p>
+<p>★画面右下の辺りをまさぐったうえにぽちりとすると、いろいろ出てきます。</p>
+<p>★あなたは虫たちの環境に手を加えることも、少しはできます。</p>
+<p>虫たちのライフゲームです。眺めていると、だんだんと進化していきます。</p>
+<p>【恵】太陽と地球の恵みです。全ての虫たちが享受できるエネルギーです。消費エネルギーの小さな虫はこれだけで生きることができます。周期的に変化します。</p>
+<p>【底】恵の最低ラインです。虫たちにとっての難易度とも言えます。あなたが変更できる数値です。神になるのも、死神になるのも自由です。</p>
+<p>【数】虫たちの数の上限です。あなたが変更できる数値です。好きなように変更してください。古いパソコンの方は小さめにしましょう。</p>
+<p>【平均】虫たちのパラメーターの平均をあらわしたグラフです。【個体】マウスで触れた虫のパラメーターをあらわしたグラフです。</p>
+<p>■攻　攻撃力です。一回のヒットでより多くのエサを摂取できます。高いと体色が赤っぽくなります。</p>
+<p>■体　体力です。生命力の最大値です。高いと体色が緑っぽくなります。</p>
+<p>■視　視界です。遠くにあるエサも見逃しません。高いと体色が青っぽくなります。</p>
+<p>■命　寿命です。長い程体が大きくなります。</p>
+<p>■速　スピードです。速い程、体つきがスマートになります。</p>
+<p>■子宝　一生に産むことのできる子どもの数です。　■子率　子どもの生まれやすさです。</p>
+<p>■生　生命力です。いわゆるエネルギーです。恵みを受けた時、エサを食べた時に増えます。日々の生活と出産で減り、尽きると死にます。</p>
+<p>■歳　現在の年齢です。寿命まで生きると死にます。</p>
+<p>□消費値　虫たちは毎ターンにつき一定の生命力を消費していきます。パラメーターが高い程消費も大きくなります。</p>
+<p>右上の【00day/s】は、一秒間にゲーム内で何日進んだかです。【s:00/l:00】の s は恵みによってのみ生きる虫の数、l は恵み以外にエサも摂取しないと生きられない虫の数です。左上の数字は「年／月／日」です。</p>
+<p>もうぜんぜん単純じゃありません。ずっとほっておいたらどうなるのか、どのくらいの「恵」でどう進化するのかなど、全然分りません。初期値のままで100年目くらいまで試しましたが、うちのパソコンだと虫たちの動きはとてもスローです。</p></div>
+<h2 id="memo">当時の設計メモ</h2>
+<p>試作の前、2009年5月6日に書いたメモです。生き物の性質（攻撃力・防御力・スピード・視野・知能・光合成の力など）と、それぞれが体の色にどう出るか、まわりの環境、生き死にと子どものルール、プログラムの組み立てまで書いています。</p>
+<p>メモの全部が試作に入ったわけではありません。防御力や知能、気温や湿度などの環境は、試作の「虫たち」にはまだありません。作りながら、形を変えていきました。</p>
+<div class="memo">生物進化ゲーム
+
+■生物個体データ
+
+・種別ナンバー
+	種別を表す。
+
+・色
+	各ステータスに依存。
+
+・大きさ
+	初期体力値・スピード・視野・寿命・分裂・知能・光合成能力により決まる。
+
+・攻撃力
+	高い程一度に敵に与えるダメージが増える。
+	高い程体力を消費する。
+	高い程赤っぽい。
+
+・防御力
+	高い程一度に敵から受けるダメージが減る。
+	高い程体力を消費する。
+	高い程青っぽい。
+
+・初期体力値
+	誕生した時の体力値。
+	発生数に依存。
+
+・体力
+	尽きると死ぬ。
+
+・分裂or雌雄
+	マイナスの場合は分裂生殖。プラスの場合は有性生殖。
+	低い程突然変異が起きにくい。（変化幅が小さい）
+
+・雌雄
+	奇数の場合は雄。偶数の場合は雌。
+
+・スピード（移動能力）
+	高い程体力を消費する。
+	低い程みどりっぽい。
+
+・寿命（死亡日時）
+	死亡日時が来ると死亡する。
+	高い程黒っぽい。
+
+・誕生日時
+	死亡日時計算用。
+
+・視野
+	高い程遠くまで見渡せる。
+	高い程体力を消費する。
+
+・知能
+	高い程移動目標の選別が効率的になる。（強い者から逃げる・弱い者によっていく・仲間に寄っていく・異性に寄っていく）
+	高い程エネルギーが足りないのか、生殖相手が欲しいのか優先順位を付けられる。
+	高い程体力を消費する。
+	高い程黄色っぽい。
+	低い程仲間を攻撃しやすくなる。
+
+・生殖能力
+	高い程生殖が成功しやすい。
+	高い程体力を消費する。
+
+・消費体力値
+	一日に消費する体力
+	移動・生殖行動・捕食時に消費する体力に関係
+	攻撃力・防御力・スピード・視野・生殖能力に依存する。
+
+・捕食行動
+	高い程捕食行動を取りやすい。
+	高い程赤っぽい。
+
+・光合成能力
+	プラスは光合成能力あり。マイナスは無し。
+	高い程一日に得られる体力が増える。
+	高い程緑っぽい。
+
+・移動性
+	高い程良く移動する。
+	低い程緑っぽい。
+
+・屍骸エネルギー
+	屍骸に含有されるエネルギーのこと。
+	大きさに依存のこと。
+
+・屍骸有効時間
+	屍骸が残る時間のこと。
+	大きさに依存。
+
+・含有エネルギー
+	敵に捕食された場合に敵が得るエネルギー。
+	大きさに依存。
+
+・発生数
+	高い程一度に多くの子どもが生まれる。
+	高い程体力を消費する。
+	高い程初期体力値が低くなる。
+
+・えら呼吸値
+	マイナスはえら呼吸。プラスは肺呼吸。
+
+・現在地
+
+・最終行動完了日
+
+・生死フラグ
+	生存なら１。死亡なら２。
+
+■環境
+・気温
+	０から離れる程体力を消費する。
+
+・湿度
+	５０から離れる程体力を消費する。
+
+・水
+	えら呼吸値が低い程体力を消費しない。
+
+・日照時間
+	日照時間が長い程、光合成時の増加体力が増える。
+
+・酸素濃度
+	高い程体力を消費しない。
+
+■ルール
+
+・生物は次の時に死亡する。
+１死亡日時になった時
+２体力が尽きた時
+
+・体力は次の時に消費する
+１一日ごと
+２生殖
+３捕食
+４移動した時
+
+・体力は次の時に得られる
+１誕生した時
+２捕食した時
+３光合成能力により一日ごとに。
+
+・生物は死ぬと屍骸になる。
+	屍骸はエネルギーを含む。
+	屍骸は時間が経つと消える。
+	屍骸はエネルギーが無くなると消える。
+	屍骸の色は灰色となる。
+
+・全ての能力値が近いものの雌雄が隣り合うと生殖行動が起こる
+	生殖行動値が高い程成功しやすい。
+	成功した場合は近くに新たな個体が発生する。
+	ただし、雌雄値により、分裂生殖の場合は発生しない。
+	発生した子どもは親のステータスに似る。
+	雌雄値が高ければ、時々突然変異が起こる。
+
+■プログラム
+
+・ドットデータファイル
+	全てのドットのデータを格納する。
+
+・ドット環境データファイル
+	全てのドットの環境データを格納する。
+	基本的に不変。最初に定義する。
+
+・生物ファイル
+	生物の姿を表す為のファイル。
+	生物のデータをドットデータファイルに送信する。
+	生物の位置を決める。
+	生物の行動プログラムが格納される。
+
+・位置データ送信プログラム
+
+・戦闘計算プログラム
+
+・生殖計算プログラム
+
+■生物行動順
+
+・行動可であるか確認
+	最終行動完了日＝全体行動日数ー１なら行動
+
+・生死判定
+	体力がマイナスであるか否か。
+	死亡日時が全体日時より小さいか否か。
+
+	死亡の場合は屍骸となり、データ変更。
+
+・行動目的決定
+
+・移動目標決定
+
+・移動
+
+・隣り合う生物がいるかどうか判定
+
+・隣り合う生物がなにか判定
+
+・攻撃、生殖するかしないか判定
+
+・攻撃、生殖
+
+・一日分の体力の消費
+
+・生死判定
+
+・位置データの送信
+
+・行動完了フラグ＋１
+
+・最終行動完了日＝全体日数
+
+■全体データ
+
+・全体日数
+・生物数
+・気候
+・行動完了フラグ数
+・一日＝何秒
+
+■一日の流れ
+
+・行動完了フラグの確認
+	行動完了フラグ数＝生物数　なら　行動完了フラグ数＝０
+
+・全体日数の更新
+
+・気候変動の確認
+
+・気候変動
+
+・生物の行動
+
+・生物数の確認
+
+■攻撃について
+
+攻撃力ー相手生物の防御力の分だけ相手の体力が減る。
+相手生物の体力が０になった場合のみ捕食、相手生物の屍骸エネルギー分だけ体力増加。
+
+■生殖について
+
+父母の生殖力の平均により、成否判定。
+成功の場合５ドット以内に新たな生物が誕生。
+父母の発生数の平均により、新たな生物の数が決まる。</div>
+<p class="small">明らかな書き間違い（「固体」→「個体」など）だけ直しています。</p>
+<h2 id="fix">2026年に直したところ</h2>
+<p>「虫たち」のプログラムを読み返すと、当時の書き間違いが2か所ありました。この2つだけ直して、あとは当時のままです。</p>
+<ul>
+<li>大きな突然変異：ときどき大きく変わった子どもが生まれるはずが、命令の名前の書き間違い（random を randam）で、一度も起きていませんでした。</li>
+<li>エサを探す：視界の中にエサを見つけても、あとで調べた別のエサが視界の外だと、「エサに向かう」が取り消されていました。見つけたエサに、ちゃんと向かうようにしました。</li>
+</ul>
+<h2 id="after">その後</h2>
+<p>ルールだけを決めて、生き物が世代を重ねて変わっていくのを眺める。同じことを、いまは <a href="/works/lifegrid/">LIFE GRID</a> で作っています。</p>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-links">
+      <a href="https://note.com/kinomeno" target="_blank" rel="noopener">note</a>
+      <a href="https://x.com/kinome_no" target="_blank" rel="noopener">X（@kinome_no）</a>
+      <a href="https://ko-fi.com/kinomeno" target="_blank" rel="noopener">☞ko-fiで支援</a>
+      <a href="https://note.com/kinomeno" target="_blank" rel="noopener">☞noteでチップ</a>
+    </p>
+    <p class="foot-links small">
+      <a href="/">トップ</a>
+      <a href="/about/">私とサイトについて</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+    </p>
+    <p class="small">© 2026 キノメノ / Kinomeno</p>
+  </div>
+</footer>
+</body>
+</html>

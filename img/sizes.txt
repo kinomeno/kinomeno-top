@@ -47,6 +47,17 @@ mousesabaki/hero 1200 800
 mousesabaki/menu 1200 800
 mousesabaki/game 1200 800
 mousesabaki/seiseki 1200 800
+closemyeyes/hero 960 720
+closemyeyes/title 960 720
+closemyeyes/girl 960 720
+closemyeyes/girl2 960 720
+lab-kazaguruma/hero 1000 1000
+lab-maru/hero 1000 1000
+lab-iro/hero 500 500
+lab-mushi1/hero 1000 1000
+lab-mushi2/hero 1000 1000
+lab-mushi3/hero 1000 1000
+lab-mushitachi/hero 1000 1000
 totonoe/hero 1200 750
 totonoe/phone 560 1212
 totonoe/top 1200 750

@@ -11,14 +11,16 @@ song2game/top-sp 560 1212
 song2game/play-sp 560 1212
 wavea/hero 1200 750
 wavea/phone 560 1212
-wavea/art-water 712 372
+wavea/art-fractal 712 372
 wavea/art-light 712 372
 wavea/art-marble 712 372
 wavea/light-sp 560 1212
+wavea/lyrics-sp 560 1070
 econofuri/hero 1200 750
 econofuri/phone 560 1212
 econofuri/result 1200 750
 econofuri/result-sp 560 1212
+econofuri/ura 1200 848
 lifegrid/hero 1200 750
 lifegrid/phone 560 1212
 lifegrid/setup 1200 750

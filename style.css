@@ -413,3 +413,18 @@ body.bare .tiles { margin-top: 30px; }
 .wk-plain { display: grid; place-items: center; color: #555; font-size: 13px; min-height: 120px; }
 .wk-k4 .wk-box { grid-template-columns: 40px 1fr 40px; grid-template-rows: 40px auto 40px; }
 .wk-k4 .wk-box > img { width: 40px; height: 40px; }
+
+/* スマホ縦：ヘッダーのメニューを「三」にまとめる */
+.menu-btn { display: none; }
+@media (max-width: 600px) and (orientation: portrait) {
+  .menu-btn { display: flex; flex-direction: column; justify-content: center; gap: 5px; flex: none; width: 44px; height: 44px; margin-right: -10px; padding: 0 11px; background: none; border: 0; color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .menu-btn span { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+  .site-head.open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .site-head.open .menu-btn span:nth-child(2) { opacity: 0; }
+  .site-head.open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .head-row .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 0 14px; font-size: 16px; overflow: visible; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 10px 24px rgba(0, 0, 0, .08); -webkit-mask-image: none; mask-image: none; }
+  .site-head.open .nav { display: flex; }
+  .head-row .nav a { padding: 11px 22px; color: var(--text); }
+  .head-row .nav a + a { border-top: 1px solid var(--line); }
+  .head-row .nav .lang-switch { align-self: flex-start; margin: 10px 22px 0; padding: 2px 14px; border: 1px solid var(--line); font-size: 14px; color: var(--sub); }
+}

@@ -24,7 +24,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "VideoGame", "name": "Mouse Sabaki", "alternateName": "マウスさばき", "url": "https://www.kinomeno.com/en/old/mousesabaki/", "description": "Nine mini-games that test how fast and accurately you handle the mouse, made in 2010 as something to fiddle with while thinking.", "inLanguage": "en", "dateCreated": "2010", "applicationCategory": "Game", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "author": {"@type": "Person", "name": "キノメノ / Kinomeno", "url": "https://www.kinomeno.com/"}, "image": "https://www.kinomeno.com/img/mousesabaki/og.jpg", "screenshot": ["https://www.kinomeno.com/img/mousesabaki/hero.webp", "https://www.kinomeno.com/img/mousesabaki/menu.webp", "https://www.kinomeno.com/img/mousesabaki/game.webp", "https://www.kinomeno.com/img/mousesabaki/seiseki.webp"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kinomeno.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Past works", "item": "https://www.kinomeno.com/en/old/"}, {"@type": "ListItem", "position": 3, "name": "Mouse Sabaki", "item": "https://www.kinomeno.com/en/old/mousesabaki/"}]}]}</script>
 <meta name="google-adsense-account" content="ca-pub-8328461906614341">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=0.12">
+<link rel="stylesheet" href="/style.css?v=0.12.32321">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8328461906614341" crossorigin="anonymous"></script>
 <script>/* アクセス計測 kn-track：本番ドメインの時だけ読み込む。ゴール＝作品の「開く」ボタンを押した */
 (function () { try { if (!/^(www\.)?kinomeno\.com$/.test(location.hostname)) return; var e = document.createElement('script'); e.src = '/js/kn-track.js?v=0.12'; e.setAttribute('data-kn-app', 'kinomeno'); document.head.appendChild(e);
@@ -34,7 +34,8 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 <header class="site-head">
   <div class="wrap head-row">
     <a class="logo logo-img" href="/en/"><picture><source srcset="/img/logo-en-dark.png?v=0.12" media="(prefers-color-scheme: dark)"><img src="/img/logo-en.png?v=0.12" alt="Kinomeno.com" width="155" height="22"></picture></a>
-    <nav class="nav">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav">
       <a href="/en/works/">Works</a>
       <a href="/en/writing/">Writing</a>
       <a href="/en/lab/">Lab</a>
@@ -44,6 +45,12 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
       <a class="lang-switch" href="/old/mousesabaki/" hreflang="ja" lang="ja" aria-label="日本語版" onclick="try{localStorage.setItem('kn-lang','ja')}catch(e){}">日本語</a>
     </nav>
   </div>
+  <script>(function () { var h = document.currentScript.parentNode, b = h.querySelector('.menu-btn');
+  function set(o) { h.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  b.addEventListener('click', function (e) { e.stopPropagation(); set(!h.classList.contains('open')); });
+  document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', function () { if (getComputedStyle(b).display === 'none') set(false); }); })();</script>
 </header>
 <main class="wrap">
 

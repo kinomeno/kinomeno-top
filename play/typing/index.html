@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.kinomeno.com/old/typing/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タイピングバトラー（2007）— Kinomeno.com</title>
+<style>
+  body { margin: 0; padding: 8px 0; background: #fff; font-family: "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; font-size: 13px; }
+  input.mondai { margin: 0; padding: 0; border: none; }
+  input { font-family: inherit; }
+  input[readonly] { outline: none; background: transparent; }
+  #teki { image-rendering: pixelated; }
+  a { color: #181372; }
+  textarea#kekka { font-size: 12px; line-height: 1.5; height: 240px; resize: vertical; }
+  .kn-again { text-align: center; margin: 10px 0 4px; }
+  .kn-again button { font: inherit; font-size: 14px; padding: 5px 18px; border-radius: 99px; border: 1px solid #6a3e48; background: #fff; color: #6a3e48; cursor: pointer; }
+  .kn-note { width: 510px; box-sizing: border-box; margin: 4px auto 0; padding: 6px 10px; border-radius: 6px; background: #fff; color: #666; font-size: 12px; text-align: center; }
+</style>
+<script type="text/javascript">
+		<!--
+		
+		function getByID (n) {
+		var d = window.document;
+		if (d.getElementById)return d.getElementById(n);
+		else if (d.all)return d.all[n];
+		}
+		
+		//敵グラフィック
+		gaz=new Array('img/shikai.gif','img/teki09.gif','img/teki05.gif','img/teki10.gif','img/teki07.gif','img/teki06.gif','img/teki04.gif','img/teki08.gif','img/teki03.gif','img/teki01.gif','img/teki02.gif','img/shikai02.gif','sozai/toumei.gif');
+		//セリフデータ
+		serihu=new Array(
+		'ようこそ！',
+		'まずはモードを選んでください☆',
+		
+		'※ながいめモードです※',
+		'※はじまりはじまり※',
+		
+		'はいは～い！みなさん注目～！',
+		'え？なんだちみはってか？',
+		'そうです私が「司会のおねえさん」です！',
+		'そんなことより大変です！！',
+		'どうやら、大魔王がみなさんのおやつを狙って',
+		'地球に攻めてきたようです！',
+		'つぎつぎとやってくる手下をやっつけて、',		
+		'おやつをまもりましょう！',
+		'あ！そんなことを言っているうちに最初の手下が！',
+		'私は逃げます♪それではがんばってくださいね！',
+//ザコ
+		'”ガサゴソ”',
+		'※「ザコ」があらわれた！※',
+		'わははははははは、',
+		'オレさまは魔王のしもべ、ザコ様だ！',
+		'おとなしくおやつをわたせ～い！',
+		'いくぞ！',
+		
+		'わはは！どうだどうだ！',
+		'わはは！『』の中をそのまま打ち込め！',
+		
+		'ぐわー、やーらーれーたー。',
+		'※ザコをたおした！※',
+			
+		'ふうー、さすがに最初の敵は',
+		'たいしたことなかったですね。',
+		'さっそくつぎの怪人が来ましたよ！',
+		'次は…、が、ガイコツ怪人だああ',
+//ガイコツ
+		'”ガサゴソ”',
+		'※「ガイコツさん」があらわれた！※',
+		'わははははははは、',
+		'オレさまは魔王のしもべ、ガイコツ様だ',
+		'おとなしくおやつをわたせ～い！',
+		'いくぞ！',
+		
+		'カルシウムアタァック！！',
+		'ふはは、どうだどうだ！',
+		
+		'ポキッ！ぐっ、ホネまでしみるこの痛み…！',
+		'※ガイコツさんをたおした！※',
+		
+		'やりましたね！',
+		'その調子でがんばってください♪',
+		'あ！あれは次の敵！',
+		'今度の敵は、か、かいぶつだあ～',
+//てきとうな敵				
+		'”ガサゴソ”',
+		'※「てきとうな敵」があらわれた！※',
+		'waはははhaは！',
+		'我こそはマオーのしもべ、…「できそうな敵」さんだ！',
+		'おまえのおいしそうなおやつを（中略）',
+		'どりゃああ',
+		
+		'てきとうパンチ！！！！',
+		'てきとうキック！！！！',
+		
+		'ちくしょー。おぼえてろよ～～～～！',
+		'※てきとうな敵を適当にたおした！※',
+		
+		'けっこうやりますね！',
+		'いい感じです♪ちょっと適当すぎましたね。',
+		'きゃあ！悪そうな人がこっちを見てる！',
+		'あれがきっと次の手下です！たのみます！',
+//強盗
+		'”ごそごそ”',
+		'※「ごうとう」があらわれた！※',
+		'うごくな！！おやつを出せ！！！！',
+		'このカバンにおやつを詰めろ！！！！',
+		'サツに知らせたらタダじゃおかねえぞっ！',
+		'さっさとしろ！',
+		
+		'もたもたすんなっ！',
+		'さっさとしねえかっ！',
+		
+		'むしゃくしゃしてやった。今は反省している…。',
+		'※ごうとうをタイホした！※',
+		
+		'ああ、怖かった。',
+		'わたし？',
+		'向こうで隠れてましたよ。',
+		'それより怖いおじさんがこっちを睨んでますよ！',
+//ギャング
+		'”ごそごそ、すちゃっ”',
+		'※「ギャングメン」があらわれた！※',
+		'６時に第３ふとうで取り引き…',
+		'ってほどヒマでもなさそうだな…！',
+		'カタギ相手も親分の指図じゃしかたねえ！',
+		'痛くっても、うらむなよ！！',
+		
+		'じょうとうじゃあ！',
+		'”バキューン！バキューン！”',
+		
+		'”ガチ、ガチ”  ちっ、弾切れか…。',
+		'※ギャングメンをたおした！※',
+		
+		'すごい！なかなかやりますね！',
+		'そろそろ敵も本気になってきたみたいです！',
+		'油断せずにがんばってください！',
+		'あ、言ってるそばから強そうな敵が！',
+//デラックス
+		'”キュポッ、かきかき”',
+		'※「てきとうな敵デラックス」があらわれた※',
+		'おりゃ～～、よくもさっきはやってくれたな！！',
+		'デラックスなオレさまのこーげきで',
+		'メタメタのグシャグシャに（中略）',
+		'どりゃ～',
+		
+		'デラックスてきとうビーム！！！！',
+		'デラックスてきとうキャノン！！！！',
+		
+		'デラックスごめんなさ（略）',
+		'※てきとうな敵デラックスをやっつけた！※',
+		
+		'パチパチパチ☆やりましたね！',
+		'あくまで聞いた話によると、',
+		'つぎの敵はかなり手強いようです。',
+		'まだまだこれからですよ！',
+//女王
+		'”ごそごそ、すちゃっ”',
+		'※「女王さま」があらわれた！※',
+		'オォ～～ッホッホッホ！！',
+		'わたくしに苛めてもらいたいのはボウヤかしら？',
+		'あら、なあに？その目は。いけない子。',
+		'たっぷり、こらしめてあ・げ・る♪',
+		
+		'ほおーら、馬になりなっさ～い！',
+		'”びしっばしっ” オォ～ホッホ！',
+		
+		'グスン…反撃するなんて…反則…。',
+		'※女王さまをたおした！※',
+		
+		'ふう、危なかったですね！！',
+		'もうちょっとでやられるところでしたよね？？',
+		'さあ、ここからが本番です！',
+		'じゃあ次の敵はもっと強いですよ！',
+//袋
+		'”ガサガサ、ギュウ～、ガボッ”',
+		'※「紙ぶくろマン」があらわれた※',
+		'ボソ（この袋、きつ…、）',
+		'ガサガサ！（じゃなくて！）',
+		'ガサ！ガサガサ！（こぞう！おやつをよこせ！）',
+		'バフォッ！（いくぞ！）',
+		
+		'ゴソゴソ！ガサ！',
+		'バサバサ！！バササ！ガサッ！',
+		
+		'い、息が…。ゴソゴソ。',
+		'※なんだか かわいそうなので許した！※',
+		
+		'”ぐぐぐ！ぎゅ！”',
+		'（あ、あれ？と、とれない！ぜえぜえ）',
+		'（く、苦しい…、やばい…、息が…）',
+		'（こうなったらやぶるしか…）',
+//調子の悪そうな人
+		'”ビリビリ！ベリッ！”',
+		'※「（調子の）悪そうな人」があらわれた！※',
+		'はあ、はあ、ゴホッ、ゴホッ。',
+		'ぜえぜえ、まだ苦しい…。ん？あれ？',
+		'なんでそんな目で、私を見るんですか？？',
+		'ちょ！あれ～～！？',
+		
+		'ちょ！いたいいたい、いたたた',
+		'まってまっゴホッゴホッ',
+		
+		'なんで私がこんな目に…、ま、まさか！',
+		'※調子の悪そうな人を丁寧に治療した！※',
+		
+		'ま、まさか…やっぱりそうか！',
+		'なんであたいの正体が分かった！',
+		'え？なんだちみはってか？',		
+		'そうですあたいが…',
+//大魔王
+		'大魔王さまだあああ！！！！！！',
+		'※大魔王があらわれた！！※',
+		'そうとも！あたいが今までの敵の中身さ！！',
+		'まさかバレるとは思わなかったぜ！',
+		'だが、お遊びもこれまでだ！おやつを…',
+		'よこせえええっ！！！！',
+		
+		'大魔王光線！！！',
+		'ふはははっは、効かぬわ効かぬわ！',
+		
+		'うわ～～～～ん',
+		'※大魔王をたおした！※',
+		
+		'うわああん。',
+		'だってだって、おやつが欲しかったんだもん。',
+		'地球のおやつ、おいしそうなんだもん。',
+		'手下なんて一人もいないから',
+		'自分が来るしかなかったんだもん。',
+		'ぐすんぐすん。',
+		'え？おやつ、わけてくれるの？',
+		'な、なんで？',
+		'あたい、勝ってないのに？',
+		'え？地球では分け合う？',
+		'勝たなくても、もらえるなんて…',
+		'グス、グス、うわああん',
+		'ごめんなさい、ごめんなさい！',
+		'ありがとう…、ありがとう！',
+		'※大魔王は反省した！※',
+		'※大魔王とともだちになった！※',
+		'※こうして、※',
+		'※地球のおやつはまもられたのだ！※',
+		'※お※',
+		'※おわ※',
+		'※おわり※',
+		'はいは～い、プレイしてくれて',
+		'ありがとうございました！',
+		'え？なんだちみはってか？',
+		'そうですわたしが、',
+		'ザコとガイコツと…(中略)…と大魔王',
+		'と司会のお姉さん役の',
+		'「元気な女の子」です！',
+		'一番下にあなたのがんばりを',
+		'表示しておいたから、読んでみてね♪',
+		'それじゃあ、まったね～☆',
+		'※もう一度プレイ！→下の「もう一度」※',
+
+//おてがるモード
+		
+		'タイピングバトラーにようこそ☆',
+		'わたしはごあんない役の',
+		
+		'「司会のおねえさん」です！',
+		'それでは、かんたんにゲームの説明を',
+		'しちゃいますね！',
+		'まず、下の画面を見てください☆',
+		'このあと、青わくの中に',
+		'問題が表示されますから、',
+		'あなたは、赤わくの中に',		
+		'問題と同じ文章を打ってください！',
+		'オーケーですか？ 幸せですか？',
+		'では、早速はじめましょう！',
+//ステージ１
+		'※ステージ１※',
+		'簡単なひらがなとカタカナの',
+		'単語の問題です！イージーです。',
+		'『』の中の文章を、そのままうつしてくださいね♪',
+		'打ちおわったら、自動で判定されます♪',
+		'それでは、がんばってくださいね☆',
+		
+		'がんばれがんばれ！',
+		'はやく！はやく！',
+		
+		'そこまで～～♪',
+		'※「司会のおねえさん」をたおした！※',
+			
+		'はい！わたくし倒されました！',
+		'画面の中段にある青と赤の■はライフです。',
+		'いわゆるヒットポイントです！',
+		'これが無くなった方が負けなんですね～。',
+//ステージ２
+		'※ステージ２※',
+		'自分のライフは右の■です。',
+		'時間や間違えで、だんだん減っていきます。',
+		'無くなると、ゲームオーバーですから、',
+		'気を付けてくださいね♪',
+		'それでは、また私が相手だ(笑)',
+		
+		'いいぞいいぞ！がんばれ～！',
+		'いそいで！いそいで！その調子！',
+		
+		'そこまで～～♪',
+		'※また「司会のおねえさん」をたおした！※',
+			
+		'はい～、いい感じですね！',
+		'その調子でがんばってください♪',
+		'次のステージ３は',
+		'少し長めの文章に挑戦してみましょう！',
+//ステージ３
+		'※ステージ３※',
+		'最後の面は、ちょっと難しめです！',
+		'使われる文字は、全角の文字',
+		'ぜ～んぶです！！',
+		'数字や記号もあるかもしれません。',
+		'がんばってくださいね☆',
+		
+		'どうだどうだ！',
+		'おっけ～☆いい感じですよ～！',
+		
+		'そこまで～～♪',
+		'※三たび「司会のおねえさん」をたおした！※',
+			
+		'おお～～、なかなかやりますね！',
+		'そんなわけで、おてがるモードは',
+		'これでおしまいです！',
+		'成績を下に書いておくので、見てみてください☆',
+		
+		'次は「ながいめモード」にも',
+		'ぜひ挑戦してみてくださいね！',
+		'それでは、プレイしてくれて、',
+		'ありがとうございました！',
+		'※もう一度プレイ→下の「もう一度」※',
+		
+		'');
+		
+		//問題データ		
+		toy=new Array('');
+		function gazou(no){
+			gazo = getByID('teki');
+			gazo.src=gaz[no];
+		
+		}
+		
+		function bun(bunbun){
+			mon = getByID('mondai');
+			mon.value=bunbun;
+		}
+		function shikai(hatugen){
+			shika = getByID('shikai');
+			shika.value=hatugen;
+		}
+		//初期データ
+		ma=1;
+		m=0;
+		mm=0;
+		mmm=0;
+		mmmm=0;
+		am=0;
+		amm=0;
+		ammm=0;
+		ammmm=0;
+		gamemode=2;
+		moji=new Array(0,0,0,0,0,0,0,0,0,0,0);
+		kana=new Array(0,0,0,0,0,0,0,0,0,0,0);
+		kata=new Array(0,0,0,0,0,0,0,0,0,0,0);
+		kan=new Array(0,0,0,0,0,0,0,0,0,0,0);
+		su=new Array(0,0,0,0,0,0,0,0,0,0,0);
+		al=new Array(0,0,0,0,0,0,0,0,0,0,0);
+		ki=new Array(0,0,0,0,0,0,0,0,0,0,0);
+		hanal=new Array(0,0,0,0,0,0,0,0,0,0,0);
+		hanki=new Array(0,0,0,0,0,0,0,0,0,0,0);
+		hansu=new Array(0,0,0,0,0,0,0,0,0,0,0);
+		mojiote=new Array(0,0,0,0);
+		kanaote=new Array(0,0,0,0);
+		kataote=new Array(0,0,0,0);
+		kanote=new Array(0,0,0,0);
+		suote=new Array(0,0,0,0);
+		alote=new Array(0,0,0,0);
+		kiote=new Array(0,0,0,0);
+		hanalote=new Array(0,0,0,0);
+		hankiote=new Array(0,0,0,0);
+		hansuote=new Array(0,0,0,0);
+		dasu=0;
+		
+		lifo=0;speed=2.6;
+		bsoshi=0;
+		gam=0;
+		toychu=0;
+		sp=speed*1000;
+		sspp=0;
+		adame=0;
+		gamov=0;
+		nakami="";
+		pp=0;
+		kaihuku=0;
+		//問題ファイルの数
+		mon1file=2;
+		mon2file=2;
+		mon3file=1;
+		mon4file=1;
+		mon5file=1;
+		mon6file=1;
+		mon7file=1;
+		mon8file=1;
+		mon9file=1;
+		mon10file=1;
+		mon21file=2;
+		mon22file=2;
+		mon23file=1;
+
+//クッキー処理
+		function getCookie(keyname){
+			tmp=document.cookie+';';
+			index1=tmp.indexOf(keyname,0);
+			if(index1!=-1){
+				tmp=tmp.substring(index1,tmp.length);
+				index2=tmp.indexOf('=',0)+1;
+				index3=tmp.indexOf(';',index2);
+				return(unescape(tmp.substring(index2,index3)));
+				}
+			return('');
+		}
+		function setCookie(keyname,val){
+			tmp=keyname+'='+escape(val)+';';
+			tmp+='expires=Mon,31-Dec-2050 23:59:59;';
+			document.cookie=tmp;
+		}
+		
+		kakosp=getCookie('cooksp');
+		if(kakosp!=''){spup(kakosp);}else
+		{kakosp=2.6;spup(kakosp);setCookie('cooksp',kakosp);}
+		
+		kakocho=getCookie('cookcho');
+		if(kakocho==''){kakocho=0;kakocho=parseInt(kakocho,10);setCookie('cookcho',kakocho);}
+		else{kakocho=parseInt(kakocho,10);}
+		
+		kakochoote=getCookie('cookchoote');
+		if(kakochoote==''){kakochoote=0;kakochoote=parseInt(kakochoote,10);setCookie('cookchoote',kakochoote);}
+		else{kakochoote=parseInt(kakochoote,10);}
+		
+		kakommmm=getCookie('cookm1');
+		if(kakommmm==''){kakommmm=0;kakommmm=parseInt(kakommmm,10);setCookie('cookm1',kakommmm);}
+		else{kakommmm=parseInt(kakommmm,10);}
+		
+		kakommm=getCookie('cookm2');
+		if(kakommm==''){kakommm=0;kakommm=parseInt(kakommm,10);setCookie('cookm2',kakommm);}
+		else{kakommm=parseInt(kakommm,10);}
+		
+		kakomm=getCookie('cookm3');
+		if(kakomm==''){kakomm=0;kakomm=parseInt(kakomm,10);setCookie('cookm3',kakomm);}
+		else{kakomm=parseInt(kakomm,10);}
+		
+		kakom=getCookie('cookm4');
+		if(kakom==''){kakom=0;kakom=parseInt(kakom,10);setCookie('cookm4',kakom);}
+		else{kakom=parseInt(kakom,10);}
+		
+		kakommmmote=getCookie('cookmmmmote');
+		if(kakommmmote==''){kakommmmote=0;kakommmmote=parseInt(kakommmmote,10);setCookie('cookmmmmote',kakommmmote);}
+		else{kakommmmote=parseInt(kakommmmote,10);}
+		
+		kakommmote=getCookie('cookmmmote');
+		if(kakommmote==''){kakommmote=0;kakommmote=parseInt(kakommmote,10);setCookie('cookmmmote',kakommmote);}
+		else{kakommmote=parseInt(kakommmote,10);}
+		
+		kakommote=getCookie('cookmmote');
+		if(kakommote==''){kakommote=0;kakommote=parseInt(kakommote,10);setCookie('cookmmote',kakommote);}
+		else{kakommote=parseInt(kakommote,10);}
+		
+		kakomote=getCookie('cookmote');
+		if(kakomote==''){kakomote=0;kakomote=parseInt(kakomote,10);setCookie('cookmote',kakomote);}
+		else{kakomote=parseInt(kakomote,10);}
+//クッキー処理ここまで
+		
+		// 2026直し：keydown で数える（BS＝直した回数とライフ減、矢印＝ライフ減、打数はキーを押した数）
+		document.addEventListener('keydown', function (ev) {
+			if(gam==1){
+			d=ev.keyCode;
+			if(d==8){bsoshi+=1;pphp-=kaihuku/3;}
+			if(d==37||d==38||d==39||d==40){pphp-=20;}
+			if(toychu==1){dasu+=1;}
+			}
+		});
+		// 2026直し：Enter で答え合わせ（日本語の変換を確定する Enter は数えない）
+		function knEnter(){ var k=getByID('kotae'); if(gam==1&&toychu==1&&gamov==0&&k.value!=''){game('awase');} }
+
+		
+		function timen(se){
+			ammmm+=1;
+			ammm+=1;
+			if(ammm>=10){ammm=0;amm+=1;}
+			if(amm>=60){amm=0;am+=1;ammm=0;}
+			
+			mmmm+=1;
+			mmm+=1;
+			if(mmm>=10){mmm=0;mm+=1;}
+			if(mm>=60){mm=0;m+=1;}
+			byo = getByID('tim');
+			byo.value=m+':'+mm+':'+mmm;
+			life(3);
+			
+
+		}
+		
+		saisho= setInterval('mazu()',sp);
+		function mazu(){
+			if(sspp==1){clearInterval(saisho);saisho= setInterval('mazu()',sp);}
+			if(gam!=0){clearInterval(saisho);}
+			else{
+			if(ma==1){shikai(serihu[0]);ma+=1;}
+			else{if(ma==2){shikai('簡単なタイピングゲームです☆');ma+=1;}else{
+			if(ma==3){shikai(serihu[1]);ma=1;}}}
+			}
+		}
+		function huki(hukidashi){
+			if(hukidashi==0){
+			hukio = getByID('huky');
+			hukio.style.visibility = 'hidden';
+			}else{
+			hukio = getByID('huky');
+			hukio.style.visibility = 'visible';
+			}
+		}
+		function life(mod){
+			hpteki = getByID('tekihp');
+			hpplay = getByID('playhp');
+			hpteki.style.visibility='visible';
+			if(mod==1){tthp-=1;
+			lifo=setTimeout("hpteki.style.background='#B4E8FF'",0);
+			lifo=setTimeout("hpteki.style.background='#8090FF'",100);
+			lifo=setTimeout("hpteki.style.background='#B4E8FF'",200);
+			lifo=setTimeout("hpteki.style.background='#8090FF'",300);
+			lifo=setTimeout("hpteki.style.background='#8090FF'",300);
+			}			
+			if(mod==2){pphp-=500;
+			lifo=setTimeout("hpplay.style.background='#FFCAE2'",0);
+			lifo=setTimeout("hpplay.style.background='#FF71C0'",100);
+			lifo=setTimeout("hpplay.style.background='#FFCAE2'",200);
+			lifo=setTimeout("hpplay.style.background='#FF71C0'",300);
+			lifo=setTimeout("hpplay.style.background='#FFCAE2'",400);
+			lifo=setTimeout("hpplay.style.background='#FF71C0'",500);
+			lifo=setTimeout("hpplay.style.background='#FF71C0'",500);
+			}
+			if(mod==3){
+			kaitori = getByID('kotae');
+			if(kaitori.value==toy[pp]){game('awase');}
+			if(men<6){pphp-=0.5;}
+			if(adame<10){pphp-=1;}else{pphp-=2.5;}
+			}
+			
+			hpteki.style.width=(Math.floor((tthp/ttthp)*35))+"px";
+			hpteki.style.height=(Math.floor((tthp/ttthp)*35))+"px";
+			if(tthp<0||tthp==0){hpteki.style.visibility='hidden';}
+			hpplay.style.width=(Math.floor((pphp/ppphp)*35))+"px";
+			hpplay.style.height=(Math.floor((pphp/ppphp)*35))+"px";
+			if(pphp<0||pphp==0){hpplay.style.visibility='hidden';gameover();}
+
+			clearTimeout(lifo);
+		}
+//ゲーム本体スクリプト		
+		function game(act){
+		
+		if(gam==0){
+			if(act=='hajime'){
+			
+			bun('');shikai('');dasu=0;
+			toychu=0;
+			dame=0;
+			sp=speed*1000;
+			tthp=10;ttthp=tthp;
+			p=1;
+			if(gamemode==1){str=2;pp=1;pphp=10000;kaihuku=1000;kakocho+=1;setCookie('cookcho',kakocho);}
+			else{str=182;pp=101;pphp=6000;kaihuku=200;kakochoote+=1;setCookie('cookchoote',kakochoote);}
+			ppphp=pphp;
+			men=0;
+			gam=1;
+			mento=0;
+			shikai(serihu[str]);
+			if(gamemode==1){huki(0);}
+			str+=1;
+			gazou(0);
+			timer=setTimeout("shikai(serihu[str])",sp);
+			timer=setTimeout("shikai(serihu[str+1])",sp*2);timer=setTimeout("huki(1)",sp*2);
+			timer=setTimeout("shikai(serihu[str+2])",sp*3);
+			timer=setTimeout("shikai(serihu[str+3])",sp*4);
+			timer=setTimeout("shikai(serihu[str+4])",sp*5);
+			timer=setTimeout("shikai(serihu[str+5])",sp*6);
+			timer=setTimeout("shikai(serihu[str+6])",sp*7);
+			timer=setTimeout("shikai(serihu[str+7])",sp*8);
+			timer=setTimeout("shikai(serihu[str+8])",sp*9);
+			timer=setTimeout("shikai(serihu[str+9])",sp*10);
+			timer= setTimeout("gazou(11)",sp*10);
+			timer=setTimeout("shikai(serihu[str+10])",sp*11);
+			timer=setTimeout("game('menhajime')",sp*12);
+			timer=setTimeout("shikai('')",sp*12);
+			
+			clearTimeout(timer);
+			}
+		}
+			
+			if(act=='menhajime'){
+			pphp+=kaihuku;
+			if(men>7){pphp+=kaihuku/6;}
+			if(pphp>ppphp){pphp=ppphp;}
+			tthp=10;ttthp=10;
+			p=1;
+			men+=1;
+			if(men==1){str+=10;}else{str+=6;}
+			gazou(12);
+			timerr= setTimeout("shikai('')",1);
+			timerr= setTimeout("gazou(12)",1);huki(0);
+			timerr= setTimeout("shikai(serihu[str+1])",sp/2);
+			if(men!=10){timerr= setTimeout("shikai('')",sp+sp*0.4);}
+			else{
+			timerr= setTimeout("gazou(12)",sp/2+050);timerr= setTimeout("gazou(0)",sp/2+100);
+			timerr= setTimeout("gazou(12)",sp/2+150);timerr= setTimeout("gazou(0)",sp/2+200);
+			timerr= setTimeout("gazou(12)",sp/2+050);timerr= setTimeout("gazou(0)",sp/2+100);
+			timerr= setTimeout("gazou(12)",sp/2+150);timerr= setTimeout("gazou(0)",sp/2+200);
+			timerr= setTimeout("gazou(12)",sp/2+250);timerr= setTimeout("gazou(men)",sp/2+300);
+			timerr= setTimeout("gazou(12)",sp/2+350);timerr= setTimeout("gazou(0)",sp/2+400);
+			timerr= setTimeout("gazou(12)",sp/2+450);timerr= setTimeout("gazou(men)",sp/2+500);
+			timerr= setTimeout("gazou(12)",sp/2+560);timerr= setTimeout("gazou(0)",sp/2+620);
+			timerr= setTimeout("gazou(12)",sp/2+700);timerr= setTimeout("gazou(men)",sp/2+780);
+			timerr= setTimeout("gazou(12)",sp/2+840);timerr= setTimeout("gazou(0)",sp/2+900);
+			timerr= setTimeout("gazou(12)",sp/2+950);timerr= setTimeout("gazou(men)",sp/2+1000);
+			timerr= setTimeout("gazou(12)",sp/2+1050);timerr= setTimeout("gazou(0)",sp/2+1100);
+			timerr= setTimeout("gazou(12)",sp/2+1150);timerr= setTimeout("gazou(men)",sp/2+1200);
+			timerr= setTimeout("gazou(12)",sp/2+1280);timerr= setTimeout("gazou(men)",sp/2+1360);
+			timerr= setTimeout("gazou(12)",sp/2+1440);timerr= setTimeout("gazou(men)",sp/2+1520);
+			}
+			timerr= setTimeout("shikai(serihu[str+2])",sp*2);if(gamemode==2){timerr= setTimeout("huki(1)",sp*2);}
+			if(gamemode==1){if(men!=10){timerr= setTimeout("gazou(men)",sp*2);}}else{timerr= setTimeout("gazou(0)",sp*2);}
+			timerr= setTimeout("shikai(serihu[str+3])",sp*3);timerr= setTimeout("huki(1)",sp*3);
+			timerr= setTimeout("shikai(serihu[str+4])",sp*4);
+			timerr= setTimeout("shikai(serihu[str+5])",sp*5);
+			timerr= setTimeout("shikai(serihu[str+6])",sp*6);if(gamemode==2){timerr= setTimeout("gazou(11)",sp*6);}
+			
+			timerr= setTimeout("bun('よ')",sp*7+400);
+			timerr= setTimeout("bun('よう')",sp*7+700);
+			timerr= setTimeout("bun('ようい')",sp*7+1000);
+			timerr= setTimeout("bun('はじめ！')",sp*7+1600);
+			timerr= setTimeout("game('tokei')",sp*7+1600);
+			timerr=setTimeout("shikai('')",sp*7+1600);
+			timerr=setTimeout("shikai('')",sp*9+1600);
+			
+			clearTimeout(timerr);
+			}
+			
+			if(act=='tokei'){
+			mmmm=0;
+			toychu=1;
+			tochu=setInterval("game('mentochu')",5000);
+			tim=setInterval("timen()",100);
+			toim=setTimeout("game('toy')",50);
+			toim=setTimeout("game('toy')",50);
+			clearTimeout(toim);
+			}
+			
+			if(act=='menowari'){
+			str+=8;
+			toychu=0;
+			timerrr= setTimeout("shikai(serihu[str+1])",sp/2);
+			timerrr= setTimeout("gazou(12)",sp+50);
+			if(gamemode==1){timerrr= setTimeout("gazou(men)",sp+100);}else{timerrr= setTimeout("gazou(11)",sp+100);}
+			if(gamemode==1){timerrr= setTimeout("gazou(12)",sp+150);}else{timerrr= setTimeout("gazou(12)",sp+150);}
+			if(gamemode==1){timerrr= setTimeout("gazou(men)",sp+200);}else{timerrr= setTimeout("gazou(11)",sp+200);}
+			if(gamemode==1){timerrr= setTimeout("gazou(12)",sp+250);}else{timerrr= setTimeout("gazou(12)",sp+250);}
+			if(gamemode==1){timerrr= setTimeout("gazou(men)",sp+300);}else{timerrr= setTimeout("gazou(11)",sp+300);}
+			if(gamemode==1){timerrr= setTimeout("gazou(12)",sp+350);}else{timerrr= setTimeout("gazou(12)",sp+350);}
+			if(gamemode==1){timerrr= setTimeout("gazou(men)",sp+400);}else{timerrr= setTimeout("gazou(11)",sp+400);}
+			if(gamemode==1){timerrr= setTimeout("gazou(12)",sp+450);}else{timerrr= setTimeout("gazou(12)",sp+450);}
+			if(gamemode==1){timerrr= setTimeout("gazou(men)",sp+500);}else{timerrr= setTimeout("gazou(11)",sp+500);}
+			if(gamemode==1){timerrr= setTimeout("gazou(12)",sp+580);}else{timerrr= setTimeout("gazou(12)",sp+580);}
+			
+			if(men==10){
+			timerrr= setTimeout("gazou(12)",sp+550);
+			timerrr= setTimeout("gazou(0)",sp+600);
+			timerrr= setTimeout("gazou(12)",sp+650);
+			timerrr= setTimeout("gazou(0)",sp+700);
+			timerrr= setTimeout("gazou(12)",sp+760);
+			timerrr= setTimeout("gazou(0)",sp+810);
+			timerrr= setTimeout("gazou(12)",sp+870);
+			timerrr= setTimeout("gazou(0)",sp+920);
+			timerrr= setTimeout("gazou(12)",sp+1000);
+			timerrr= setTimeout("gazou(0)",sp+1050);
+			timerrr= setTimeout("gazou(12)",sp+1140);
+			timerrr= setTimeout("gazou(0)",sp+1200);
+			timerrr= setTimeout("gazou(12)",sp+1290);
+			timerrr= setTimeout("gazou(0)",sp+1370);
+			timerrr= setTimeout("gazou(12)",sp+1480);
+			timerrr= setTimeout("gazou(0)",sp+1560);
+			timerrr= setTimeout("gazou(12)",sp+1690);
+			timerrr= setTimeout("gazou(0)",sp+1790);
+			timerrr= setTimeout("gazou(12)",sp+1950);
+			timerrr= setTimeout("gazou(0)",sp+2080);
+			}
+			if(men==8){timerrr= setTimeout("gazou(men)",sp+630);}
+			timerrr= setTimeout("shikai(serihu[str+2])",sp*2);timerrr= setTimeout("huki(0)",sp*2);
+			if(men!=8){timerrr= setTimeout("gazou(0)",sp*3);}
+			timerrr= setTimeout("shikai(serihu[str+3])",sp*3);timerrr= setTimeout("huki(1)",sp*3);
+			timerrr= setTimeout("shikai(serihu[str+4])",sp*4);
+			timerrr= setTimeout("shikai(serihu[str+5])",sp*5);
+			timerrr= setTimeout("shikai(serihu[str+6])",sp*6);
+			
+			
+			if(men==10){
+			timerrr= setTimeout("shikai(serihu[str+7])",sp*7);
+			timerrr= setTimeout("shikai(serihu[str+8])",sp*8);
+			timerrr= setTimeout("shikai(serihu[str+9])",sp*9);
+			timerrr= setTimeout("shikai(serihu[str+10])",sp*10);
+			timerrr= setTimeout("shikai(serihu[str+11])",sp*11);
+			timerrr= setTimeout("shikai(serihu[str+12])",sp*12);
+			timerrr= setTimeout("shikai(serihu[str+13])",sp*13);
+			timerrr= setTimeout("shikai(serihu[str+14])",sp*14);
+			timerrr= setTimeout("shikai(serihu[str+15])",sp*15);
+			timerrr= setTimeout("shikai(serihu[str+16])",sp*16);
+			timerrr= setTimeout("shikai(serihu[str+17])",sp*17);timerrr= setTimeout("huki(0)",sp*17);
+			timerrr= setTimeout("gazou(12)",sp*17+50);
+			timerrr= setTimeout("gazou(0)",sp*17+100);
+			timerrr= setTimeout("gazou(12)",sp*17+150);
+			timerrr= setTimeout("gazou(0)",sp*17+200);
+			timerrr= setTimeout("gazou(12)",sp*17+250);
+			timerrr= setTimeout("gazou(0)",sp*17+300);
+			timerrr= setTimeout("gazou(12)",sp*17+350);
+			timerrr= setTimeout("gazou(0)",sp*17+400);
+			timerrr= setTimeout("gazou(12)",sp*17+450);
+			timerrr= setTimeout("gazou(0)",sp*17+500);
+			timerrr= setTimeout("gazou(12)",sp*17+550);
+			timerrr= setTimeout("gazou(0)",sp*17+600);
+			timerrr= setTimeout("gazou(12)",sp*17+650);
+			timerrr= setTimeout("gazou(0)",sp*17+700);
+			timerrr= setTimeout("gazou(12)",sp*17+750);
+			timerrr= setTimeout("gazou(0)",sp*17+800);
+			timerrr= setTimeout("gazou(12)",sp*17+850);
+			timerrr= setTimeout("gazou(0)",sp*17+900);
+			timerrr= setTimeout("gazou(12)",sp*17+950);
+			timerrr= setTimeout("gazou(0)",sp*17+1000);
+			timerrr= setTimeout("gazou(12)",sp*17+1050);
+			timerrr= setTimeout("shikai(serihu[str+18])",sp*18);
+			timerrr= setTimeout("shikai('')",sp*19);
+			timerrr= setTimeout("shikai(serihu[str+19])",sp*20);
+			timerrr= setTimeout("shikai(serihu[str+20])",sp*21);
+			timerrr= setTimeout("shikai('')",sp*22);
+			timerrr= setTimeout("shikai(serihu[str+21])",sp*23);
+			timerrr= setTimeout("shikai(serihu[str+22])",sp*24);
+			timerrr= setTimeout("shikai(serihu[str+23])",sp*25);
+			timerrr= setTimeout("shikai('')",sp*26);
+			timerrr= setTimeout("shikai(serihu[str+24])",sp*26+(sp/10)+sp*1.5);timerrr= setTimeout("huki(1)",sp*26+(sp/10)+sp*1.5);timerrr= setTimeout("gazou(11)",sp*26+(sp/10)+sp*1.5);
+			timerrr= setTimeout("shikai(serihu[str+25])",sp*27+(sp/10)+sp*1.5);timerrr= setTimeout("gazou(0)",sp*27+(sp/10)+sp*1.5);
+			timerrr= setTimeout("shikai(serihu[str+26])",sp*28+(sp/10)+sp*1.5);
+			timerrr= setTimeout("shikai(serihu[str+27])",sp*29+(sp/10)+sp*1.5);
+			timerrr= setTimeout("shikai(serihu[str+28])",sp*30+(sp/10)+sp*1.5);
+			timerrr= setTimeout("shikai(serihu[str+29])",sp*31+(sp/10)+sp*1.5);
+			timerrr= setTimeout("shikai(serihu[str+30])",sp*32+(sp/10)+sp*1.5);
+			timerrr= setTimeout("shikai(serihu[str+31])",sp*33+(sp/10)+sp*1.5);
+			timerrr= setTimeout("shikai(serihu[str+32])",sp*34+(sp/10)+sp*1.5);
+			timerrr= setTimeout("shikai(serihu[str+33])",sp*35+(sp/10)+sp*1.5);timerrr= setTimeout("gazou(11)",sp*35+(sp/10)+sp*1.5);
+			timerrr= setTimeout("shikai(serihu[str+34])",sp*37+(sp/10)+sp*1.5);timerrr= setTimeout("huki(0)",sp*37+(sp/10)+sp*1.5);timerrr= setTimeout("keka(1)",sp*26+(sp/10)+sp*1.5);
+			}
+			if(gamemode==2&&men==3){
+			timerrr= setTimeout("shikai(serihu[str+7])",sp*7);
+			timerrr= setTimeout("shikai(serihu[str+8])",sp*8);
+			timerrr= setTimeout("shikai(serihu[str+9])",sp*9);
+			timerrr= setTimeout("shikai(serihu[str+10])",sp*10);
+			timerrr= setTimeout("shikai(serihu[str+11])",sp*12);
+			timerrr= setTimeout("huki(0)",sp*12);
+			timerrr= setTimeout("keka(1)",sp*7);
+			}else{
+			if(men!=10){
+			timerrr= setTimeout("game('menhajime')",sp*7);
+			timerrr= setTimeout("gazou(12)",sp*7);
+			}
+			}
+			
+			timerrr= setTimeout("shikai(serihu[str+6])",sp*6);
+			m=0;mm=0;mmm=0;dame=0;
+			
+			clearTimeout(timerrr);
+			clearInterval(tochu);
+			}
+			
+			if(act=='mentochu'){
+			if(mento==0){shikai(serihu[str+7]);mento=1;}
+			else{shikai(serihu[str+8]);mento=0;}
+			}
+			
+			if(act=='toy'){
+			if(gamov==1){return;}
+			kaito = getByID('kotae');
+			kaito.value='';
+			kaito.focus();
+			moy='第'+p+'問：『'+toy[pp]+'』';
+			timer= setTimeout("bun(moy)",400);
+			}
+			if(gamov==0){
+			if(act=='awase'){
+				kaitoto = getByID('kotae');
+				kaitoto.blur();
+				if(toychu==1){
+				kaito = getByID('kotae');
+				if(kaito.value==toy[pp]){
+					pphp+=kaihuku/10;
+					if(pphp>ppphp){pphp=ppphp;}
+					life(1);
+					clearTimeout(timer);
+					bun('正解～');
+					if(p!=10){if(pphp<1000){timer= setTimeout("bun('急いで！')",200);}else{timer= setTimeout("bun('つぎ！')",200);}}
+					if(p<10){p+=1;pp+=1;game('toy');}else{shikai('');pp+=1;p+=1;toychu=0;game('owari');game('menowari');}
+				}
+				else{
+					life(2);
+					clearTimeout(timer);
+					bun('違うよ！');
+					timer= setTimeout("bun('がんば')",200);
+					dame+=1;kaito.value='';kaito.focus();
+					game('toy');
+				}
+				}
+			}
+			}
+			
+			if(act=='owari'){
+			clearInterval(tim);
+			timer= setTimeout("bun('ステージ'+men+'___タイム●'+m+':'+mm+':'+mmm+'＿＿間違えた回数●'+dame+'回')",600);
+			
+			clearTimeout(timer);
+			
+			adame+=dame;
+			keka(0);
+			}
+		
+		
+		
+		}
+		function gameover(){
+		gamov=1;
+		clearInterval(tochu);
+		clearInterval(tim);
+		clearTimeout(timer);
+		kaitoto = getByID('kotae');
+		kaitoto.blur();
+		gamm=setTimeout("shikai('')",0);gamm=setTimeout("gazou(12)",0);gamm=setTimeout("huki(0)",0);
+		gamm=setTimeout("shikai('※ライフがゼロ！！※')",200);
+		gamm=setTimeout("bun('※ライフがゼロ！！※')",200);
+		gamm=setTimeout("shikai('※おやつをうばわれた！※')",1200);
+		gamm=setTimeout("shikai('※あなたはやっつけられた…！※')",1200+sp);
+		gamm=setTimeout("shikai('※ゲームオーバー※')",1200+sp*2);
+		gamm=setTimeout("shikai('※リトライ→下の「もう一度」※')",3000+sp*3);
+		gamm=setTimeout("bun('最終到達ステージ＿＿＿●'+men+'面')",3000+sp*3);
+		gamm=setTimeout("keka(2)",3000+sp*3);
+		
+		}
+
+		function spup(spme){			
+			speed=spme;
+			sp=speed*1000;
+			sspp=1;
+			setCookie('cooksp',speed);
+		}
+		
+		function keka(kake){
+			today=new Date();
+			yd=today.getFullYear();
+			md=today.getMonth()+1;
+			dd=today.getDate();
+			seiseki = getByID('kekka');
+			kaito = getByID('kotae');
+						
+			if(kake==1){
+			machi=new Array('ボタンがあったら全部押すタイプで','失敗を気にしない','注意力散漫で','不器用で','だいぶ適当で','要領がわるく','いつもちょっと手を抜く','詰めが甘く','ときには失敗もする','わりと器用で','細かい作業が好きで','そつがなく','丁寧で','かなり正確で','ミスがきらいで','職人肌で','完璧じゃないと気が済まなくて','百発百中の正確さで');
+			maki=new Array('60','50','40','33','28','23','19','16','14','12','10','8','6','4','3','2','1','0');
+			//18
+			haya=new Array(
+			'不動の','のろい','おそい','遅めの','ゆっくりな','マイペースな','ゆったりした','のんびり屋の','どちらかというと遅い','速さはふつうな','せっかちな','落ち着きのない','せかせかした','どちらかというと速い','速いけど時々こける','すばやい','けっこう速い','まじで速い','なまら速い','二倍速の','止まったことが無い','世界記録級のスピードの','松坂の球より速い','目にも止まらぬスピードの',
+			'ちょっぱやの','マッハな','ありえない速さの','速すぎて見えない','ピストルの弾より速い','音より速い','もはやワープ可能な','光より速い');
+			haki=new Array('15','20','25','30','40','45','50','60','65','70','75','80','85','90','95','100','110','115','125','135','140','145','150','160','175','200','225','250','275','300','350','400');
+			//32
+			mono=new Array('なめくじ','かたつむり','ありんこ','カメ','ねずみ','家の中にいるあの虫','ちょうちょ','ぶた','うし','陸上のペンギン','幼稚園児','ねこ','ひと','運動部のひと','いぬ','怒った牛','カンガルー','海中のペンギン','イルカ','シカ','シャチ','とら','ライオン','うま','ハヤブサ','チーター','スポーツカー','ジェット機','ロケット','音','光');
+			moki=new Array('5','7','10','13','15','17','20','23','25','27','30','33','35','38','40','43','45','48','50','53','55','58','60','63','65','70','75','80','85','88','93');
+			//31
+			machi2=bsoshi+(adame*2);
+			mono2=Math.floor((pphp/ppphp)*100);
+			mapo=0;hapo=0;mopo=0;
+			
+			if(gamemode==1){modmod='ながいめモード';kakocho2=kakocho;}
+			else{
+			kakocho2=kakochoote;
+			modmod='おてがるモード';
+			moji[0]=mojiote[0];
+			kana[0]=kanaote[0];
+			kata[0]=kataote[0];
+			kan[0]=kanote[0];
+			su[0]=suote[0];
+			al[0]=alote[0];
+			ki[0]=kiote[0];
+			hanal[0]=hanalote[0];
+			hanki[0]=hankiote[0];
+			hansu[0]=hansuote[0];
+			}
+			hunsoku=(Math.round((moji[0]/(ammmm/10))*6000))/100;
+			dada=(Math.round((dasu/(ammmm/10))*6000))/100;
+			jisoku=Math.round(hunsoku*6000)/100;
+			for(i=0;i<18;i++){if(machi2<=maki[i]){mapo=i;}}
+			for(i=0;i<32;i++){if(hunsoku>haki[i]){hapo=i;}}
+			for(i=0;i<31;i++){if(mono2>moki[i]){mopo=i;}}
+			today=new Date();
+			yd=today.getFullYear();
+			md=today.getMonth()+1;
+			dd=today.getDate();
+			
+			kakohi=getCookie('cookhi');
+			if(kakohi==''){kakohi=yd+'/'+md+'/'+dd;setCookie('cookhi',kakohi);}
+			saisoku='';
+			if(kakocho2<=1){choukai='';}else{choukai='＿'+kakocho2+'回目（'+kakohi+'～）';}
+			//最速判定
+			if(gamemode==1){
+			if(kakommmm==0){
+			kakommmm=ammmm;setCookie('cookm1',kakommmm);
+			kakommm=ammm;setCookie('cookm2',kakommm);
+			kakomm=amm;setCookie('cookm3',kakomm);
+			kakom=am;setCookie('cookm4',kakom);
+			}else{
+			if(kakommmm>ammmm){
+				kakokiroku='今までの記録○'+kakom+':'+kakomm+':'+kakommm;
+				kakommmm=ammmm;setCookie('cookm1',kakommmm);
+				kakommm=ammm;setCookie('cookm2',kakommm);
+				kakomm=amm;setCookie('cookm3',kakomm);
+				kakom=am;setCookie('cookm4',kakom);
+				saisoku='最速記録更新！○'+kakom+':'+kakomm+':'+kakommm+'\n'+kakokiroku+'\n';
+				seiseki.rows+=2;
+				}else{
+				saisoku='最速記録○'+kakom+':'+kakomm+':'+kakommm+'\n';
+				seiseki.rows+=1;
+				}
+			}
+			}else{
+			if(kakommmmote==0){
+			kakommmmote=ammmm;setCookie('cookmmmmote',kakommmmote);
+			kakommmote=ammm;setCookie('cookmmmote',kakommmote);
+			kakommote=amm;setCookie('cookmmote',kakommote);
+			kakomote=am;setCookie('cookmote',kakomote);
+			}else{
+			if(kakommmmote>ammmm){
+				kakokiroku='今までの記録○'+kakomote+':'+kakommote+':'+kakommmote;
+				kakommmmote=ammmm;setCookie('cookmmmmote',kakommmmote);
+				kakommmote=ammm;setCookie('cookmmmote',kakommmote);
+				kakommote=amm;setCookie('cookmmote',kakommote);
+				kakomote=am;setCookie('cookmote',kakomote);
+				saisoku='最速記録更新！○'+kakomote+':'+kakommote+':'+kakommmote+'\n'+kakokiroku+'\n';
+				seiseki.rows+=2;
+				}else{
+				saisoku='最速記録○'+kakomote+':'+kakommote+':'+kakommmote+'\n';
+				seiseki.rows+=1;
+			}}}
+			
+			
+			
+			
+			
+			rank=machi[mapo]+' '+haya[hapo]+' '+mono[mopo];
+			
+			kaito.value='あなたは『'+mono[mopo]+'』レベルです！';
+			nakami=
+			'＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿\n'+
+			'◎◎○○○タイピングバトラー○あなたのがんばり○○○◎◎\n'+
+			'キノメノ（https://www.kinomeno.com/）__Date:'+yd+'.'+md+'.'+dd+'\n'+
+			'＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿\n'+
+			modmod+' '+choukai+'\n'+saisoku+
+			'\n◆◇◆総合結果◆◇◆\n\n'+
+			'総合タイム___'+am+'：'+amm+'：'+ammm+'\n'+
+			'間違えた数___'+adame+'回\n'+
+			'直した回数___'+bsoshi+'回（BackSpaceを押した回数です）\n'+
+			'分速と時速___'+hunsoku+'文字／分___'+jisoku+'文字／時間\n'+
+			'キータイプ___約'+Math.floor(dasu)+'打\n'+
+			'タイプ速度___約'+dada+'打／分\n'+
+			'残りライフ___'+Math.round(pphp)+'ポイント／'+ppphp+'\n'+	
+			'文字数＿全'+moji[0]+'_あ'+kana[0]+'_ア'+kata[0]+'_漢'+kan[0]+'_記'+ki[0]+'_数'+su[0]+'_Ａ'+al[0]+'_半A'+hanal[0]+'_半数'+hansu[0]+'_半記'+hanki[0]+'\n'+
+			'\nあなたはまるで…\n『'+rank+'』\n…のようですね！'+'\n\n'+nakami+
+			'\n(c)キノメノ （https://www.kinomeno.com/）\n\n';
+			
+			seiseki.rows+=25;
+			}
+			if(kake==0){
+			if(men==1){
+			youshii = getByID('youshi');
+			youshii.style.visibility='visible';
+			youshii.style.display = 'block';
+			seiseki.rows=5;
+			
+			if(gamemode==1){
+			hunsoku=(Math.round((moji[men]/(mmmm/10))*6000))/100;
+			nakami+=
+			'◆◇◆ステージごとの記録◆◇◆\n\n【ステージ'+men+'】\nタイム＠'+m+':'+mm+':'+mmm+'＿間違い＠'+dame+'回＿速度＠'+hunsoku+'文字/分\n'+
+			'文字数__全'+moji[men]+'_あ'+kana[men]+'_ア'+kata[men]+'_漢'+kan[men]+'_記'+ki[men]+'_数'+su[men]+'_Ａ'+al[men]+'_半A'+hanal[men]+'_半数'+hansu[men]+'_半記'+hanki[men]+'\n';
+			}else{
+			hunsoku=(Math.round((mojiote[men]/(mmmm/10))*6000))/100;
+			nakami+=
+			'◆◇◆ステージごとの記録◆◇◆\n\n【ステージ'+men+'】\nタイム＠'+m+':'+mm+':'+mmm+'＿間違い＠'+dame+'回＿速度＠'+hunsoku+'文字/分\n'+
+			'文字数__全'+mojiote[men]+'_あ'+kanaote[men]+'_ア'+kataote[men]+'_漢'+kanote[men]+'_記'+kiote[men]+'_数'+suote[men]+'_Ａ'+alote[men]+'_半A'+hanalote[men]+'_半数'+hansuote[men]+'_半記'+hankiote[men]+'\n';
+			}
+			}else{
+			if(gamemode==1){
+			hunsoku=(Math.round((moji[men]/(mmmm/10))*6000))/100;
+			nakami+=
+			'【ステージ'+men+'】\nタイム＠'+m+':'+mm+':'+mmm+'＿間違い＠'+dame+'回＿速度＠'+hunsoku+'文字/分\n'+
+			'文字数__全'+moji[men]+'_あ'+kana[men]+'_ア'+kata[men]+'_漢'+kan[men]+'_記'+ki[men]+'_数'+su[men]+'_Ａ'+al[men]+'_半A'+hanal[men]+'_半数'+hansu[men]+'_半記'+hanki[men]+'\n';
+			}else{
+			hunsoku=(Math.round((mojiote[men]/(mmmm/10))*6000))/100;
+			nakami+=
+			'【ステージ'+men+'】\nタイム＠'+m+':'+mm+':'+mmm+'＿間違い＠'+dame+'回＿速度＠'+hunsoku+'文字/分\n'+
+			'文字数__全'+mojiote[men]+'_あ'+kanaote[men]+'_ア'+kataote[men]+'_漢'+kanote[men]+'_記'+kiote[men]+'_数'+suote[men]+'_Ａ'+alote[men]+'_半A'+hanalote[men]+'_半数'+hansuote[men]+'_半記'+hankiote[men]+'\n';
+			}
+			seiseki.rows+=3;
+			
+			}
+			kaito = getByID('kotae');
+			kaito.value='＿＿＿分速●'+hunsoku+'文字／分';		
+			}
+			if(kake==2){
+			youshii = getByID('youshi');youshii.style.visibility='visible';youshii.style.display='block';
+			if(gamemode==1){modmod='ながいめモード';kakocho2=kakocho;}
+			else{modmod='おてがるモード';kakocho2=kakochoote;}
+			kakohi=getCookie('cookhi');
+			if(kakohi==''){kakohi=yd+'/'+md+'/'+dd;setCookie('cookhi',kakohi);}
+			if(kakocho2<=1){choukai='';}else{choukai='＿'+kakocho2+'回目（'+kakohi+'～）の挑戦！';}
+			nakami=
+			'＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿\n'+
+			'◎◎○○○タイピングバトラー○あなたのがんばり○○○◎◎\n'+
+			'キノメノ（https://www.kinomeno.com/）__Date:'+yd+'.'+md+'.'+dd+'\n'+
+			'＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿\n'+
+			modmod+' '+choukai+'\n'+
+			'\n到達ステージ＿＿＿'+men+'面\n\n'+
+			nakami+'\n【ステージ'+men+'】の'+p+'問目でやっつけられる…。\n\n(c)キノメノ （https://www.kinomeno.com/）\n\n';
+			seiseki.rows+=13;
+			}
+			seiseki.value=nakami;
+		}
+		function textchange(texted){
+			seiseki = getByID('kekka');
+			seiseki.value="";
+			if(texted=='text'){
+			nakami1=/<br>/g;
+			nakanaka2='<a href="https://www.kinomeno.com/" target="_blank">'
+			nakami11=/<a href="https:\/\/www.kinomeno.com\/" target="_blank">/g;
+			nakanaka='</a>';
+			nakami12=/<\/a>/g;
+			nakami=nakami.replace(nakami1,'\n');
+			nakami=nakami.replace(nakami11,'（');
+			nakami=nakami.replace(nakami12,'）');
+			}else{
+			nakami2=/\n/g;
+			nakami21=/（/g;
+			nakami22=/）/g;
+			nakami=nakami.replace(nakami2,'<br>');
+			nakami=nakami.replace(nakami21,'<a href="https://www.kinomeno.com/" target="_blank">');
+			nakami=nakami.replace(nakami22,'</a>');
+			}
+			seiseki.value=nakami;
+		}
+		function modekae(q){
+			if(gam==0){
+			modnaga = getByID('nagamode');
+			modote = getByID('otemode');
+			if(q=='ote'){gamemode=2;}
+			if(q=='naga'){gamemode=1;}
+			
+			if(gamemode==1){
+			modnaga.style.background='#FFBDB8';
+			modote.style.background='#ffffff';
+			bun('「ながいめモード」が選ばれてるよ☆良ければスタート！');
+			}
+			if(gamemode==2){
+			modnaga.style.background='#ffffff';
+			modote.style.background='#FFBDB8';
+			bun('「おてがるモード」が選ばれてるよ☆良ければスタート！');
+			}
+			}
+		}
+//問題ファイルの読み込み		
+tt1=Math.floor(Math.random()*mon1file)+1;toyshu(tt1,1);
+tt2=Math.floor(Math.random()*mon2file)+1;toyshu(tt2,2);
+tt3=Math.floor(Math.random()*mon3file)+1;toyshu(tt3,3);
+tt4=Math.floor(Math.random()*mon4file)+1;toyshu(tt4,4);
+tt5=Math.floor(Math.random()*mon5file)+1;toyshu(tt5,5);
+tt6=Math.floor(Math.random()*mon6file)+1;toyshu(tt6,6);
+tt7=Math.floor(Math.random()*mon7file)+1;toyshu(tt7,7);
+tt8=Math.floor(Math.random()*mon8file)+1;toyshu(tt8,8);
+tt9=Math.floor(Math.random()*mon9file)+1;toyshu(tt9,9);
+tt10=Math.floor(Math.random()*mon10file)+1;toyshu(tt10,10);
+
+tt21=Math.floor(Math.random()*mon21file)+1;toyshu2(tt21,1);
+tt22=Math.floor(Math.random()*mon22file)+1;toyshu2(tt22,2);
+tt23=Math.floor(Math.random()*mon23file)+1;toyshu2(tt23,3);
+//-->
+<!--
+function toyshu(tt,ttt){
+document.write('\<script language="JavaScript" src="mondai/mondai'+'_'+ttt+'_'+tt+'.js"><\/script>');
+}
+//-->
+<!--
+function toyshu2(tt,ttt){
+document.write('\<script language="JavaScript" src="mondai/mondai2'+'_'+ttt+'_'+tt+'.js"><\/script>');
+}
+//-->
+</script>
+<style>/* はめ込み用：ゲーム画面とボタンだけ（単独で開いた時は is-solo で元の見た目に近づける） */
+  html, body { background: transparent; }
+  body { padding: 0; }
+  h1, .info, footer { display: none; }
+  #stage-outer { width: 100vw; border: 0; box-shadow: none; }
+  button#restart { margin-top: 8px; padding: 5px 14px; font-size: 12px; }
+  .solo { display: none; margin: 0 0 10px; font-size: 13px; } .solo a { color: #9ab; }
+  html.is-solo, html.is-solo body { background: #1a1a1a; } html.is-solo body { padding: 16px 12px; } html.is-solo .solo { display: block; }
+  html.is-solo #stage-outer { width: min(502px, calc(100vw - 24px)); }
+</style>
+<script>if (window.top === window.self) document.documentElement.className += ' is-solo';</script>
+</head>
+<body>
+<p class="solo"><a href="/old/typing/">← タイピングバトラー の説明ページ</a></p>
+<div align="center">
+			<table width="530" border="0" cellspacing="0" cellpadding="0" bgcolor="#6a3e48" background="sozai/icon/ba01.gif">
+					<tr height="10">
+						<td width="10" height="10"><img src="sozai/waku/kumo1/kumo01.gif" alt="" width="10" height="10" border="0"></td>
+						<td width="510" height="10"></td>
+						<td width="10" height="10"><img src="sozai/waku/kumo1/komo02.gif" alt="" width="10" height="10" border="0"></td>
+					</tr>
+					<tr height="90">
+						<td width="10" height="90"></td>
+						<td align="center" width="510" height="90"><img src="img/title.gif" alt="" height="80" width="455" border="0"><br>
+						<font color="white"><b></b></font></td>
+						<td width="10" height="90"></td>
+					</tr>
+					<tr height="10">
+						<td width="10" height="10">
+							<div align="center">
+								</div>
+						</td>
+						<td width="510" height="10">
+						<table width="510" border="0" cellspacing="0" cellpadding="0" height="10">
+							<tr height="10">
+								<td width="10" height="10"><img src="sozai/waku/kumo2/kumo01.gif" alt="" width="10" height="10" border="0"></td>
+								<td bgcolor="white" width="490" height="10" background="sozai/icon2020/ba03.gif"></td>
+								<td width="10" height="10"><img src="sozai/waku/kumo2/komo02.gif" alt="" width="10" height="10" border="0"></td>
+							</tr>
+						</table>
+					</td>
+						<td width="10" height="10"></td>
+					</tr>
+					<tr height="450">
+						<td width="10" height="450"><br>
+						</td>
+						<td align="center" valign="middle" bgcolor="white" width="510" height="450" background="sozai/icon2020/ba03.gif">
+							<div align="center">
+							<table width="482" border="0" cellspacing="0" cellpadding="0" height="70">
+								<tr height="10">
+									<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
+									<td height="10" background="sozai/waku/02hai/01.gif"></td>
+									<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
+								</tr>
+								<tr>
+									<td width="10" background="sozai/waku/02hai/08.gif"></td>
+									<td align="center" valign="middle" bgcolor="white">
+											<table width="459" border="0" cellspacing="0" cellpadding="0" background="sozai/icon/r04.gif" height="130">
+												<tr height="10">
+													<td bgcolor="white" width="10" height="10"></td>
+													<td bgcolor="white" width="439" height="10">
+														<table width="428" border="0" cellspacing="0" cellpadding="0">
+															<tr height="10">
+																<td rowspan="4" valign="bottom" width="62"><img src="img/shikai.gif" alt="" height="62" width="62" border="0" style="position:relative;top:10px;left:9px;" id="teki"></td>
+																<td width="20" height="10"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
+																<td height="10" background="sozai/waku/02hai/01.gif"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
+															</tr>
+															<tr>
+																<td align="right" valign="bottom" width="20"><span style="visibility:visivle;" id="huky"><img src="sozai/waku/03hai/04.gif" alt="" width="10" height="10" align="absbottom" border="0" style="position:relative;left:1px;"><br>
+																	<img src="sozai/waku/03hai/03.gif" alt="" width="10" height="10" align="texttop" border="0" style="position:relative;left:1px;"><br></span>
+																</td>
+																<td width="10" background="sozai/waku/02hai/08.gif"></td>
+																<td align="center" valign="middle" bgcolor="white"><input class="mondai" type="text" name="shikai" id="shikai" value="ようこそ！" size="47" border="0" style="border:none;width:100%;text-arign:center;font-size:14px;vertical-align:middle;"></td>
+																<td width="10" background="sozai/waku/02hai/05.gif"></td>
+															</tr>
+															<tr height="10">
+																<td width="20" height="10"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
+																<td height="10" background="sozai/waku/02hai/02.gif"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
+															</tr>
+															<tr height="10">
+																<td width="20" height="10"></td>
+																<td width="10" height="10"></td>
+																<td height="10"></td>
+																<td width="10" height="10"></td>
+															</tr>
+														</table>
+													</td>
+													<td bgcolor="white" width="10" height="10"></td>
+												</tr>
+												<tr height="10">
+													<td width="10" height="10"><img src="sozai/waku/kumo1/kumo01.gif" alt="" width="10" height="10" border="0"></td>
+													<td width="439" height="10"></td>
+													<td width="10" height="10"><img src="sozai/waku/kumo1/komo02.gif" alt="" width="10" height="10" border="0"></td>
+												</tr>
+												<tr>
+													<td width="10"></td>
+													<td align="center" valign="middle" width="439">
+														<table width="417" border="0" cellspacing="0" cellpadding="0" height="70">
+															<tr height="10">
+																<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
+																<td height="10" background="sozai/waku/02hai/01.gif"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
+															</tr>
+															<tr>
+																<td width="10" background="sozai/waku/02hai/08.gif"></td>
+																<td align="center" valign="middle" bgcolor="white"><input class="mondai" type="text" name="mondai" id="mondai" value="「おてがるモード」が選ばれています☆良ければスタート！" size="62" border="0" style="border:none;width:100%;text-arign:center;font-size:14px;vertical-align:middle;"></td>
+																<td width="10" background="sozai/waku/02hai/05.gif"></td>
+															</tr>
+															<tr height="10">
+																<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
+																<td height="10" background="sozai/waku/02hai/02.gif"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
+															</tr>
+														</table>
+													</td>
+													<td width="10"></td>
+												</tr>
+												<tr height="10">
+													<td width="10" height="10"><img src="sozai/waku/kumo1/kumo03.gif" alt="" width="10" height="10" border="0"></td>
+													<td width="439" height="10"></td>
+													<td width="10" height="10"><img src="sozai/waku/kumo1/komo04.gif" alt="" width="10" height="10" border="0"></td>
+												</tr>
+											</table>
+											<table width="439" border="0" cellspacing="0" cellpadding="0" background="sozai/icon/r01.gif" height="22">
+												<tr height="10">
+													<td width="10" height="10"><img src="sozai/waku/kumo2/komo02.gif" alt="" width="10" height="10" border="0"></td>
+													<td height="10"><img src="sozai/waku/01hai/mu.gif" alt="" width="10" height="10" border="0"></td>
+													<td width="10" height="10"><img src="sozai/waku/kumo2/kumo01.gif" alt="" width="10" height="10" border="0"></td>
+												</tr>
+												<tr height="10">
+													<td bgcolor="white" width="10" height="10"></td>
+													<td align="center" height="10">
+														<table width="100%" border="0" cellspacing="0" cellpadding="0">
+															<tr height="10">
+															<td rowspan="3" align="center" valign="middle" width="55"><div id="tekihp" style="visibility:visible;border:1px #660099 dashed;background:#8090FF;width:35px;height:35px;"></div>
+															</td>
+															<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
+																<td height="10" background="sozai/waku/02hai/01.gif"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
+																<td width="10" height="10"></td>
+																<td width="60" height="10"></td>
+																<td width="10" height="10"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
+																<td height="10" background="sozai/waku/02hai/01.gif"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
+															<td rowspan="3" align="center" valign="middle" width="55"><div id="playhp" style="visibility:visible;border:#660099 1px dashed;background:#FF71C0;width:35px;height:35px;"></div>
+															</td>
+														</tr>
+															<tr>
+															<td width="10" background="sozai/waku/02hai/08.gif"></td>
+															<td align="center" valign="middle" bgcolor="white"><div style="background:#FFBDB8;" id="otemode"><a href="JavaScript:modekae('ote')"><font size="1">おてがるモード<br>
+																		
+															(３面)
+																	</font></a></div></td>
+																<td width="10" background="sozai/waku/02hai/05.gif"></td>
+																<td width="10"></td>
+																<td align="center" valign="middle" width="60"><input type="text" name="mondai" id="tim" value="00:00:00" size="8" border="0" style="border:none;height:20px;width:112px;text-align:center;font-size:14px;background:#FAFFA2;"></td>
+																<td width="10"></td>
+																<td width="10" background="sozai/waku/02hai/08.gif"></td>
+																<td align="center" valign="middle" bgcolor="white"><div style="background:#ffffff;" id="nagamode"><a href="JavaScript:modekae('naga')"><font size="1">ながいめモード<br>
+																		
+															(10面)</font></a></div></td>
+															<td width="10" background="sozai/waku/02hai/05.gif"></td>
+														</tr>
+															<tr height="10">
+															<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
+															<td height="10" background="sozai/waku/02hai/02.gif"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
+																<td width="10" height="10"></td>
+																<td width="60" height="10"></td>
+																<td width="10" height="10"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
+																<td height="10" background="sozai/waku/02hai/02.gif"></td>
+															<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
+														</tr>
+														</table>
+													</td>
+													<td bgcolor="white" width="10" height="10"></td>
+												</tr>
+												<tr height="10">
+													<td width="10" height="10"><img src="sozai/waku/kumo2/komo04.gif" alt="" width="10" height="10" border="0"></td>
+													<td height="10"></td>
+													<td width="10" height="10"><img src="sozai/waku/kumo2/kumo03.gif" alt="" width="10" height="10" border="0"></td>
+												</tr>
+											</table>
+											<table width="459" border="0" cellspacing="0" cellpadding="0" background="sozai/icon/r02.gif" height="120">
+												<tr height="10">
+													<td width="10" height="10"><img src="sozai/waku/kumo1/kumo01.gif" alt="" width="10" height="10" border="0"></td>
+													<td width="439" height="10"></td>
+													<td width="10" height="10"><img src="sozai/waku/kumo1/komo02.gif" alt="" width="10" height="10" border="0"></td>
+												</tr>
+												<tr>
+													<td width="10"></td>
+													<td align="center" valign="middle" width="439">
+														<table width="417" border="0" cellspacing="0" cellpadding="0" height="70">
+															<tr height="10">
+																<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
+																<td height="10" background="sozai/waku/02hai/01.gif"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
+															</tr>
+															<tr>
+																<td width="10" background="sozai/waku/02hai/08.gif"></td>
+																<td align="center" valign="middle" bgcolor="white">
+																	<form onsubmit="knEnter(); return false;" style="width:100%;text-arign:center;font-size:18px;vertical-align:middle;">
+																		<input type="text" autocomplete="off" id="kotae" name="kotae" value="" size="63" border="0" style="border:none;width:100%;text-arign:center;font-size:18px;vertical-align:middle;">
+																	</form>
+																</td>
+																<td width="10" background="sozai/waku/02hai/05.gif"></td>
+															</tr>
+															<tr height="10">
+																<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
+																<td height="10" background="sozai/waku/02hai/02.gif"></td>
+																<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
+															</tr>
+														</table>
+													</td>
+													<td width="10"></td>
+												</tr>
+												<tr height="10">
+													<td width="10" height="10"><img src="sozai/waku/kumo1/kumo03.gif" alt="" width="10" height="10" border="0"></td>
+													<td width="439" height="10"></td>
+													<td width="10" height="10"></td>
+												</tr>
+											</table>
+											<table width="459" border="0" cellspacing="0" cellpadding="0" background="sozai/icon/r02.gif">
+												<tr height="10">
+												<td nowrap bgcolor="white" width="10"></td>
+												<td rowspan="5" nowrap bgcolor="white"><font size="2"><img src="sozai/icon/me02.gif" alt="" width="10" height="10" border="0">「おてがるモード」は１０×三面の３０問。<br>
+														<img src="sozai/icon/me02.gif" alt="" width="10" height="10" border="0">「ながいめモード」は１０×十面の１００問。</font><br>
+												</td>
+													<td nowrap width="10" height="10"><img src="sozai/waku/kumo2/komo02.gif" alt="" width="10" height="10" border="0"></td>
+													<td nowrap width="10" height="10"></td>
+													<td nowrap width="10" height="10"></td>
+													<td nowrap width="77" height="10"></td>
+													<td nowrap width="10" height="10"></td>
+													<td nowrap width="10" height="10"></td>
+												</tr>
+												<tr height="10">
+												<td nowrap bgcolor="white" width="10"></td>
+												<td nowrap bgcolor="white" width="10" height="10"></td>
+													<td nowrap width="10" height="10"></td>
+													<td nowrap width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
+													<td nowrap width="77" height="10" background="sozai/waku/02hai/01.gif"></td>
+													<td nowrap width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
+													<td nowrap width="10" height="10"></td>
+												</tr>
+												<tr>
+												<td nowrap bgcolor="white" width="10"></td>
+												<td nowrap bgcolor="white" width="10"></td>
+													<td nowrap width="10"></td>
+													<td nowrap width="10" background="sozai/waku/02hai/08.gif"></td>
+													<td align="center" valign="middle" nowrap bgcolor="white" width="77"><a href="JavaScript:game('hajime')">スタート</a><br>
+													</td>
+													<td nowrap width="10" background="sozai/waku/02hai/05.gif"></td>
+													<td nowrap width="10"></td>
+												</tr>
+												<tr height="10">
+												<td nowrap bgcolor="white" width="10"></td>
+												<td nowrap bgcolor="white" width="10" height="10"></td>
+													<td nowrap width="10" height="10"></td>
+													<td nowrap width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
+													<td nowrap width="77" height="10" background="sozai/waku/02hai/02.gif"></td>
+													<td nowrap width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
+													<td nowrap width="10" height="10"></td>
+												</tr>
+												<tr height="10">
+												<td nowrap bgcolor="white" width="10"></td>
+												<td nowrap bgcolor="white" width="10" height="10"></td>
+													<td nowrap width="10" height="10"><img src="sozai/waku/kumo1/kumo03.gif" alt="" width="10" height="10" border="0"></td>
+													<td nowrap width="10" height="10"></td>
+													<td nowrap width="77" height="10"></td>
+													<td nowrap width="10" height="10"></td>
+													<td nowrap width="10" height="10"><img src="sozai/waku/kumo1/komo04.gif" alt="" width="10" height="10" border="0"></td>
+												</tr>
+											</table>
+										</td>
+									<td width="10" background="sozai/waku/02hai/05.gif"></td>
+								</tr>
+									<tr height="10">
+									<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
+									<td height="10" background="sozai/waku/02hai/02.gif"></td>
+									<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
+								</tr>
+								</table>
+							<form action="(EmptyReference!)" method="get" name="serihusp">
+							<font color="#0c3c7d">
+							セリフスピード：マッハ←
+<input type="radio" name="sp" value="0.1" border="0" onchange="spup(0.1)" id="sp1">
+<input type="radio" name="sp" value="1.1" border="0" onchange="spup(1.1)" id="sp2">
+<input type="radio" name="sp" value="2" border="0" onchange="spup(2.0)" id="sp3">
+<input type="radio" name="sp" value="2.6"  checked border="0" onchange="spup(2.6)" id="sp4">
+<input type="radio" name="sp" value="3.3" border="0" onchange="spup(3.3)" id="sp5">
+<input type="radio" name="sp" value="4" border="0" onchange="spup(4.0)" id="sp6">→ゆっくり<br>
+							</font>
+							</form>
+							</div>
+						</td>
+						<td width="10" height="450"><br>
+						</td>
+					</tr>
+					<tr height="10">
+						<td width="10" height="10"></td>
+						<td width="510" height="10">
+						<table width="510" border="0" cellspacing="0" cellpadding="0" height="10">
+							<tr height="10">
+								<td width="10" height="10"><img src="sozai/waku/kumo2/kumo03.gif" alt="" width="10" height="10" border="0"></td>
+								<td bgcolor="white" width="490" height="10" background="sozai/icon2020/ba03.gif"></td>
+								<td width="10" height="10"><img src="sozai/waku/kumo2/komo04.gif" alt="" width="10" height="10" border="0"></td>
+							</tr>
+						</table>
+					</td>
+						<td width="10" height="10"></td>
+					</tr>
+					<tr height="10">
+						<td width="10" height="10"></td>
+						<td align="center" width="510" height="10"><br>
+						<div style="visibility:hidden;display:none;" id="youshi">
+							<table width="510" border="0" cellspacing="0" cellpadding="0" height="120">
+								<tr height="10">
+									<td width="10" height="10"><img src="sozai/waku/kumo2/kumo01.gif" alt="" width="10" height="10" border="0"></td>
+									<td bgcolor="white" width="490" height="10" background="sozai/icon2020/ba03.gif"></td>
+									<td width="10" height="10"><img src="sozai/waku/kumo2/komo02.gif" alt="" width="10" height="10" border="0"></td>
+								</tr>
+								<tr>
+									<td align="center" valign="middle" bgcolor="white" width="10" background="sozai/icon2020/ba03.gif"></td>
+									<td align="center" valign="middle" bgcolor="white" width="490" background="sozai/icon2020/ba03.gif">
+										<table width="482" border="0" cellspacing="0" cellpadding="0" height="70">
+											<tr height="10">
+												<td width="10" height="10"><img src="sozai/waku/02hai/06.gif" alt="" width="10" height="10" border="0"></td>
+												<td width="462" height="10" background="sozai/waku/02hai/01.gif"></td>
+												<td width="10" height="10"><img src="sozai/waku/02hai/03.gif" alt="" width="10" height="10" border="0"></td>
+											</tr>
+											<tr>
+												<td width="10" background="sozai/waku/02hai/08.gif"></td>
+												<td align="center" valign="top" bgcolor="white" width="462"><textarea name="kekka" rows="0" cols="40" id="kekka" style="width:100%;border:0;"></textarea><br>
+													<form action="(EmptyReference!)" method="get" name="FormName">
+														<hr noshade size="1">
+														<font color="#0b6363">
+														
+													プレーンテキスト<input type="radio" name="default" value="radioValue" checked border="0" id="textver" onchange="textchange('text')">HTMLテキスト<input type="radio" name="default" value="radioValue" border="0" id="htmlver" onchange="textchange('html')"><br>
+														</font><font color="#c66363"><b>
+														
+													成績をブログやホームページに張り付けられます☆
+</b></font>
+													</form>
+												</td>
+												<td width="10" background="sozai/waku/02hai/05.gif"></td>
+											</tr>
+											<tr height="10">
+												<td width="10" height="10"><img src="sozai/waku/02hai/07.gif" alt="" width="10" height="10" border="0"></td>
+												<td width="462" height="10" background="sozai/waku/02hai/02.gif"></td>
+												<td width="10" height="10"><img src="sozai/waku/02hai/04.gif" alt="" width="10" height="10" border="0"></td>
+											</tr>
+										</table>
+									</td>
+									<td align="center" valign="middle" bgcolor="white" width="10" background="sozai/icon2020/ba03.gif"></td>
+								</tr>
+								<tr height="10">
+									<td width="10" height="10"><img src="sozai/waku/kumo2/kumo03.gif" alt="" width="10" height="10" border="0"></td>
+									<td bgcolor="white" width="490" height="10" background="sozai/icon2020/ba03.gif"></td>
+									<td width="10" height="10"><img src="sozai/waku/kumo2/komo04.gif" alt="" width="10" height="10" border="0"></td>
+								</tr>
+							</table>
+						</div>
+						
+<p class="kn-again"><button type="button" onclick="location.reload()">もう一度</button></p>
+<p class="kn-note">キーボードで遊ぶゲームです（パソコン向け）。日本語入力をオンにして、変換して打ち込みます。</p>
+<script>
+  // 2026直し：前回選んだセリフの速さに合わせて、ラジオボタンの印も付ける（元は保存した速さと印がずれていた）
+  ['0.1','1.1','2','2.6','3.3','4'].forEach(function (v, i) { if (parseFloat(v) == parseFloat(speed)) document.getElementById('sp' + (i + 1)).checked = true; });
+  // はめ込み先に、いまの高さを知らせる（成績の欄が出ると高くなる）
+  (function () { var last = 0; setInterval(function () { var h = document.documentElement.scrollHeight; if (h !== last && window.parent !== window) { last = h; window.parent.postMessage({knH: h}, location.origin); } }, 500); })();
+  document.querySelectorAll('#shikai, #mondai, #tim').forEach(function (e) { e.readOnly = true; e.tabIndex = -1; });
+</script>
+</body>
+</html>

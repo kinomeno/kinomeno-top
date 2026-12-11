@@ -17,6 +17,7 @@
 - [ゾンビオニ / Zombie Oni (2008)](https://www.kinomeno.com/old/zombioni/): 増えていくゾンビから、できるだけ長く逃げ回る鬼ごっこゲーム。2008年のFlash作品を、当時のままこのページで遊べます。 (English: https://www.kinomeno.com/en/old/zombioni/)
 - [虫3D / Bug 3D (2009)](https://www.kinomeno.com/old/mushi3d/): 飛行機にのって、奥から飛んでくる虫たちに爆弾を落とす、立体っぽく見せたシューティング。2009年のFlash作品です。 (English: https://www.kinomeno.com/en/old/mushi3d/)
 - [マウスさばき / Mouse Sabaki (2010)](https://www.kinomeno.com/old/mousesabaki/): マウスの速さと正確さをためす、9種類のミニゲーム集。考えごとのおともに作った、2010年のFlash作品です。 (English: https://www.kinomeno.com/en/old/mousesabaki/)
+- [タイピングバトラー / Typing Battler (2007)](https://www.kinomeno.com/old/typing/): 大魔王の手下から、みんなのおやつを守るタイピングゲーム。司会のおねえさんの、よく分からないお話つき。2007年に JavaScript で作った作品を、いまのブラウザで遊べるように直しました。 (English: https://www.kinomeno.com/en/old/typing/)
 - [イッチョンとモーミーのはっぴょうかい / Ichon and Momi's Recital (2008)](https://www.kinomeno.com/old/ichonmomi/): イッチョンとモーミーの、ちいさな演奏会。曲に合わせて作った、約3分の Flash アニメーションです。2008年の作品。 (English: https://www.kinomeno.com/en/old/ichonmomi/)
 
 ## Lab / 実験室

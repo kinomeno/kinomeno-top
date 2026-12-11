@@ -58,6 +58,8 @@ lab-mushi1/hero 1000 1000
 lab-mushi2/hero 1000 1000
 lab-mushi3/hero 1000 1000
 lab-mushitachi/hero 1000 1000
+lab-mushi5/hero 1000 1000
+lab-mushi6/hero 1000 1000
 totonoe/hero 1200 750
 totonoe/phone 560 1212
 totonoe/top 1200 750

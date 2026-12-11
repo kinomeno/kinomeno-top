@@ -17,12 +17,11 @@
 - [ゾンビオニ / Zombie Oni (2008)](https://www.kinomeno.com/old/zombioni/): 増えていくゾンビから、できるだけ長く逃げ回る鬼ごっこゲーム。2008年のFlash作品を、当時のままこのページで遊べます。 (English: https://www.kinomeno.com/en/old/zombioni/)
 - [虫3D / Bug 3D (2009)](https://www.kinomeno.com/old/mushi3d/): 飛行機にのって、奥から飛んでくる虫たちに爆弾を落とす、立体っぽく見せたシューティング。2009年のFlash作品です。 (English: https://www.kinomeno.com/en/old/mushi3d/)
 - [マウスさばき / Mouse Sabaki (2010)](https://www.kinomeno.com/old/mousesabaki/): マウスの速さと正確さをためす、9種類のミニゲーム集。考えごとのおともに作った、2010年のFlash作品です。 (English: https://www.kinomeno.com/en/old/mousesabaki/)
-- [Close My Eyes / Close My Eyes (2008)](https://www.kinomeno.com/old/closemyeyes/): 曲に合わせて作った、約7分のFlashアニメーション。線で描いた女の子が、色を変えながらくるくると回ります。2008年の作品です。 (English: https://www.kinomeno.com/en/old/closemyeyes/)
 
 ## Lab / 実験室
 - [Drawing Lab / ドローイング・ラボ](https://www.kinomeno.com/lab/drawing/): Experimental drawings with short poems (2001–2007). 実験的な絵と詩。29 sets (English: https://www.kinomeno.com/en/lab/drawing/)
 - [Flash sketches / Flash の小品](https://www.kinomeno.com/lab/flash/): Three small interactive Flash pieces from 2009 (Pinwheels, Circles, Colors). 触って眺める小品。 (English: https://www.kinomeno.com/en/lab/flash/)
-- [Evolution game prototypes / 生物進化ゲームの試作](https://www.kinomeno.com/lab/mushi/): A 2009 design memo for an evolution game and four Flash prototypes, from fleeing bugs to evolving ones. 設計メモと4つの試作。 (English: https://www.kinomeno.com/en/lab/mushi/)
+- [Evolution game prototypes / 生物進化ゲームの試作](https://www.kinomeno.com/lab/mushi/): A 2009 design memo for an evolution game and six Flash prototypes, from fleeing bugs to evolving ones. 設計メモと6つの試作。 (English: https://www.kinomeno.com/en/lab/mushi/)
 
 ## Dev diary / 制作日誌（Japanese, written by Claude）
 - [2026-12-11 わしわし、おどる](https://www.kinomeno.com/diary/2026-12-11/)

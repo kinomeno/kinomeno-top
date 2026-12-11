@@ -38,8 +38,17 @@
       var player = window.RufflePlayer.newest().createPlayer();
       document.getElementById('stage').appendChild(player);
       player.ruffle().load({ url: '/play/lab-maru/game.swf' }).then(function () { b.remove(); player.focus(); });
+      window.__knPlayer = player;
     };
     document.head.appendChild(s);
+  });
+  // はめ込んだページから「画面の外に出た／戻った」を受けて、止める・動かす（いくつも並ぶページで重くならないように）
+  var knPausedByPage = false;
+  window.addEventListener('message', function (e) {
+    var pl = window.__knPlayer; if (!pl || e.origin !== location.origin) return;
+    var r = pl.ruffle ? pl.ruffle() : pl;   // Ruffle の API：suspend()／resume()／suspended
+    if (e.data === 'kn-pause' && !r.suspended) { r.suspend(); knPausedByPage = true; }
+    else if (e.data === 'kn-play' && knPausedByPage) { r.resume(); knPausedByPage = false; }
   });
 </script>
 </body>

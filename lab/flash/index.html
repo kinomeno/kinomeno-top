@@ -86,6 +86,16 @@ document.addEventListener('click', function (ev) { var a = ev.target && ev.targe
 <p>オブジェクトが互いに影響しあいながら変わっていく、系のフラッシュのアイデア。ぼーっと眺めると楽しい…かも。</p></div>
 <p>このあとに作った「虫」のシリーズは、<a href="/lab/mushi/">生物進化ゲームの試作</a>のページにまとめています。</p>
 </article>
+<script>
+  // 画面の外に出た作品は止め、戻ったら続きから動かす
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var w = e.target.contentWindow; if (w) w.postMessage(e.isIntersecting ? 'kn-play' : 'kn-pause', location.origin); });
+    });
+    document.querySelectorAll('.lab-fl .game-box iframe').forEach(function (f) { io.observe(f); });
+  })();
+</script>
 </main>
 <footer class="site-foot">
   <div class="wrap">

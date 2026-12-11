@@ -400,3 +400,7 @@ body.bare .tiles { margin-top: 30px; }
 .sz-hits img:last-child { margin-left: 8px; }
 .sz-note { margin-top: 26px; }
 .sz-counts { background: #8a8f99; }
+.sz-zoom { position: fixed; inset: 0; z-index: 60; background: rgba(20, 20, 22, .82); display: grid; place-items: center; cursor: zoom-out; }
+.sz-zoom[hidden] { display: none; }
+.sz-zoom img { background: #fff; padding: 10px; border-radius: 8px; image-rendering: pixelated; image-rendering: crisp-edges; max-width: none; }
+.sz-zoom button { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #333; font-size: 22px; cursor: pointer; }

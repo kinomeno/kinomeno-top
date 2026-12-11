@@ -18,3 +18,23 @@
     box.querySelectorAll(".sz-d").forEach(function (img, i) { img.src = digs[+s[i]]; });
   }
 })();
+// 絵を押すと大きく見る（点のまま・整数倍で拡大）
+(function () {
+  var box = document.createElement("div");
+  box.className = "sz-zoom"; box.hidden = true;
+  box.innerHTML = '<img alt=""><button type="button" aria-label="閉じる">×</button>';
+  document.body.appendChild(box);
+  var big = box.querySelector("img");
+  function close() { box.hidden = true; big.removeAttribute("src"); }
+  box.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  document.querySelectorAll(".sozai img.px").forEach(function (im) {
+    im.style.cursor = "zoom-in";
+    im.addEventListener("click", function () {
+      var w = im.naturalWidth, h = im.naturalHeight; if (!w) return;
+      var k = Math.max(1, Math.floor(Math.min(window.innerWidth * 0.86 / w, window.innerHeight * 0.7 / h, 24)));
+      big.src = im.src; big.width = w * k; big.height = h * k;
+      box.hidden = false;
+    });
+  });
+})();

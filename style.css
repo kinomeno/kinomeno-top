@@ -363,3 +363,5 @@ body.bare .tiles { margin-top: 30px; }
 .dl-ctl button.dl-hide { opacity: 0; pointer-events: none; }
 .dl-ctl button[data-go="prev"], .dl-ctl button[data-go="top"] { width: 40px; height: 40px; font-size: 17px; opacity: .85; }
 .dl-ctl button[data-go].dl-hide { opacity: 0; pointer-events: none; }
+/* iPhone の Safari は下のバーの裏まで画面が見えるので、はじめの画面は大きいほうの高さ（lvh）で取る */
+.dl-intro { min-height: calc(100vh - var(--hh)); min-height: calc(100lvh - var(--hh)); }

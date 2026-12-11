@@ -1,0 +1,4 @@
+logo-ja 173 32
+logo-big-ja 334 70
+logo-en 162 32
+logo-big-en 334 69

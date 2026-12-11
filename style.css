@@ -321,3 +321,8 @@ body.bare .tiles { margin-top: 30px; }
 .lab-fl h2 + .small { margin-top: -6px; }
 .lab-fl .memo { white-space: pre-wrap; tab-size: 2; -moz-tab-size: 2; font-size: 14px; line-height: 1.75; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; max-height: 560px; overflow: auto; }
 .lab-fl h2[id] { scroll-margin-top: calc(var(--hh) + 14px); }
+/* v0.12 看板：共有画像と同じ文字の画像（make_og.py の logos()） */
+.logo-img img { display: block; height: 32px; width: auto; }
+.logo.big.logo-img { display: inline-block; margin: 0; }
+.logo.big.logo-img img { height: 70px; margin: 0 auto; }
+@media (max-width: 600px) { .logo-img img { height: 28px; } .logo.big.logo-img img { height: 56px; } }
